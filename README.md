@@ -17,9 +17,13 @@ This repository compiles technical documentation, laboratory reports, and resear
 
 ## Contents
 
-### 1. 
+### 1. Communications
 
-### 2. 
+### 2. Networks and Security
+
+### 3. Artificial Intelligence
+
+### 4. Systems and Hardware
 
 ---
 

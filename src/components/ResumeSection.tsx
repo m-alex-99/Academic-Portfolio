@@ -44,16 +44,18 @@ export default function ResumeSection() {
         <p className="font-mono text-sm text-signal">
           <span className="text-slate-500">$</span> whoami
         </p>
-        <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-          {profile.name}
-        </h1>
-        <p className="text-xl text-slate-200">{profile.headline[lang]}</p>
-        <p className="font-mono text-sm text-slate-500">{profile.tagline[lang]}</p>
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 pt-2 sm:pr-16">
-          <ContactLinks />
-          <a href={assetUrl(cv)} download className="btn btn-primary">
-            ↓ {t.downloadCv}
-          </a>
+        <div className="w-fit max-w-full space-y-5">
+          <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+            {profile.name}
+          </h1>
+          <p className="w-0 min-w-full text-xl text-slate-200">{profile.headline[lang]}</p>
+          <p className="w-0 min-w-full font-mono text-sm text-slate-500">{profile.tagline[lang]}</p>
+          <div className="flex w-0 min-w-full flex-wrap items-center justify-between gap-x-8 gap-y-4 pt-2">
+            <ContactLinks />
+            <a href={assetUrl(cv)} download className="btn btn-primary">
+              ↓ {t.downloadCv}
+            </a>
+          </div>
         </div>
         <p className="font-mono text-xs text-slate-600">{profile.location}</p>
       </section>

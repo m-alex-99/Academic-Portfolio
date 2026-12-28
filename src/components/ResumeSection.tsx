@@ -49,12 +49,12 @@ export default function ResumeSection() {
         </h1>
         <p className="text-xl text-slate-200">{profile.headline[lang]}</p>
         <p className="font-mono text-sm text-slate-500">{profile.tagline[lang]}</p>
-        <div className="flex flex-wrap items-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+          <ContactLinks />
           <a href={assetUrl(cv)} download className="btn btn-primary">
             ↓ {t.downloadCv}
           </a>
         </div>
-        <ContactLinks />
         <p className="font-mono text-xs text-slate-600">{profile.location}</p>
       </section>
 

@@ -4,6 +4,7 @@ import ProjectCard from './components/ProjectCard';
 import ProjectDetail from './components/ProjectDetail';
 import ResumeSection from './components/ResumeSection';
 import SectionTitle from './components/SectionTitle';
+import SkillsSection from './components/SkillsSection';
 import { projects } from './data/projects';
 import { LangProvider, useLang } from './i18n';
 
@@ -20,6 +21,7 @@ function Home() {
           ))}
         </div>
       </section>
+      <SkillsSection />
     </main>
   );
 }

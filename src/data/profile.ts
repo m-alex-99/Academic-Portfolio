@@ -42,8 +42,8 @@ export const profile: Profile = {
     en: 'Data Networks · Mobile Architectures · Multimedia Systems',
   },
   summary: {
-    es: 'Graduado en Ingeniería de Telecomunicación (especialidad en Telemática) por la Universidad de Málaga (pendiente de la defensa del TFG). Especializado en redes de datos, arquitecturas móviles (LTE/5G) y sistemas multimedia. Con experiencia en diseño y configuración de redes, y un sólido dominio de la pila TCP/IP, redes de acceso radio (RAN) y arquitecturas IMS/SIP. Busco incorporarme a un entorno técnico o de desarrollo de software donde aportar capacidad analítica y proactividad.',
-    en: 'Telecommunications Engineer from the University of Málaga (graduating via B.Sc. thesis defense). Specialized in data networks, LTE/5G mobile architectures and multimedia systems. Solid background in network design and configuration, with deep knowledge of the TCP/IP stack, Radio Access Networks (RAN) and IMS/SIP architectures. Seeking a technical or software development role where I can apply my analytical skills and proactive drive.',
+    es: 'Graduado en Ingeniería de Telecomunicación (especialidad en Telemática) por la Universidad de Málaga. Especializado en redes de datos, arquitecturas móviles (LTE/5G) y sistemas multimedia. Con experiencia en diseño y configuración de redes, y un sólido dominio de la pila TCP/IP, redes de acceso radio (RAN) y arquitecturas IMS/SIP. Busco incorporarme a un entorno técnico o de desarrollo de software donde aportar capacidad analítica y proactividad.',
+    en: 'Telecommunications Engineering graduate (Telematics) from the University of Málaga. Specialized in data networks, LTE/5G mobile architectures and multimedia systems. Solid background in network design and configuration, with deep knowledge of the TCP/IP stack, Radio Access Networks (RAN) and IMS/SIP architectures. Seeking a technical or software development role where I can apply my analytical skills and proactive drive.',
   },
   location: 'Málaga, España',
   email: 'm.alex.mp.telecom@gmail.com',
@@ -111,7 +111,7 @@ export const profile: Profile = {
     {
       title: { es: 'Grado en Ingeniería Telemática', en: 'B.Sc. in Telematics Engineering' },
       place: 'Universidad de Málaga (UMA)',
-      period: { es: '2019 – Sept 2026 (previsto)', en: '2019 – Sept 2026 (expected)' },
+      period: { es: '2019 – 2026', en: '2019 – 2026' },
     },
   ],
   training: [

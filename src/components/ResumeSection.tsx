@@ -1,8 +1,8 @@
 import { profile, type TimelineItem } from '../data/profile';
 import { useLang } from '../i18n';
 import { assetUrl } from '../utils';
+import ContactLinks from './ContactLinks';
 import SectionTitle from './SectionTitle';
-import TechBadge from './TechBadge';
 
 function Timeline({ title, items }: { title: string; items: TimelineItem[] }) {
   const { lang } = useLang();
@@ -53,40 +53,14 @@ export default function ResumeSection() {
           <a href={assetUrl(cv)} download className="btn btn-primary">
             ↓ {t.downloadCv}
           </a>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn border-ink-700 text-slate-300 hover:border-signal hover:text-signal">
-            GitHub
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn border-ink-700 text-slate-300 hover:border-signal hover:text-signal">
-            LinkedIn
-          </a>
-          <a href={`mailto:${profile.email}`} className="btn border-ink-700 text-slate-300 hover:border-signal hover:text-signal">
-            Email
-          </a>
         </div>
+        <ContactLinks />
         <p className="font-mono text-xs text-slate-600">{profile.location}</p>
       </section>
 
       <section>
         <SectionTitle>{t.about}</SectionTitle>
         <p className="max-w-3xl leading-relaxed text-slate-300">{profile.summary[lang]}</p>
-      </section>
-
-      <section>
-        <SectionTitle>{t.skills}</SectionTitle>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {profile.skills.map((g) => (
-            <div key={g.label.es} className="rounded-lg border border-ink-700 bg-ink-900/80 p-4">
-              <h3 className="mb-3 font-mono text-xs uppercase tracking-wider text-slate-400">
-                {g.label[lang]}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {g.items.map((s) => (
-                  <TechBadge key={s} name={s} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
       </section>
 
       <div className="grid gap-12 md:grid-cols-2">

@@ -1,18 +1,19 @@
-import { Route, Routes } from 'react-router-dom';
+import { Link, Route, Routes } from 'react-router-dom';
 import LanguageToggle from './components/LanguageToggle';
 import ProjectCard from './components/ProjectCard';
 import ProjectDetail from './components/ProjectDetail';
 import ResumeSection from './components/ResumeSection';
+import SectionTitle from './components/SectionTitle';
 import { projects } from './data/projects';
 import { LangProvider, useLang } from './i18n';
 
 function Home() {
   const { t } = useLang();
   return (
-    <main className="mx-auto max-w-5xl space-y-12 p-8">
+    <main className="mx-auto max-w-5xl space-y-14 px-6 pb-20">
       <ResumeSection />
       <section>
-        <h2 className="mb-4 text-2xl font-bold">{t.projects}</h2>
+        <SectionTitle>{t.projects}</SectionTitle>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
             <ProjectCard key={p.slug} project={p} />
@@ -26,9 +27,14 @@ function Home() {
 export default function App() {
   return (
     <LangProvider>
-      <div className="flex justify-end p-4">
-        <LanguageToggle />
-      </div>
+      <header className="sticky top-0 z-10 border-b border-ink-700 bg-ink-950/80 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
+          <Link to="/" className="font-mono text-sm text-slate-200">
+            <span className="text-signal">~/</span>portfolio<span className="animate-pulse text-signal">_</span>
+          </Link>
+          <LanguageToggle />
+        </div>
+      </header>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />

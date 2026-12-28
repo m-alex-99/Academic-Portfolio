@@ -2,15 +2,22 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 
 export type Lang = 'es' | 'en';
 
+export interface Localized {
+  es: string;
+  en: string;
+}
+
 const ui = {
   es: {
-    about: 'Sobre mí',
-    stack: 'Stack principal',
+    about: 'Perfil',
+    skills: 'Habilidades técnicas',
     experience: 'Experiencia',
     education: 'Formación',
-    downloadCv: 'Descargar CV (PDF)',
+    training: 'Otras formaciones',
+    languages: 'Idiomas',
+    downloadCv: 'Descargar CV',
     projects: 'Proyectos',
-    back: '← Volver',
+    back: 'Volver',
     notFound: 'Proyecto no encontrado',
     objectives: 'Objetivos',
     architecture: 'Arquitectura y componentes',
@@ -18,15 +25,18 @@ const ui = {
     demo: 'Quick Demo / Test',
     product: 'Product / Installer',
     unavailable: 'Próximamente',
+    viewProject: 'Ver proyecto',
   },
   en: {
-    about: 'About me',
-    stack: 'Main stack',
+    about: 'Profile',
+    skills: 'Technical skills',
     experience: 'Experience',
     education: 'Education',
-    downloadCv: 'Download CV (PDF)',
+    training: 'Additional training',
+    languages: 'Languages',
+    downloadCv: 'Download CV',
     projects: 'Projects',
-    back: '← Back',
+    back: 'Back',
     notFound: 'Project not found',
     objectives: 'Objectives',
     architecture: 'Architecture & components',
@@ -34,6 +44,7 @@ const ui = {
     demo: 'Quick Demo / Test',
     product: 'Product / Installer',
     unavailable: 'Coming soon',
+    viewProject: 'View project',
   },
 } as const;
 

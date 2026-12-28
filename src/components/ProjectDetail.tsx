@@ -2,48 +2,49 @@ import { Link, useParams } from 'react-router-dom';
 import { projects } from '../data/projects';
 import { useLang } from '../i18n';
 import { assetUrl, isPlaceholder } from '../utils';
+import SectionTitle from './SectionTitle';
 import TechBadge from './TechBadge';
 
 function ActionButton({ href, label, soon }: { href: string; label: string; soon: string }) {
-  const base = 'rounded-lg px-4 py-2 text-sm font-semibold';
   if (isPlaceholder(href)) {
     return (
-      <span className={`${base} cursor-not-allowed bg-slate-200 text-slate-500`} title={soon}>
+      <span className="btn btn-disabled" title={soon}>
         {label} · {soon}
       </span>
     );
   }
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${base} bg-slate-900 text-white hover:bg-slate-700`}
-    >
-      {label}
+    <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+      {label} ↗
     </a>
   );
 }
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const project = projects.find((p) => p.slug === slug);
+
+  const back = (
+    <Link to="/" className="font-mono text-sm text-signal hover:underline">
+      ← {t.back}
+    </Link>
+  );
 
   if (!project) {
     return (
       <main className="mx-auto max-w-4xl p-8">
-        <Link to="/" className="text-blue-600 underline">{t.back}</Link>
+        {back}
         <p className="mt-4">{t.notFound}</p>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto max-w-4xl space-y-8 p-8">
-      <Link to="/" className="text-blue-600 underline">{t.back}</Link>
-      <header className="space-y-3">
-        <h1 className="text-3xl font-bold">{project.title}</h1>
+    <main className="mx-auto max-w-4xl space-y-10 px-6 py-10">
+      {back}
+      <header className="space-y-4">
+        <h1 className="text-4xl font-bold tracking-tight text-white">{project.title}</h1>
         <div className="flex flex-wrap gap-1.5">
           {project.tech.map((x) => (
             <TechBadge key={x} name={x} />
@@ -56,26 +57,29 @@ export default function ProjectDetail() {
         </div>
       </header>
 
-      <p className="text-slate-700">{project.description}</p>
+      <p className="leading-relaxed text-slate-300">{project.description[lang]}</p>
 
       <section>
-        <h2 className="mb-2 text-xl font-semibold">{t.objectives}</h2>
-        <ul className="list-disc space-y-1 pl-5 text-slate-700">
+        <SectionTitle>{t.objectives}</SectionTitle>
+        <ul className="space-y-2 text-slate-300">
           {project.objectives.map((o) => (
-            <li key={o}>{o}</li>
+            <li key={o.es} className="flex gap-3">
+              <span className="font-mono text-signal">›</span>
+              {o[lang]}
+            </li>
           ))}
         </ul>
       </section>
 
       <section>
-        <h2 className="mb-3 text-xl font-semibold">{t.architecture}</h2>
+        <SectionTitle>{t.architecture}</SectionTitle>
         <div className="grid gap-4 sm:grid-cols-2">
           {project.architecture.map((b) => (
-            <div key={b.title} className="rounded-lg border border-slate-200 p-4">
-              <h3 className="font-semibold">{b.title}</h3>
-              <p className="mt-1 text-sm text-slate-600">{b.description}</p>
+            <div key={b.title.es} className="rounded-lg border border-ink-700 bg-ink-900/80 p-5">
+              <h3 className="font-mono text-sm text-signal">{b.title[lang]}</h3>
+              <p className="mt-2 text-sm text-slate-400">{b.description[lang]}</p>
               {b.image ? (
-                <img src={assetUrl(b.image)} alt={b.title} className="mt-3 w-full rounded" />
+                <img src={assetUrl(b.image)} alt={b.title[lang]} className="mt-3 w-full rounded" />
               ) : null}
             </div>
           ))}

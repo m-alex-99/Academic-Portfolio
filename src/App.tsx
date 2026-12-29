@@ -95,7 +95,7 @@ function Home() {
           <AddButton path="projects" item={newProject()} label="proyecto" />
         </div>
       </section>
-      <SkillsSection />
+      {editMode ? <SkillsSection /> : null}
     </main>
   );
 }

@@ -15,10 +15,10 @@ The demo requires Node.js on the user's computer; it does not require npm or an 
 
 ## Features / Funcionalidades
 
-- **About & CV:** profile, experience, education, languages, technical and soft skills. ES/EN toggle.
+- **About & CV:** profile, experience, education, languages, technical and soft skills. Optional localized locations on experience, education and training entries appear in the generated CV when set. ES/EN toggle.
 - **Project cards:** equal-height cards with technology badges; each one opens its own page (`#/projects/<slug>`) with description, objectives, architecture connections and blocks, a screenshot showcase and three buttons: **Full Code**, **Quick Demo / Test** and **Product / Installer**.
 - **CV generated from the site data** in the browser (`@react-pdf/renderer`): single column, real text, standard headings, ATS-friendly. Falls back to the static PDF in `public/cv/`.
-- **Admin tools (owner only):** edit mode (inline editing, add/delete/reorder projects, export/import `content.json`) and an AI assistant that refines a job offer, recommends skills backed by the profile and generates a tailored CV. Sign in at `#/admin` with the configured GitHub account; GitHub OAuth or a personal access token can be used (see below).
+- **Admin tools (owner only):** edit mode (inline editing, add/delete/reorder projects, export/import `content.json`) and an AI assistant that refines a job offer, recommends skills backed by the profile and generates a tailored CV. The Skills section is visible only in edit mode. Sign in at `#/admin` with the configured GitHub account; GitHub OAuth or a personal access token can be used (see below).
 
 ## Stack
 
@@ -53,9 +53,11 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 
 - **Add a project:** append an entry to `src/data/projects.ts`; no component changes needed. Use `[TODO: URL]` where a public link is still missing (the button shows as unavailable).
 - **Edit visually:** sign in at `#/admin`, press the ✎ button, edit, then **Export** to download `content.json`. Put it in `public/content.json` and commit to publish it.
-- **Architecture and showcase:** add localized connections and screenshots in project edit mode. Place image files under `public/` and enter their relative paths (for example `media/screen.png`); provide a caption in both languages. These optional fields also work in `src/data/projects.ts` and `content.json`; older drafts remain compatible. The sample dataset excludes `public/`, so it needs separately included assets to display screenshots.
+- **Timeline locations:** experience, education and training entries can have an optional ES/EN locality. Set it in edit mode; it is shown in the portfolio and generated CV only when present.
+- **Architecture and showcase:** add architecture blocks, localized connections between blocks and screenshots in project edit mode. Place image files under `public/` and enter their relative paths (for example `media/screen.png`); provide each caption in both languages. These optional fields also work in `src/data/projects.ts` and `content.json`.
 - Edits live in the browser (`localStorage`) until published this way; use **Restore** to discard a local draft.
-- Older personal drafts automatically receive the published WeCall links where they still contain the original `[TODO: URL]` placeholders. Other draft content and customized links are preserved.
+- **Draft migration:** when loading an older personal draft, the app removes the retired LTE project, fills in missing architecture connections and showcases from published content, and upgrades legacy WeCall link placeholders and its installer card. Existing customized profile, project details, links, connections and screenshots are preserved.
+- **Test and publish:** run `node --test oauth-worker/worker.test.mjs scripts/draft-migration.test.mjs`, `npm run build` and `npm run package:demo`. Export `content.json`, place it in `public/` with any new assets, and open a pull request to `main`. CI runs the tests, build and demo packaging; merging the reviewed pull request to `main` triggers the GitHub Pages deployment.
 
 ## Acceso de administrador / Admin access
 

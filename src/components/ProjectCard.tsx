@@ -12,7 +12,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       className="group flex flex-col overflow-hidden rounded-lg border border-ink-700 bg-ink-900/80 transition hover:-translate-y-0.5 hover:border-signal/60"
     >
       <div className="relative flex h-40 items-center justify-center overflow-hidden bg-ink-800">
-        <span className="font-mono text-sm text-slate-600">&lt;{project.slug} /&gt;</span>
+        <span className="font-mono text-sm text-slate-400">&lt;{project.slug} /&gt;</span>
         {project.thumbnail ? (
           <img
             src={assetUrl(project.thumbnail)}

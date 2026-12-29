@@ -19,7 +19,7 @@ export function EditToggle() {
 }
 
 export default function EditToolbar() {
-  const { editMode, toggleEdit, exportJson, importJson, reset, hasDraft } = useContent();
+  const { editMode, toggleEdit, exportJson, importJson, reset, hasDraft, saveError } = useContent();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState('');
 
@@ -29,8 +29,12 @@ export default function EditToolbar() {
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-signal/40 bg-ink-900/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-6 py-3">
           <span className="font-mono text-xs text-signal">● MODO EDICIÓN</span>
-          <span className="font-mono text-xs text-slate-500">
-            {hasDraft ? 'Borrador guardado en este navegador' : 'Sin cambios'}
+          <span className="font-mono text-xs text-slate-400">
+            {saveError
+              ? 'No se pudo guardar el borrador (almacenamiento no disponible). Exporta tus cambios.'
+              : hasDraft
+                ? 'Borrador guardado en este navegador'
+                : 'Sin cambios'}
           </span>
           {msg ? <span className="font-mono text-xs text-amber-400">{msg}</span> : null}
           <div className="ml-auto flex flex-wrap gap-2">

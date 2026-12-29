@@ -84,14 +84,42 @@ Reglas:
 - En "technical", usa el nombre de un grupo existente cuando encaje; si no, crea uno nuevo.
 - "technical" y "soft" pueden ser listas vacías.`;
 
+const isLoc = (v: unknown): v is Localized =>
+  !!v && typeof v === 'object' && typeof (v as Localized).es === 'string' && typeof (v as Localized).en === 'string';
+
+/** Keeps only well-formed entries from untrusted model output. */
+function sanitizeProposal(technical: unknown, soft: unknown): Proposal {
+  const tech: Proposal['technical'] = [];
+  if (Array.isArray(technical)) {
+    for (const t of technical) {
+      if (!t || typeof t !== 'object' || !isLoc((t as { group?: unknown }).group)) continue;
+      const rawItems = (t as { items?: unknown }).items;
+      if (!Array.isArray(rawItems)) continue;
+      const items = rawItems.filter((x): x is string => typeof x === 'string' && x.trim() !== '');
+      if (items.length) tech.push({ group: (t as { group: Localized }).group, items });
+    }
+  }
+  const softOut: SoftSkill[] = [];
+  if (Array.isArray(soft)) {
+    for (const s of soft) {
+      if (!s || typeof s !== 'object' || !isLoc((s as { title?: unknown }).title)) continue;
+      const d = (s as { description?: unknown }).description;
+      softOut.push({
+        title: (s as { title: Localized }).title,
+        description: isLoc(d) ? d : { es: '', en: '' },
+      });
+    }
+  }
+  return { technical: tech, soft: softOut };
+}
+
 function parseReply(raw: string): { reply: string; offer?: string; proposal?: Proposal; unsupported?: string[] } {
   const start = raw.indexOf('{');
   const end = raw.lastIndexOf('}');
   if (start < 0 || end <= start) return { reply: raw };
   try {
     const data = JSON.parse(raw.slice(start, end + 1));
-    const technical = Array.isArray(data.technical) ? data.technical : [];
-    const soft = Array.isArray(data.soft) ? data.soft : [];
+    const { technical, soft } = sanitizeProposal(data.technical, data.soft);
     const hasAny = technical.length > 0 || soft.length > 0;
     const unsupported = Array.isArray(data.unsupported) ? data.unsupported.map(String) : [];
     return {
@@ -118,7 +146,11 @@ function mergeProposal(profile: Profile, proposal: Proposal): Profile {
       skills.push(target);
     }
     const known = new Set(target.items.map(norm));
-    for (const it of add.items) if (!known.has(norm(it))) target.items.push(it);
+    for (const it of add.items) {
+      if (known.has(norm(it))) continue;
+      known.add(norm(it));
+      target.items.push(it);
+    }
   }
   const softSkills = [...profile.softSkills];
   for (const s of proposal.soft) {
@@ -132,7 +164,7 @@ function mergeProposal(profile: Profile, proposal: Proposal): Profile {
 }
 
 export default function AiAssistant() {
-  const { content, set } = useContent();
+  const { content, setMany } = useContent();
   const { lang } = useLang();
   const [offer, setOffer] = useState('');
   const [generating, setGenerating] = useState(false);
@@ -212,8 +244,10 @@ export default function AiAssistant() {
     const proposal = selectedProposal(msgs[index]);
     if (!proposal) return;
     const merged = mergeProposal(content.profile, proposal);
-    set('profile.skills', merged.skills);
-    set('profile.softSkills', merged.softSkills);
+    setMany([
+      ['profile.skills', merged.skills],
+      ['profile.softSkills', merged.softSkills],
+    ]);
     setMsgs(msgs.map((m, i) => (i === index ? { ...m, applied: true } : m)));
   };
 
@@ -228,7 +262,7 @@ export default function AiAssistant() {
     );
 
   const latestProposal = (() => {
-    const last = [...msgs].reverse().find((m) => m.proposal);
+    const last = [...msgs].reverse().find((m) => m.role === 'assistant');
     return last ? selectedProposal(last) : undefined;
   })();
 
@@ -255,10 +289,10 @@ export default function AiAssistant() {
           <div className="flex items-center justify-between border-b border-ink-700 px-3 py-2">
             <span className="font-mono text-xs text-signal">✦ Asistente de CV</span>
             <div className="flex gap-2">
-              <button type="button" className="font-mono text-xs text-slate-400 hover:text-signal" onClick={() => setShowCfg((s) => !s)}>
+              <button type="button" aria-label="Ajustes del asistente" title="Ajustes" className="font-mono text-xs text-slate-400 hover:text-signal" onClick={() => setShowCfg((s) => !s)}>
                 ⚙
               </button>
-              <button type="button" className="font-mono text-xs text-slate-400 hover:text-signal" onClick={() => setOpen(false)}>
+              <button type="button" aria-label="Cerrar asistente" title="Cerrar" className="font-mono text-xs text-slate-400 hover:text-signal" onClick={() => setOpen(false)}>
                 ✕
               </button>
             </div>
@@ -269,7 +303,7 @@ export default function AiAssistant() {
               <input className={field} placeholder="Endpoint (compatible OpenAI)" value={cfg.endpoint} onChange={(e) => saveCfg({ ...cfg, endpoint: e.target.value })} />
               <input className={field} placeholder="Modelo" value={cfg.model} onChange={(e) => saveCfg({ ...cfg, model: e.target.value })} />
               <input className={field} type="password" placeholder="API key" value={cfg.apiKey} onChange={(e) => saveCfg({ ...cfg, apiKey: e.target.value })} />
-              <p className="font-mono text-[10px] leading-snug text-slate-500">
+              <p className="font-mono text-[10px] leading-snug text-slate-400">
                 La clave se guarda solo en este navegador (localStorage) y nunca se publica ni se exporta.
               </p>
             </div>
@@ -278,7 +312,7 @@ export default function AiAssistant() {
           <div className="flex-1 space-y-3 overflow-y-auto p-3 text-sm">
             {offer ? (
               <div>
-                <p className="mb-1 font-mono text-[10px] uppercase text-slate-500">Oferta (perfeccionada)</p>
+                <p className="mb-1 font-mono text-[10px] uppercase text-slate-400">Oferta (perfeccionada)</p>
                 <textarea
                   className={`${field} h-28 resize-y`}
                   value={offer}
@@ -287,7 +321,7 @@ export default function AiAssistant() {
               </div>
             ) : null}
             {msgs.length === 0 ? (
-              <p className="text-slate-500">Pega la descripción de un puesto. Cada envío la perfecciona y propone habilidades técnicas o blandas coherentes con tu perfil.</p>
+              <p className="text-slate-400">Pega la descripción de un puesto. Cada envío la perfecciona y propone habilidades técnicas o blandas coherentes con tu perfil.</p>
             ) : null}
             {msgs.map((m, i) => (
               <div key={i} className={m.role === 'user' ? 'text-right' : ''}>
@@ -301,7 +335,7 @@ export default function AiAssistant() {
                 ) : null}
                 {m.proposal ? (
                   <div className="mt-2 rounded border border-ink-700 p-2 text-left text-xs text-slate-400">
-                    <p className="mb-1 font-mono text-[10px] uppercase text-slate-500">Recomendado añadir</p>
+                    <p className="mb-1 font-mono text-[10px] uppercase text-slate-400">Recomendado añadir</p>
                     {m.proposal.technical.map((t, k) => (
                       <div key={`t${k}`} className="mb-1">
                         <b className="text-slate-300">{t.group?.es}</b>
@@ -333,7 +367,7 @@ export default function AiAssistant() {
                 ) : null}
               </div>
             ))}
-            {busy ? <p className="font-mono text-xs text-slate-500">Pensando…</p> : null}
+            {busy ? <p className="font-mono text-xs text-slate-400">Pensando…</p> : null}
             {error ? <p className="break-words font-mono text-xs text-red-400">{error}</p> : null}
           </div>
 
@@ -348,7 +382,7 @@ export default function AiAssistant() {
               }}
             />
             <div className="mt-1 flex items-center justify-between">
-              <span className="font-mono text-[10px] text-slate-600">Ctrl+Enter para enviar</span>
+              <span className="font-mono text-[10px] text-slate-400">Ctrl+Enter para enviar</span>
               <div className="flex gap-2">
                 <button
                   type="button"

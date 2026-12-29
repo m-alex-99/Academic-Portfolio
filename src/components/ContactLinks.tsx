@@ -27,7 +27,7 @@ export default function ContactLinks() {
       <ul className="w-full space-y-2">
         {links.map((l) => (
           <li key={l.key} className="flex items-center gap-2">
-            <span className="w-16 font-mono text-xs text-slate-500">{l.key}</span>
+            <span className="w-16 font-mono text-xs text-slate-400">{l.key}</span>
             <Editable path={`profile.${l.key}`} />
           </li>
         ))}

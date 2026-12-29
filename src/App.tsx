@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import LanguageToggle from './components/LanguageToggle';
 import ProjectCard from './components/ProjectCard';
 import ProjectDetail from './components/ProjectDetail';
@@ -62,7 +62,29 @@ function Home() {
               }}
               className={`flex flex-col gap-2 rounded-lg ${editMode ? 'cursor-grab' : ''} ${dragOver === i && dragFrom !== i ? 'ring-2 ring-signal' : ''} ${dragFrom === i ? 'opacity-50' : ''}`}
             >
-              {editMode ? <span className="font-mono text-xs text-signal">⠿ arrastra para reordenar</span> : null}
+              {editMode ? (
+                <div className="flex items-center gap-2 font-mono text-xs text-signal">
+                  <span>⠿ arrastra para reordenar</span>
+                  <button
+                    type="button"
+                    disabled={i === 0}
+                    onClick={() => moveItem('projects', i, i - 1)}
+                    aria-label={`Mover ${p.title} hacia arriba`}
+                    className="rounded border border-signal/40 px-2 py-0.5 disabled:opacity-40"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    disabled={i === content.projects.length - 1}
+                    onClick={() => moveItem('projects', i, i + 1)}
+                    aria-label={`Mover ${p.title} hacia abajo`}
+                    className="rounded border border-signal/40 px-2 py-0.5 disabled:opacity-40"
+                  >
+                    ↓
+                  </button>
+                </div>
+              ) : null}
               <ProjectCard project={p} />
               <RemoveButton path="projects" index={i} label="Eliminar proyecto" />
             </div>
@@ -77,10 +99,19 @@ function Home() {
   );
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
   return (
     <LangProvider>
       <DataProvider>
+      <ScrollToTop />
       <header className="sticky top-0 z-10 border-b border-ink-700 bg-ink-950/80 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
           <Link to="/" className="font-mono text-sm text-slate-200">

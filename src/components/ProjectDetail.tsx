@@ -6,7 +6,7 @@ import { assetUrl, isPlaceholder } from '../utils';
 import SectionTitle from './SectionTitle';
 
 function ActionButton({ href, label, soon }: { href: string; label: string; soon: string }) {
-  if (isPlaceholder(href)) {
+  if (!href.trim() || isPlaceholder(href)) {
     return (
       <span className="btn btn-disabled" title={soon}>
         {label} · {soon}
@@ -54,7 +54,7 @@ export default function ProjectDetail() {
             <Editable path={`${base}.summary`} localized />
             {(['code', 'demo', 'product'] as const).map((k) => (
               <div key={k} className="flex items-center gap-2">
-                <span className="w-16 font-mono text-xs text-slate-500">{k}</span>
+                <span className="w-16 font-mono text-xs text-slate-400">{k}</span>
                 <Editable path={`${base}.links.${k}`} />
               </div>
             ))}
@@ -123,6 +123,16 @@ export default function ProjectDetail() {
               ) : null}
             </div>
           ))}
+        </div>
+        <div className="mt-3">
+          <AddButton
+            path={`${base}.architecture`}
+            item={{
+              title: { es: 'Nuevo componente', en: 'New component' },
+              description: { es: 'Descripción', en: 'Description' },
+            }}
+            label="bloque"
+          />
         </div>
       </section>
     </main>

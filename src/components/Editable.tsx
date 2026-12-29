@@ -21,7 +21,10 @@ export function Editable({ path, localized, multiline, as: Tag = 'span', classNa
   const full = localized ? `${path}.${lang}` : path;
   const value = (getIn(content, full) as string | undefined) ?? '';
 
-  if (!editMode) return value ? <Tag className={className}>{value}</Tag> : null;
+  if (!editMode) {
+    const cls = multiline ? `${className ?? ''} whitespace-pre-line`.trim() : className;
+    return value ? <Tag className={cls}>{value}</Tag> : null;
+  }
 
   const common = {
     value,
@@ -46,20 +49,26 @@ export function EditableTags({ path }: { path: string }) {
       </div>
     );
   }
+  const commitTags = (text: string) =>
+    set(
+      path,
+      text
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    );
   return (
     <input
+      // Remount when the underlying list changes (delete, import, restore) so the field never shows stale tags.
+      key={`${path}|${items.join('\u0001')}`}
       type="text"
       className={field}
       defaultValue={items.join(', ')}
-      onBlur={(e) =>
-        set(
-          path,
-          e.target.value
-            .split(',')
-            .map((s) => s.trim())
-            .filter(Boolean),
-        )
-      }
+      onBlur={(e) => commitTags(e.target.value)}
+      onKeyDown={(e) => {
+        // Ctrl+Shift+E unmounts this input without a blur, so save pending text first.
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') commitTags(e.currentTarget.value);
+      }}
       aria-label={path}
     />
   );
@@ -73,7 +82,8 @@ export function RemoveButton({ path, index, label = 'Eliminar' }: { path: string
       type="button"
       onClick={() => removeItem(path, index)}
       className="rounded border border-red-500/40 px-2 py-0.5 font-mono text-xs text-red-400 hover:bg-red-500/10"
-      title={label}
+      title={label || 'Eliminar'}
+      aria-label={label || 'Eliminar'}
     >
       × {label}
     </button>

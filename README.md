@@ -55,7 +55,7 @@ public/              CV PDFs, project assets (thumbnails, TFG video and report)
 
 ## Admin access and the AI assistant
 
-- Set `VITE_OWNER_LOGIN` at build time to your own GitHub login (case-insensitive). Without it the personal build defaults to `m-alex-99`; the sample build defaults to `usuario-ejemplo`. Create a GitHub personal access token with no extra permissions and paste it at `#/admin`. It is stored in the browser and re-verified on each load.
+- GitHub Pages builds automatically use the repository owner as `VITE_OWNER_LOGIN`; a `VITE_OWNER_LOGIN` Actions variable can override it (useful for organization-owned repositories). For local builds, set `VITE_OWNER_LOGIN` to your GitHub login. Create a GitHub personal access token with no extra permissions and paste it at `#/admin`. It is stored in the browser and re-verified on each load.
 - The AI assistant uses any OpenAI-compatible endpoint. Endpoint, model and API key (⚙) are stored only in your browser's `localStorage`; they are never committed or published.
 - This is a static site: the admin gate hides the tools but is not server-side security. Visitors cannot change the published site; only commits to `main` do.
 
@@ -67,7 +67,7 @@ Run `npm run package:demo` to create `release/portfolio-demo.zip` with a relativ
 
 Every push to `main` runs `.github/workflows/deploy.yml` and publishes to GitHub Pages. `main` is protected: changes go through a pull request with the `build` check.
 
-For a template copy, under **Settings > Pages** select **GitHub Actions**. Under **Settings > Secrets and variables > Actions > Variables**, set `VITE_DATASET` to `sample` and `VITE_OWNER_LOGIN` to your own login, then run the deployment workflow again. Repository variables are public build configuration, not secrets. Without `VITE_DATASET=sample`, a copy of this repository builds the original personal content.
+For a template copy, under **Settings > Pages** select **GitHub Actions**. The deploy workflow automatically sets the allowed GitHub login to the repository owner, so each copy uses its own owner; no `VITE_OWNER_LOGIN` variable is needed for a user-owned repository. For an organization-owned repository, set that Actions variable to your personal GitHub login. To use fictional content, also set `VITE_DATASET` to `sample`, then run the deployment workflow again. These are public build settings, not secrets. Without `VITE_DATASET=sample`, the build uses the personal dataset.
 
 ## Privacy
 

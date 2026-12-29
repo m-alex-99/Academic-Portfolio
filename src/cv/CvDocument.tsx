@@ -13,10 +13,11 @@ const s = StyleSheet.create({
   h2: {
     fontSize: 11,
     fontFamily: 'Helvetica-Bold',
+    color: '#0e7490',
     marginTop: 14,
     marginBottom: 5,
     borderBottomWidth: 0.75,
-    borderBottomColor: '#000000',
+    borderBottomColor: '#0e7490',
     paddingBottom: 2,
   },
   item: { marginBottom: 7 },

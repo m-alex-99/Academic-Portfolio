@@ -79,7 +79,7 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
       <View key={idx} style={s.item} wrap={false}>
         <Text style={s.bold}>{i.title[lang]}</Text>
         <Text style={s.meta}>
-          {[i.place, i.period[lang]].filter(Boolean).join(' | ')}
+          {[i.place, i.location?.[lang], i.period[lang]].filter(Boolean).join(' | ')}
         </Text>
         {i.description?.[lang] ? <Text>{i.description[lang]}</Text> : null}
         {i.bullets?.map((b, bi) => (

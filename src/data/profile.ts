@@ -3,6 +3,7 @@ import type { Lang, Localized } from '../i18n';
 export interface TimelineItem {
   title: Localized;
   place: string;
+  location?: Localized;
   period: Localized;
   bullets?: Localized[];
   description?: Localized;
@@ -84,6 +85,7 @@ export const profile: Profile = {
         en: 'Telecommunications / Software Engineer (Backend & DevOps)',
       },
       place: 'FCC',
+      location: { es: 'Madrid', en: 'Madrid' },
       period: { es: 'Octubre 2026 – Actualidad', en: 'October 2026 – Present' },
       bullets: [
         {
@@ -102,6 +104,7 @@ export const profile: Profile = {
         en: 'Engineering Intern – Modern Workplace',
       },
       place: 'Avanade',
+      location: { es: 'Málaga', en: 'Málaga' },
       period: { es: 'Octubre 2025 – Abril 2026', en: 'October 2025 – April 2026' },
       bullets: [
         {

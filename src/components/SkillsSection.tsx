@@ -29,16 +29,21 @@ export default function SkillsSection() {
       </div>
 
       <SectionTitle>{t.softSkills}</SectionTitle>
-      <ul className="flex flex-wrap gap-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         {(content.profile.softSkills ?? []).map((_, i) => (
-          <li key={i} className="flex items-center gap-2 rounded-full border border-ink-700 bg-ink-900/80 px-3 py-1 text-sm text-slate-300">
-            <Editable path={`profile.softSkills.${i}`} localized />
-            <RemoveButton path="profile.softSkills" index={i} label="" />
-          </li>
+          <div key={i} className="space-y-2 rounded-lg border border-ink-700 bg-ink-900/80 p-4">
+            <h3 className="font-semibold text-white">
+              <Editable path={`profile.softSkills.${i}.title`} localized />
+            </h3>
+            <div className="text-sm text-slate-400">
+              <Editable path={`profile.softSkills.${i}.description`} localized multiline />
+            </div>
+            <RemoveButton path="profile.softSkills" index={i} />
+          </div>
         ))}
-      </ul>
+      </div>
       <div className="mt-3">
-        <AddButton path="profile.softSkills" item={{ es: 'Nueva habilidad', en: 'New skill' }} label="soft skill" />
+        <AddButton path="profile.softSkills" item={{ title: { es: 'Nueva habilidad', en: 'New skill' }, description: { es: 'Descripción', en: 'Description' } }} label="soft skill" />
       </div>
     </section>
   );

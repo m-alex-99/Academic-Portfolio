@@ -8,6 +8,11 @@ export interface TimelineItem {
   description?: Localized;
 }
 
+export interface SoftSkill {
+  title: Localized;
+  description: Localized;
+}
+
 export interface SkillGroup {
   label: Localized;
   items: string[];
@@ -26,7 +31,7 @@ export interface Profile {
   experience: TimelineItem[];
   education: TimelineItem[];
   training: TimelineItem[];
-  softSkills: Localized[];
+  softSkills: SoftSkill[];
   languages: { name: Localized; level: Localized }[];
   /** Files under public/. A missing language falls back to Spanish. */
   cv: Partial<Record<Lang, string>> & { es: string };
@@ -137,11 +142,34 @@ export const profile: Profile = {
     },
   ],
   softSkills: [
-    { es: 'Trabajo en equipo', en: 'Teamwork' },
-    { es: 'Resolución de problemas', en: 'Problem solving' },
-    { es: 'Aprendizaje rápido', en: 'Fast learning' },
-    { es: 'Comunicación clara', en: 'Clear communication' },
-    { es: 'Metodologías ágiles', en: 'Agile methodologies' },
+    {
+      title: { es: 'Trabajo en equipo', en: 'Teamwork' },
+      description: {
+        es: 'Colaboro de forma directa con el equipo, comparto contexto y documento lo que aprendo.',
+        en: 'I work closely with the team, share context and document what I learn.',
+      },
+    },
+    {
+      title: { es: 'Resolución de problemas', en: 'Problem solving' },
+      description: {
+        es: 'Diagnostico incidencias complejas con método hasta encontrar la causa raíz.',
+        en: 'I diagnose complex issues methodically until I find the root cause.',
+      },
+    },
+    {
+      title: { es: 'Aprendizaje rápido', en: 'Fast learning' },
+      description: {
+        es: 'Me adapto con agilidad a nuevas tecnologías y entornos de trabajo.',
+        en: 'I adapt quickly to new technologies and work environments.',
+      },
+    },
+    {
+      title: { es: 'Metodologías ágiles', en: 'Agile methodologies' },
+      description: {
+        es: 'Experiencia con Agile y JIRA, cumpliendo SLAs y plazos de entrega.',
+        en: 'Experience with Agile and JIRA, meeting SLAs and delivery deadlines.',
+      },
+    },
   ],
   languages: [
     { name: { es: 'Español', en: 'Spanish' }, level: { es: 'Nativo', en: 'Native' } },

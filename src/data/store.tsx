@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { profile as defaultProfile, type Profile } from './profile';
 import { projects as defaultProjects, type Project } from './projects';
+import type { Localized } from '../i18n';
 import { assetUrl } from '../utils';
 
 export interface Content {
@@ -36,7 +37,14 @@ const isContent = (v: unknown): v is Content =>
   !!v && typeof v === 'object' && 'profile' in v && Array.isArray((v as Content).projects);
 
 // Fills profile fields added after a draft or content.json was saved.
-const normalize = (c: Content): Content => ({ ...c, profile: { ...defaultProfile, ...c.profile } });
+const normalize = (c: Content): Content => {
+  const profile = { ...defaultProfile, ...c.profile };
+  // Early drafts stored soft skills as a bare localized string; upgrade them to title + description.
+  profile.softSkills = profile.softSkills.map((s) =>
+    'title' in s ? s : { title: s as unknown as Localized, description: { es: '', en: '' } },
+  );
+  return { ...c, profile };
+};
 
 interface DataCtx {
   content: Content;

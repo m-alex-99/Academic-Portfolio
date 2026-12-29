@@ -125,7 +125,12 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
         {profile.softSkills?.length ? (
           <>
             <Text style={s.h2}>{l.softSkills}</Text>
-            <Text>{profile.softSkills.map((x) => x[lang]).join(', ')}</Text>
+            {profile.softSkills.map((x, i) => (
+              <Text key={i} style={{ marginBottom: 2 }}>
+                <Text style={s.bold}>{x.title[lang]}</Text>
+                {x.description[lang] ? ` — ${x.description[lang]}` : ''}
+              </Text>
+            ))}
           </>
         ) : null}
 

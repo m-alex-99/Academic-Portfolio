@@ -42,7 +42,24 @@ interface Msg {
   role: 'user' | 'assistant';
   text: string;
   proposal?: Proposal;
+  /** Skills the assistant found in the offer but that the profile does not support. */
+  unsupported?: string[];
+  /** Keys of proposed skills the user unchecked. */
+  off?: string[];
   applied?: boolean;
+}
+
+/** Proposal minus the skills the user unchecked. */
+function selectedProposal(m: Msg): Proposal | undefined {
+  if (!m.proposal) return undefined;
+  const off = new Set(m.off ?? []);
+  return {
+    technical: m.proposal.technical.map((t, k) => ({
+      ...t,
+      items: (t.items ?? []).filter((_, j) => !off.has(`t${k}:${j}`)),
+    })),
+    soft: m.proposal.soft.filter((_, k) => !off.has(`s${k}`)),
+  };
 }
 
 const loadSettings = (): AiSettings => {
@@ -58,15 +75,16 @@ Recibirás su perfil en JSON y, en el chat, descripciones de puestos.
 Reglas:
 - Propón SOLO habilidades técnicas o blandas que estén respaldadas por su formación, experiencia, proyectos o habilidades actuales. No inventes experiencia ni tecnologías que no domine.
 - No repitas habilidades que ya existen.
+- Primero identifica las habilidades que pide la oferta y clasifícalas: (a) ya las tiene → no las añadas; (b) no las tiene pero hay evidencia clara en su formación, experiencia o proyectos que justifica añadirlas → ponlas en "technical"/"soft"; (c) no están respaldadas por su perfil → NO las añadas y lístalas en "unsupported". Rechaza también cualquier habilidad absurda o ajena al ámbito profesional.
 - Si la oferta pide algo que no encaja con su perfil, dilo con honestidad en "reply".
 - Mantienes una "oferta" (descripción del puesto) que vas perfeccionando: cada mensaje del usuario puede aportar texto nuevo de la oferta o instrucciones. Devuelve en "offer" la versión mejorada y completa: concisa, estructurada, con responsabilidades y requisitos clave, integrando lo anterior sin perder datos.
 - "technical" y "soft" deben ser el conjunto COMPLETO de habilidades a añadir para esta oferta (acumulado), no solo las novedades del último mensaje.
 - Responde SIEMPRE con un único objeto JSON, sin texto fuera de él, con este formato:
-{"reply":"explicación breve en español","offer":"descripción perfeccionada de la oferta","technical":[{"group":{"es":"...","en":"..."},"items":["..."]}],"soft":[{"title":{"es":"...","en":"..."},"description":{"es":"...","en":"..."}}]}
+{"reply":"explicación breve en español","offer":"descripción perfeccionada de la oferta","unsupported":["..."],"technical":[{"group":{"es":"...","en":"..."},"items":["..."]}],"soft":[{"title":{"es":"...","en":"..."},"description":{"es":"...","en":"..."}}]}
 - En "technical", usa el nombre de un grupo existente cuando encaje; si no, crea uno nuevo.
 - "technical" y "soft" pueden ser listas vacías.`;
 
-function parseReply(raw: string): { reply: string; offer?: string; proposal?: Proposal } {
+function parseReply(raw: string): { reply: string; offer?: string; proposal?: Proposal; unsupported?: string[] } {
   const start = raw.indexOf('{');
   const end = raw.lastIndexOf('}');
   if (start < 0 || end <= start) return { reply: raw };
@@ -75,10 +93,12 @@ function parseReply(raw: string): { reply: string; offer?: string; proposal?: Pr
     const technical = Array.isArray(data.technical) ? data.technical : [];
     const soft = Array.isArray(data.soft) ? data.soft : [];
     const hasAny = technical.length > 0 || soft.length > 0;
+    const unsupported = Array.isArray(data.unsupported) ? data.unsupported.map(String) : [];
     return {
       reply: String(data.reply ?? ''),
       offer: typeof data.offer === 'string' && data.offer.trim() ? data.offer : undefined,
       proposal: hasAny ? { technical, soft } : undefined,
+      unsupported: unsupported.length ? unsupported : undefined,
     };
   } catch {
     return { reply: raw };
@@ -178,9 +198,9 @@ export default function AiAssistant() {
       if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
       const json = await res.json();
       const raw: string = json.choices?.[0]?.message?.content ?? '';
-      const { reply, offer: newOffer, proposal } = parseReply(raw);
+      const { reply, offer: newOffer, proposal, unsupported } = parseReply(raw);
       if (newOffer) setOffer(newOffer);
-      setMsgs([...history, { role: 'assistant', text: reply || '(sin respuesta)', proposal }]);
+      setMsgs([...history, { role: 'assistant', text: reply || '(sin respuesta)', proposal, unsupported }]);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Error al llamar a la IA');
     } finally {
@@ -189,7 +209,7 @@ export default function AiAssistant() {
   };
 
   const apply = (index: number) => {
-    const proposal = msgs[index].proposal;
+    const proposal = selectedProposal(msgs[index]);
     if (!proposal) return;
     const merged = mergeProposal(content.profile, proposal);
     set('profile.skills', merged.skills);
@@ -197,7 +217,20 @@ export default function AiAssistant() {
     setMsgs(msgs.map((m, i) => (i === index ? { ...m, applied: true } : m)));
   };
 
-  const latestProposal = [...msgs].reverse().find((m) => m.proposal)?.proposal;
+  const toggleSkill = (index: number, key: string) =>
+    setMsgs(
+      msgs.map((m, i) => {
+        if (i !== index) return m;
+        const off = new Set(m.off ?? []);
+        if (!off.delete(key)) off.add(key);
+        return { ...m, off: [...off], applied: false };
+      }),
+    );
+
+  const latestProposal = (() => {
+    const last = [...msgs].reverse().find((m) => m.proposal);
+    return last ? selectedProposal(last) : undefined;
+  })();
 
   const generate = async () => {
     setGenerating(true);
@@ -261,17 +294,32 @@ export default function AiAssistant() {
                 <div className={`inline-block max-w-full whitespace-pre-wrap rounded px-2 py-1 text-left ${m.role === 'user' ? 'bg-signal/15 text-slate-200' : 'bg-ink-800 text-slate-300'}`}>
                   {m.text.length > 600 && m.role === 'user' ? `${m.text.slice(0, 600)}…` : m.text}
                 </div>
+                {m.unsupported ? (
+                  <p className="mt-2 text-left text-xs text-amber-400">
+                    No respaldado por tu perfil (no se añade): {m.unsupported.join(', ')}
+                  </p>
+                ) : null}
                 {m.proposal ? (
                   <div className="mt-2 rounded border border-ink-700 p-2 text-left text-xs text-slate-400">
+                    <p className="mb-1 font-mono text-[10px] uppercase text-slate-500">Recomendado añadir</p>
                     {m.proposal.technical.map((t, k) => (
-                      <p key={`t${k}`}>
-                        <b className="text-slate-300">{t.group?.es}:</b> {t.items?.join(', ')}
-                      </p>
+                      <div key={`t${k}`} className="mb-1">
+                        <b className="text-slate-300">{t.group?.es}</b>
+                        {(t.items ?? []).map((it, j) => (
+                          <label key={j} className="flex cursor-pointer items-center gap-2">
+                            <input type="checkbox" checked={!m.off?.includes(`t${k}:${j}`)} onChange={() => toggleSkill(i, `t${k}:${j}`)} />
+                            {it}
+                          </label>
+                        ))}
+                      </div>
                     ))}
                     {m.proposal.soft.map((s, k) => (
-                      <p key={`s${k}`}>
-                        <b className="text-slate-300">{s.title?.es}:</b> {s.description?.es}
-                      </p>
+                      <label key={`s${k}`} className="mb-1 flex cursor-pointer items-start gap-2">
+                        <input type="checkbox" className="mt-0.5" checked={!m.off?.includes(`s${k}`)} onChange={() => toggleSkill(i, `s${k}`)} />
+                        <span>
+                          <b className="text-slate-300">{s.title?.es}:</b> {s.description?.es}
+                        </span>
+                      </label>
                     ))}
                     <button
                       type="button"

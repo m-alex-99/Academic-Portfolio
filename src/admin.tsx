@@ -8,6 +8,7 @@ const TOKEN_KEY = import.meta.env.VITE_DATASET === 'sample' ? 'portfolio.sample.
 
 interface AdminCtx {
   isAdmin: boolean;
+  token: string | null;
   checking: boolean;
   oauthError: string;
   login: (token: string) => Promise<boolean>;
@@ -39,6 +40,7 @@ const readToken = () => {
 
 export function AdminProvider({ children }: { children: ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false);
+  const [token, setToken] = useState<string | null>(null);
   const [checking, setChecking] = useState(() =>
     readToken() !== null || new URLSearchParams(window.location.search).has('code') ||
     new URLSearchParams(window.location.search).has('error'),
@@ -56,6 +58,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       }
     }
     setIsAdmin(ok);
+    setToken(ok ? t : null);
     return ok;
   }, []);
 
@@ -66,6 +69,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       /* ignore */
     }
     setIsAdmin(false);
+    setToken(null);
   }, []);
 
   useEffect(() => {
@@ -83,6 +87,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       if (!active) return;
       if (!ok) localStorage.removeItem(TOKEN_KEY);
       setIsAdmin(ok);
+      setToken(ok ? token : null);
     }).catch((err: unknown) => {
       if (active) setOAuthError(err instanceof Error ? err.message : 'Error de autorización.');
     }).finally(() => {
@@ -91,7 +96,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     return () => { active = false; };
   }, [login]);
 
-  const value = useMemo(() => ({ isAdmin, checking, oauthError, login, logout }), [isAdmin, checking, oauthError, login, logout]);
+  const value = useMemo(() => ({ isAdmin, token, checking, oauthError, login, logout }), [isAdmin, token, checking, oauthError, login, logout]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
@@ -161,7 +166,7 @@ export function AdminLogin() {
             </button>
           ) : null}
           <p className="text-sm text-slate-400">
-            También puedes usar un token personal de GitHub sin permisos adicionales. Se guarda en este navegador.
+            Un token sin permisos adicionales permite editar localmente. Para publicar, usa un token limitado a este repositorio con Contents y Pull requests en lectura y escritura. Se guarda en este navegador.
           </p>
           <input
             type="password"

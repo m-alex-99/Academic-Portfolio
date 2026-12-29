@@ -5,26 +5,31 @@ import { isPlaceholder, stripTodo } from '../utils';
 
 // ATS-friendly: single column, standard fonts, plain-text headings, no icons/tables/images,
 // and a linear reading order so parsers extract the text in the right sequence.
+const TEAL = '#0e7490';
+const NAVY = '#0f172a';
+
 const s = StyleSheet.create({
-  page: { paddingTop: 40, paddingBottom: 44, paddingHorizontal: 42, fontSize: 10, fontFamily: 'Helvetica', color: '#000000', lineHeight: 1.35 },
-  name: { fontSize: 20, fontFamily: 'Helvetica-Bold', lineHeight: 1.25, marginBottom: 5 },
-  headline: { fontSize: 11.5, marginTop: 0 },
-  contact: { marginTop: 4 },
+  page: { paddingTop: 0, paddingBottom: 44, paddingHorizontal: 42, fontSize: 10, fontFamily: 'Helvetica', color: '#1f2937', lineHeight: 1.35 },
+  band: { height: 8, backgroundColor: TEAL, marginHorizontal: -42, marginBottom: 26 },
+  name: { fontSize: 24, fontFamily: 'Helvetica-Bold', color: NAVY, lineHeight: 1.25, marginBottom: 5 },
+  headline: { fontSize: 12, color: TEAL, fontFamily: 'Helvetica-Bold', marginTop: 0 },
+  contact: { marginTop: 5, color: '#4b5563', fontSize: 9.5 },
   h2: {
     fontSize: 11,
     fontFamily: 'Helvetica-Bold',
-    color: '#0e7490',
+    color: TEAL,
+    letterSpacing: 0.8,
     marginTop: 14,
-    marginBottom: 5,
-    borderBottomWidth: 0.75,
-    borderBottomColor: '#0e7490',
+    marginBottom: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: TEAL,
     paddingBottom: 2,
   },
-  item: { marginBottom: 7 },
-  bold: { fontFamily: 'Helvetica-Bold' },
-  meta: { color: '#333333' },
+  item: { marginBottom: 7, paddingLeft: 7, borderLeftWidth: 1.5, borderLeftColor: '#a5d8e3' },
+  bold: { fontFamily: 'Helvetica-Bold', color: NAVY },
+  meta: { color: '#4b5563', fontFamily: 'Helvetica-Oblique' },
   bullet: { flexDirection: 'row', marginTop: 1.5 },
-  dot: { width: 10 },
+  dot: { width: 10, color: TEAL },
   grow: { flex: 1 },
 });
 
@@ -88,6 +93,7 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
   return (
     <Document title={`${profile.name} - CV`} author={profile.name} subject="CV">
       <Page size="A4" style={s.page}>
+        <View style={s.band} fixed />
         <Text style={s.name}>{profile.name}</Text>
         <Text style={s.headline}>{profile.headline[lang]}</Text>
         <Text style={s.contact}>

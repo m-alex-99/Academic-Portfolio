@@ -1,0 +1,225 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { profile as defaultProfile, type Profile } from './profile';
+import { projects as defaultProjects, type Project } from './projects';
+import type { Localized } from '../i18n';
+import { assetUrl } from '../utils';
+
+export interface Content {
+  profile: Profile;
+  projects: Project[];
+}
+
+const DRAFT_KEY = 'portfolio.draft.v1';
+
+const defaults: Content = { profile: defaultProfile, projects: defaultProjects };
+
+export const getIn = (root: unknown, path: string): unknown =>
+  path.split('.').reduce<unknown>((acc, key) => (acc == null ? acc : (acc as Record<string, unknown>)[key]), root);
+
+/** Immutable set: clones only the objects along the path. */
+const setIn = <T,>(root: T, path: string[], value: unknown): T => {
+  if (path.length === 0) return value as T;
+  const [head, ...rest] = path;
+  const clone = (Array.isArray(root) ? [...root] : { ...(root as object) }) as Record<string, unknown>;
+  clone[head] = setIn(clone[head], rest, value);
+  return clone as T;
+};
+
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const isStr = (v: unknown): v is string => typeof v === 'string';
+const isLoc = (v: unknown): boolean => isObj(v) && isStr(v.es) && isStr(v.en);
+const isArr = (v: unknown, ok: (x: unknown) => boolean): boolean => Array.isArray(v) && v.every(ok);
+const isStrArr = (v: unknown): boolean => isArr(v, isStr);
+
+const isTimeline = (v: unknown): boolean =>
+  isObj(v) && isLoc(v.title) && isStr(v.place) && isLoc(v.period) &&
+  (v.bullets === undefined || isArr(v.bullets, isLoc)) && (v.description === undefined || isLoc(v.description));
+
+const isProfile = (p: unknown): boolean =>
+  isObj(p) &&
+  [p.name, p.location, p.email, p.linkedin, p.github].every(isStr) &&
+  [p.headline, p.tagline, p.summary].every(isLoc) &&
+  isArr(p.skills, (g) => isObj(g) && isLoc(g.label) && isStrArr(g.items)) &&
+  [p.experience, p.education, p.training].every((l) => isArr(l, isTimeline)) &&
+  // Early drafts stored soft skills as a bare localized string (upgraded by normalize).
+  isArr(p.softSkills, (s) => isLoc(s) || (isObj(s) && isLoc(s.title) && isLoc(s.description))) &&
+  isArr(p.languages, (l) => isObj(l) && isLoc(l.name) && isLoc(l.level)) &&
+  isObj(p.cv) && isStr(p.cv.es);
+
+const isProject = (p: unknown): boolean =>
+  isObj(p) &&
+  isStr(p.slug) && isStr(p.title) && isLoc(p.summary) && isLoc(p.description) &&
+  isArr(p.objectives, isLoc) && isStrArr(p.tech) &&
+  isArr(p.architecture, (b) => isObj(b) && isLoc(b.title) && isLoc(b.description)) &&
+  isObj(p.links) && [p.links.code, p.links.demo, p.links.product].every(isStr);
+
+const isContent = (v: unknown): v is Content =>
+  isObj(v) && isProfile(v.profile) && isArr(v.projects, isProject);
+
+// Fills profile fields added after a draft or content.json was saved.
+const normalize = (c: Content): Content => {
+  const profile = { ...defaultProfile, ...c.profile };
+  // Early drafts stored soft skills as a bare localized string; upgrade them to title + description.
+  profile.softSkills = profile.softSkills.map((s) =>
+    'title' in s ? s : { title: s as unknown as Localized, description: { es: '', en: '' } },
+  );
+  return { ...c, profile };
+};
+
+interface DataCtx {
+  content: Content;
+  editMode: boolean;
+  toggleEdit: () => void;
+  hasDraft: boolean;
+  /** True when the last attempt to persist the draft to localStorage failed. */
+  saveError: boolean;
+  set: (path: string, value: unknown) => void;
+  setMany: (entries: [string, unknown][]) => void;
+  addItem: (path: string, item: unknown) => void;
+  removeItem: (path: string, index: number) => void;
+  moveItem: (path: string, from: number, to: number) => void;
+  exportJson: () => void;
+  importJson: (file: File) => Promise<void>;
+  reset: () => void;
+}
+
+const Ctx = createContext<DataCtx | null>(null);
+
+function loadDraft(): Content | null {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    return isContent(parsed) ? normalize(parsed) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function DataProvider({ children }: { children: ReactNode }) {
+  const [draft] = useState(loadDraft);
+  const [content, setContent] = useState<Content>(draft ?? defaults);
+  const [hasDraft, setHasDraft] = useState(draft !== null);
+  const [saveError, setSaveError] = useState(false);
+  const [editMode, setEditMode] = useState(false);
+  // Always the latest content, so successive updates never build on a stale snapshot.
+  const contentRef = useRef(content);
+  // Bumped on every commit/reset; async loads apply their result only while it is unchanged.
+  const revRef = useRef(0);
+
+  const loadPublished = useCallback((rev: number) => {
+    fetch(assetUrl('content.json'))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: unknown) => {
+        if (rev !== revRef.current || !isContent(json)) return;
+        const next = normalize(json);
+        contentRef.current = next;
+        setContent(next);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  // Published content (public/content.json) overrides the built-in defaults unless a local draft exists.
+  useEffect(() => {
+    if (!draft) loadPublished(revRef.current);
+  }, [draft, loadPublished]);
+
+  const commit = useCallback((next: Content) => {
+    revRef.current += 1;
+    contentRef.current = next;
+    setContent(next);
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+      setHasDraft(true);
+      setSaveError(false);
+    } catch {
+      setHasDraft(false);
+      setSaveError(true);
+    }
+  }, []);
+
+  const toggleEdit = useCallback(() => setEditMode((v) => !v), []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        toggleEdit();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [toggleEdit]);
+
+  const value = useMemo<DataCtx>(
+    () => ({
+      content,
+      editMode,
+      toggleEdit,
+      hasDraft,
+      saveError,
+      set: (path, v) => commit(setIn(contentRef.current, path.split('.'), v)),
+      setMany: (entries) =>
+        commit(entries.reduce((acc, [path, v]) => setIn(acc, path.split('.'), v), contentRef.current)),
+      addItem: (path, item) => {
+        const list = (getIn(contentRef.current, path) as unknown[] | undefined) ?? [];
+        commit(setIn(contentRef.current, path.split('.'), [...list, item]));
+      },
+      removeItem: (path, index) => {
+        const list = (getIn(contentRef.current, path) as unknown[]) ?? [];
+        commit(setIn(contentRef.current, path.split('.'), list.filter((_, i) => i !== index)));
+      },
+      moveItem: (path, from, to) => {
+        const list = [...((getIn(contentRef.current, path) as unknown[]) ?? [])];
+        if (from === to || from < 0 || to < 0 || from >= list.length || to >= list.length) return;
+        const [moved] = list.splice(from, 1);
+        list.splice(to, 0, moved);
+        commit(setIn(contentRef.current, path.split('.'), list));
+      },
+      exportJson: () => {
+        const blob = new Blob([JSON.stringify(contentRef.current, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'content.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      },
+      importJson: async (file) => {
+        const parsed: unknown = JSON.parse(await file.text());
+        if (!isContent(parsed)) throw new Error('Formato no válido');
+        commit(normalize(parsed));
+      },
+      reset: () => {
+        try {
+          localStorage.removeItem(DRAFT_KEY);
+        } catch {
+          /* storage unavailable: nothing to remove */
+        }
+        revRef.current += 1;
+        contentRef.current = defaults;
+        setHasDraft(false);
+        setSaveError(false);
+        setContent(defaults);
+        loadPublished(revRef.current);
+      },
+    }),
+    [content, editMode, hasDraft, saveError, commit, loadPublished, toggleEdit],
+  );
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function useContent(): DataCtx {
+  const ctx = useContext(Ctx);
+  if (!ctx) throw new Error('useContent must be used inside DataProvider');
+  return ctx;
+}

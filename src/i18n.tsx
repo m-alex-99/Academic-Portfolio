@@ -1,0 +1,75 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+
+export type Lang = 'es' | 'en';
+
+export interface Localized {
+  es: string;
+  en: string;
+}
+
+const ui = {
+  es: {
+    about: 'Perfil',
+    skills: 'Habilidades técnicas',
+    softSkills: 'Habilidades blandas',
+    experience: 'Experiencia',
+    education: 'Formación',
+    training: 'Otras formaciones',
+    languages: 'Idiomas',
+    downloadCv: 'Descargar CV',
+    projects: 'Proyectos',
+    back: 'Volver',
+    notFound: 'Proyecto no encontrado',
+    objectives: 'Objetivos',
+    architecture: 'Arquitectura y componentes',
+    fullCode: 'Full Code',
+    demo: 'Quick Demo / Test',
+    product: 'Product / Installer',
+    unavailable: 'Próximamente',
+    viewProject: 'Ver proyecto',
+  },
+  en: {
+    about: 'Profile',
+    skills: 'Technical skills',
+    softSkills: 'Soft skills',
+    experience: 'Experience',
+    education: 'Education',
+    training: 'Additional training',
+    languages: 'Languages',
+    downloadCv: 'Download CV',
+    projects: 'Projects',
+    back: 'Back',
+    notFound: 'Project not found',
+    objectives: 'Objectives',
+    architecture: 'Architecture & components',
+    fullCode: 'Full Code',
+    demo: 'Quick Demo / Test',
+    product: 'Product / Installer',
+    unavailable: 'Coming soon',
+    viewProject: 'View project',
+  },
+} as const;
+
+export type UiStrings = (typeof ui)[Lang];
+
+interface LangCtx {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  t: UiStrings;
+}
+
+const Ctx = createContext<LangCtx | null>(null);
+
+export function LangProvider({ children }: { children: ReactNode }) {
+  const [lang, setLang] = useState<Lang>('es');
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+  return <Ctx.Provider value={{ lang, setLang, t: ui[lang] }}>{children}</Ctx.Provider>;
+}
+
+export function useLang(): LangCtx {
+  const ctx = useContext(Ctx);
+  if (!ctx) throw new Error('useLang must be used inside LangProvider');
+  return ctx;
+}

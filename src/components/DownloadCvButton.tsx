@@ -1,0 +1,33 @@
+import { useState } from 'react';
+import { downloadGeneratedCv } from '../cv/downloadCv';
+import { useContent } from '../data/store';
+import { useLang } from '../i18n';
+import { assetUrl } from '../utils';
+
+/** Generates the CV from the site data; falls back to the static PDF in public/ if generation fails. */
+export default function DownloadCvButton() {
+  const { content } = useContent();
+  const { lang, t } = useLang();
+  const [busy, setBusy] = useState(false);
+
+  const onClick = async () => {
+    setBusy(true);
+    try {
+      await downloadGeneratedCv(content, lang);
+    } catch {
+      const fallback = content.profile.cv[lang] ?? content.profile.cv.es;
+      const a = document.createElement('a');
+      a.href = assetUrl(fallback);
+      a.download = '';
+      a.click();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <button type="button" onClick={onClick} disabled={busy} className="btn btn-primary disabled:opacity-60">
+      ↓ {busy ? '…' : t.downloadCv}
+    </button>
+  );
+}

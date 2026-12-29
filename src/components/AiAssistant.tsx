@@ -1,9 +1,23 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useContent } from '../data/store';
 import type { Localized } from '../i18n';
 import type { SkillGroup, SoftSkill } from '../data/profile';
 
 const STORAGE_KEY = 'portfolio.ai.v1';
+const AI_TOGGLE_EVENT = 'portfolio:toggle-ai';
+
+export function AiToggle() {
+  return (
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new Event(AI_TOGGLE_EVENT))}
+      title="Asistente de IA para personalizar el CV"
+      className="mr-2 rounded border border-ink-700 px-2.5 py-1 font-mono text-sm text-slate-400 transition hover:border-signal hover:text-signal"
+    >
+      ✦
+    </button>
+  );
+}
 
 interface AiSettings {
   endpoint: string;
@@ -69,7 +83,7 @@ function parseReply(raw: string): { reply: string; proposal?: Proposal } {
 const norm = (s: string) => s.trim().toLowerCase();
 
 export default function AiAssistant() {
-  const { content, editMode, set } = useContent();
+  const { content, set } = useContent();
   const [open, setOpen] = useState(false);
   const [showCfg, setShowCfg] = useState(false);
   const [cfg, setCfg] = useState<AiSettings>(loadSettings);
@@ -77,6 +91,12 @@ export default function AiAssistant() {
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const toggle = () => setOpen((o) => !o);
+    window.addEventListener(AI_TOGGLE_EVENT, toggle);
+    return () => window.removeEventListener(AI_TOGGLE_EVENT, toggle);
+  }, []);
 
   const context = useMemo(
     () =>
@@ -92,8 +112,6 @@ export default function AiAssistant() {
       }),
     [content],
   );
-
-  if (!editMode) return null;
 
   const saveCfg = (next: AiSettings) => {
     setCfg(next);
@@ -169,15 +187,8 @@ export default function AiAssistant() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="fixed bottom-16 right-4 z-30 rounded-full border border-signal bg-ink-900 px-4 py-2 font-mono text-sm text-signal shadow-lg hover:bg-signal/10"
-      >
-        ✦ IA
-      </button>
       {open ? (
-        <div className="fixed bottom-28 right-4 z-30 flex h-[28rem] max-h-[70vh] w-[22rem] max-w-[calc(100vw-2rem)] flex-col rounded-lg border border-signal/40 bg-ink-900 shadow-2xl">
+        <div className="fixed right-4 top-16 z-30 flex h-[28rem] max-h-[70vh] w-[22rem] max-w-[calc(100vw-2rem)] flex-col rounded-lg border border-signal/40 bg-ink-900 shadow-2xl">
           <div className="flex items-center justify-between border-b border-ink-700 px-3 py-2">
             <span className="font-mono text-xs text-signal">✦ Asistente de CV</span>
             <div className="flex gap-2">

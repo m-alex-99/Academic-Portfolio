@@ -6,7 +6,7 @@ import ProjectDetail from './components/ProjectDetail';
 import ResumeSection from './components/ResumeSection';
 import SectionTitle from './components/SectionTitle';
 import SkillsSection from './components/SkillsSection';
-import AiAssistant from './components/AiAssistant';
+import AiAssistant, { AiToggle } from './components/AiAssistant';
 import EditToolbar, { EditToggle } from './components/EditToolbar';
 import { AddButton, RemoveButton } from './components/Editable';
 import type { Project } from './data/projects';
@@ -87,6 +87,7 @@ export default function App() {
             <span className="text-signal">~/</span>portfolio<span className="animate-pulse text-signal">_</span>
           </Link>
           <div className="flex items-center">
+            <AiToggle />
             <EditToggle />
             <LanguageToggle />
           </div>

@@ -14,8 +14,13 @@ export default function DownloadCvButton() {
     setBusy(true);
     try {
       await downloadGeneratedCv(content, lang);
-    } catch {
+    } catch (error) {
       const fallback = content.profile.cv[lang] ?? content.profile.cv.es;
+      if (!fallback || import.meta.env.VITE_DATASET === 'sample') {
+        console.error('CV generation failed', error);
+        window.alert(lang === 'es' ? 'No se pudo generar el CV.' : 'Could not generate the CV.');
+        return;
+      }
       const a = document.createElement('a');
       a.href = assetUrl(fallback);
       a.download = '';

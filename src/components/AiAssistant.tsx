@@ -6,7 +6,7 @@ import { useLang } from '../i18n';
 import type { Localized } from '../i18n';
 import type { Profile, SkillGroup, SoftSkill } from '../data/profile';
 
-const STORAGE_KEY = 'portfolio.ai.v1';
+const STORAGE_KEY = import.meta.env.VITE_DATASET === 'sample' ? 'portfolio.sample.ai.v1' : 'portfolio.ai.v1';
 const AI_TOGGLE_EVENT = 'portfolio:toggle-ai';
 
 export function AiToggle() {

@@ -31,6 +31,7 @@ export function Editable({ path, localized, multiline, as: Tag = 'span', classNa
     onChange: (e: { target: { value: string } }) => set(full, e.target.value),
     className: field,
     'aria-label': full,
+    placeholder: lang === 'es' ? 'Escribe un ejemplo' : 'Enter an example',
   };
   return multiline ? <textarea rows={5} {...common} /> : <input type="text" {...common} />;
 }
@@ -70,6 +71,7 @@ export function EditableTags({ path }: { path: string }) {
         if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') commitTags(e.currentTarget.value);
       }}
       aria-label={path}
+      placeholder="TypeScript, React, Git"
     />
   );
 }

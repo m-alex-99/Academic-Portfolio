@@ -1,0 +1,29 @@
+# Inicio rápido / Quick start
+
+## Español
+
+**Requisitos:** Node.js 20 o posterior y npm; Git para clonar. Para el ZIP solo hace falta Node.js. El inicio de sesión de GitHub y las fuentes externas requieren conexión.
+
+1. Pulsa **Use this template** en GitHub, crea tu repositorio y clónalo. En la copia, configura **Settings > Pages > GitHub Actions**. En **Settings > Secrets and variables > Actions > Variables**, crea `VITE_DATASET=sample` y `VITE_OWNER_LOGIN` con tu usuario de GitHub; ejecuta de nuevo el workflow de despliegue. Son valores públicos, nunca tokens.
+2. Ejecuta `npm install`. Crea `.env.local` en la raíz con `VITE_DATASET=sample` y `VITE_OWNER_LOGIN=tu-usuario` en líneas separadas.
+3. Ejecuta `npm run dev` y abre la URL indicada. Deberías ver «Nombre Apellido», proyectos ficticios y el selector ES/EN; **Descargar CV** genera un PDF con esos datos. Para abrir las herramientas visita `#/admin` y usa un token propio sin permisos adicionales.
+
+**Problemas habituales:** si aparece el contenido original, revisa `VITE_DATASET=sample`, reinicia Vite y vuelve a compilar; los cambios de variables no modifican builds ya publicados. Si no puedes iniciar sesión, comprueba el usuario configurado, la conexión y el token. Si el puerto 4173 está ocupado, detén el proceso que lo usa o ejecuta la web con `npm run dev`. Para el ZIP, descomprímelo completamente antes de abrir `start.bat` o ejecutar `./start.sh`.
+
+El filtro de admin solo oculta controles en la interfaz: **no es seguridad real**. Los cambios se guardan en el navegador; no se publican automáticamente. No compartas tokens ni claves. El modo sample no carga `public/content.json`: sustituye los datos de `src/data/sample/` para personalizarlo.
+
+La plantilla copia también los datos y archivos originales del repositorio en su código fuente, aunque el build sample los excluye. Elimínalos o sustitúyelos en tu copia antes de compartirla; el ZIP de demostración no los incluye.
+
+## English
+
+**Requirements:** Node.js 20 or later and npm; Git to clone. The ZIP only needs Node.js. GitHub sign-in and external fonts require a connection.
+
+1. Click **Use this template** on GitHub, create your repository and clone it. In the copy, select **Settings > Pages > GitHub Actions**. Under **Settings > Secrets and variables > Actions > Variables**, create `VITE_DATASET=sample` and set `VITE_OWNER_LOGIN` to your GitHub username; rerun the deployment workflow. These are public values, never tokens.
+2. Run `npm install`. Create `.env.local` at the root with `VITE_DATASET=sample` and `VITE_OWNER_LOGIN=your-username` on separate lines.
+3. Run `npm run dev` and open the displayed URL. You should see “Nombre Apellido”, fictional projects and the ES/EN selector; **Download CV** generates a PDF with those values. To access the tools, visit `#/admin` and use your own token without extra permissions.
+
+**Troubleshooting:** if original content appears, check `VITE_DATASET=sample`, restart Vite and rebuild; changing variables does not alter an existing deployment. If sign-in fails, check the configured username, connection and token. If port 4173 is in use, stop the process using it or run the site with `npm run dev`. Extract the ZIP completely before opening `start.bat` or running `./start.sh`.
+
+The admin gate only hides UI controls: **it is not real security**. Edits are saved in the browser, not published automatically. Never share tokens or keys. Sample mode does not load `public/content.json`: replace the data in `src/data/sample/` to customize it.
+
+The template also copies the original repository's data and assets into its source, although the sample build excludes them. Remove or replace them in your copy before sharing it; the demo ZIP does not include them.

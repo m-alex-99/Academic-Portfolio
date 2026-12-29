@@ -1,4 +1,4 @@
-import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { Document, Font, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
 import type { Content } from '../data/store';
 import type { Lang } from '../i18n';
 import { isPlaceholder, stripTodo } from '../utils';
@@ -8,28 +8,31 @@ import { isPlaceholder, stripTodo } from '../utils';
 const TEAL = '#0e7490';
 const NAVY = '#0f172a';
 
+Font.registerHyphenationCallback((word) => [word]);
+
 const s = StyleSheet.create({
-  page: { paddingTop: 0, paddingBottom: 44, paddingHorizontal: 42, fontSize: 10, fontFamily: 'Helvetica', color: '#1f2937', lineHeight: 1.35 },
-  band: { height: 8, backgroundColor: TEAL, marginHorizontal: -42, marginBottom: 26 },
+  page: { paddingTop: 0, paddingBottom: 30, paddingHorizontal: 42, fontSize: 9.6, fontFamily: 'Helvetica', color: '#1f2937', lineHeight: 1.28 },
+  band: { height: 8, backgroundColor: TEAL, marginHorizontal: -42, marginBottom: 18 },
   name: { fontSize: 24, fontFamily: 'Helvetica-Bold', color: NAVY, lineHeight: 1.25, marginBottom: 5 },
   headline: { fontSize: 12, color: TEAL, fontFamily: 'Helvetica-Bold', marginTop: 0 },
-  contact: { marginTop: 5, color: '#4b5563', fontSize: 9.5 },
+  contact: { marginTop: 5, color: '#4b5563', fontSize: 9.1 },
+  contactLine: { marginTop: 2 },
   h2: {
     fontSize: 11,
     fontFamily: 'Helvetica-Bold',
     color: TEAL,
     letterSpacing: 0.8,
-    marginTop: 14,
-    marginBottom: 6,
+    marginTop: 10,
+    marginBottom: 4,
     borderBottomWidth: 1,
     borderBottomColor: TEAL,
     paddingBottom: 2,
   },
-  item: { marginBottom: 7, paddingLeft: 7, borderLeftWidth: 1.5, borderLeftColor: '#a5d8e3' },
+  item: { marginBottom: 5, paddingLeft: 7, borderLeftWidth: 1.5, borderLeftColor: '#a5d8e3' },
   bold: { fontFamily: 'Helvetica-Bold', color: NAVY },
   meta: { color: '#4b5563', fontFamily: 'Helvetica-Oblique' },
-  bullet: { flexDirection: 'row', marginTop: 1.5 },
-  dot: { width: 10, color: TEAL },
+  bullet: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 1 },
+  dot: { width: 11, flexShrink: 0, color: TEAL },
   grow: { flex: 1 },
 });
 
@@ -64,9 +67,9 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
   const { profile, projects } = content;
   const l = labels[lang];
 
-  // minPresenceAhead keeps a heading from being stranded at the bottom of a page.
+  // Keep a heading with enough following content to avoid a page-bottom orphan.
   const heading = (text: string) => (
-    <Text style={s.h2} minPresenceAhead={60}>
+    <Text style={s.h2} minPresenceAhead={40}>
       {text}
     </Text>
   );
@@ -76,11 +79,11 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
       <View key={idx} style={s.item} wrap={false}>
         <Text style={s.bold}>{i.title[lang]}</Text>
         <Text style={s.meta}>
-          {[i.place, i.period[lang]].filter(Boolean).join(' | ')}
+          {[i.place, i.location?.[lang], i.period[lang]].filter(Boolean).join(' | ')}
         </Text>
         {i.description?.[lang] ? <Text>{i.description[lang]}</Text> : null}
         {i.bullets?.map((b, bi) => (
-          <View key={bi} style={s.bullet}>
+          <View key={bi} style={s.bullet} wrap={false}>
             <Text style={s.dot}>•</Text>
             <Text style={s.grow}>{b[lang]}</Text>
           </View>
@@ -97,11 +100,23 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
         <Text style={s.name}>{profile.name}</Text>
         <Text style={s.headline}>{profile.headline[lang]}</Text>
         <Text style={s.contact}>
-          {[profile.location, profile.email, strip(profile.linkedin), strip(profile.github)].filter(Boolean).join(' | ')}
+          {[profile.location, profile.email].filter(Boolean).join(' | ')}
+          {'\n'}
+          <Text style={s.contactLine}>
+            {[strip(profile.linkedin), strip(profile.github)].filter(Boolean).join(' | ')}
+          </Text>
         </Text>
 
         {heading(l.profile)}
         <Text>{profile.summary[lang]}</Text>
+
+        {heading(l.skills)}
+        {profile.skills.map((g, i) => (
+          <Text key={i} style={{ marginBottom: 2 }}>
+            <Text style={s.bold}>{g.label[lang]}: </Text>
+            {g.items.join(', ')}
+          </Text>
+        ))}
 
         {heading(l.experience)}
         {timeline(profile.experience)}
@@ -115,14 +130,6 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
             {timeline(profile.training)}
           </>
         ) : null}
-
-        {heading(l.skills)}
-        {profile.skills.map((g, i) => (
-          <Text key={i} style={{ marginBottom: 2 }}>
-            <Text style={s.bold}>{g.label[lang]}: </Text>
-            {g.items.join(', ')}
-          </Text>
-        ))}
 
         {profile.softSkills?.length ? (
           <>

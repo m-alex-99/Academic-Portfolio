@@ -50,6 +50,7 @@ const isStrArr = (v: unknown): boolean => isArr(v, isStr);
 
 const isTimeline = (v: unknown): boolean =>
   isObj(v) && isLoc(v.title) && isStr(v.place) && isLoc(v.period) &&
+  (v.location === undefined || isLoc(v.location)) &&
   (v.bullets === undefined || isArr(v.bullets, isLoc)) && (v.description === undefined || isLoc(v.description));
 
 const isProfile = (p: unknown): boolean =>
@@ -68,7 +69,8 @@ const isProject = (p: unknown): boolean =>
   isStr(p.slug) && isStr(p.title) && isLoc(p.summary) && isLoc(p.description) &&
   isArr(p.objectives, isLoc) && isStrArr(p.tech) &&
   isArr(p.architecture, (b) => isObj(b) && isLoc(b.title) && isLoc(b.description)) &&
-  isObj(p.links) && [p.links.code, p.links.demo, p.links.product].every(isStr);
+  isObj(p.links) && isStr(p.links.code) && isStr(p.links.demo) &&
+  (p.links.product === undefined || isStr(p.links.product));
 
 const isContent = (v: unknown): v is Content =>
   isObj(v) && isProfile(v.profile) && isArr(v.projects, isProject);

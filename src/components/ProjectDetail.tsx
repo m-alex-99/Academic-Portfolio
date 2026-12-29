@@ -63,7 +63,9 @@ export default function ProjectDetail() {
         <div className="flex flex-wrap gap-3 pt-2">
           <ActionButton href={project.links.code} label={t.fullCode} soon={t.unavailable} />
           <ActionButton href={project.links.demo} label={t.demo} soon={t.unavailable} />
-          <ActionButton href={project.links.product} label={t.product} soon={t.unavailable} />
+          {project.links.product ? (
+            <ActionButton href={project.links.product} label={t.product} soon={t.unavailable} />
+          ) : null}
         </div>
       </header>
 

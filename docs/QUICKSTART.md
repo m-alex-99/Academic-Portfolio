@@ -12,6 +12,20 @@
 
 El filtro de admin solo oculta controles en la interfaz: **no es seguridad real**. Los cambios se guardan en el navegador; no se publican automáticamente. No compartas tokens ni claves. El modo sample no carga `public/content.json`: sustituye los datos de `src/data/sample/` para personalizarlo.
 
+En el modo de edición puedes mantener las habilidades técnicas y blandas, añadir localidades opcionales (ES/EN) a las entradas de experiencia, educación y formación, y gestionar los bloques de arquitectura, sus conexiones y las capturas de cada proyecto. Las localidades aparecen en el CV generado cuando están definidas. La sección **Habilidades** solo se muestra en el modo de edición.
+
+Los borradores antiguos se migran al cargarse: se elimina el proyecto LTE retirado, se completan las conexiones y capturas que falten con los datos publicados y se actualizan los enlaces antiguos de WeCall y su tarjeta de instalador. Se conservan el perfil, los textos, enlaces y secciones personalizados existentes. Para las capturas, guarda los archivos bajo `public/`, introduce rutas relativas y añade pies localizados en ambos idiomas.
+
+**Pruebas y publicación:** ejecuta las pruebas, el build y el empaquetado de demo antes de publicar:
+
+```bash
+node --test oauth-worker/worker.test.mjs scripts/draft-migration.test.mjs
+npm run build
+npm run package:demo
+```
+
+Exporta `content.json` desde el modo de edición, colócalo en `public/content.json` junto con los nuevos recursos y abre una pull request a `main`. CI ejecuta las pruebas, el build y el empaquetado; al fusionar la pull request revisada, el workflow despliega en GitHub Pages.
+
 La plantilla copia también los datos y archivos originales del repositorio en su código fuente, aunque el build sample los excluye. Elimínalos o sustitúyelos en tu copia antes de compartirla; el ZIP de demostración no los incluye.
 
 ## English
@@ -25,6 +39,20 @@ La plantilla copia también los datos y archivos originales del repositorio en s
 **Troubleshooting:** if original content appears, check `VITE_DATASET=sample`, restart Vite and rebuild; changing variables does not alter an existing deployment. If sign-in fails, check the configured username, connection and token. If port 4173 is in use, stop the process using it or run the site with `npm run dev`. Extract the ZIP completely before opening `start.bat` or running `./start.sh`.
 
 The admin gate only hides UI controls: **it is not real security**. Edits are saved in the browser, not published automatically. Never share tokens or keys. Sample mode does not load `public/content.json`: replace the data in `src/data/sample/` to customize it.
+
+In edit mode, you can maintain technical and soft skills, add optional localized (ES/EN) locations to experience, education and training entries, and manage each project's architecture blocks, connections and screenshots. Locations appear in the generated CV when set. The **Skills** section is shown only in edit mode.
+
+Older drafts are migrated when loaded: the retired LTE project is removed, missing architecture connections and screenshots are filled from published content, and legacy WeCall links and its installer card are updated. Existing custom profile data, text, links and sections are preserved. For screenshots, put image files under `public/`, enter relative paths and add captions in both languages.
+
+**Tests and publishing:** run the tests, build and demo packaging before publishing:
+
+```bash
+node --test oauth-worker/worker.test.mjs scripts/draft-migration.test.mjs
+npm run build
+npm run package:demo
+```
+
+Export `content.json` from edit mode, place it in `public/content.json` with any new assets, and open a pull request to `main`. CI runs the tests, build and packaging; merging the reviewed pull request triggers the GitHub Pages deployment workflow.
 
 The template also copies the original repository's data and assets into its source, although the sample build excludes them. Remove or replace them in your copy before sharing it; the demo ZIP does not include them.
 

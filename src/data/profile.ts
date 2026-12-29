@@ -74,6 +74,24 @@ export const profile: Profile = {
   experience: [
     {
       title: {
+        es: 'Ingeniero de Telecomunicaciones / Software',
+        en: 'Telecommunications / Software Engineer',
+      },
+      place: 'FCC',
+      period: { es: 'Octubre 2026 – Actualidad', en: 'October 2026 – Present' },
+      bullets: [
+        {
+          es: 'Integración continua (CI/CD) sobre Azure.',
+          en: 'Continuous integration and delivery (CI/CD) on Azure.',
+        },
+        {
+          es: 'Resolución de bugs e integraciones críticas.',
+          en: 'Bug fixing and critical integrations.',
+        },
+      ],
+    },
+    {
+      title: {
         es: 'Prácticas Ingeniería (Modern Workplace)',
         en: 'Engineering Intern – Modern Workplace',
       },
@@ -101,10 +119,6 @@ export const profile: Profile = {
       },
       place: 'Freelance',
       period: { es: 'Septiembre 2021 – Junio 2025', en: 'September 2021 – June 2025' },
-      description: {
-        es: 'Docencia y apoyo académico personalizado, adaptando conceptos técnicos a cada alumno y fomentando hábitos de estudio efectivos.',
-        en: 'Delivered personalized academic support, adapting technical concepts to each student and fostering effective study habits.',
-      },
     },
   ],
   education: [

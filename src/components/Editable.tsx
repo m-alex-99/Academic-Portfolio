@@ -13,10 +13,9 @@ interface EditableProps {
   multiline?: boolean;
   as?: ElementType;
   className?: string;
-  onChange?: (value: string) => void;
 }
 
-export function Editable({ path, localized, multiline, as: Tag = 'span', className, onChange }: EditableProps) {
+export function Editable({ path, localized, multiline, as: Tag = 'span', className }: EditableProps) {
   const { content, editMode, set } = useContent();
   const { lang } = useLang();
   const full = localized ? `${path}.${lang}` : path;
@@ -29,7 +28,7 @@ export function Editable({ path, localized, multiline, as: Tag = 'span', classNa
 
   const common = {
     value,
-    onChange: (e: { target: { value: string } }) => onChange ? onChange(e.target.value) : set(full, e.target.value),
+    onChange: (e: { target: { value: string } }) => set(full, e.target.value),
     className: field,
     'aria-label': full,
     placeholder: lang === 'es' ? 'Escribe un ejemplo' : 'Enter an example',

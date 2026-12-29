@@ -166,7 +166,14 @@ export default function ProjectDetail() {
           <p className="text-sm text-slate-400">{t.showcaseEmpty}</p>
         ) : null}
         <div className="grid gap-4 sm:grid-cols-2">
-          {(project.showcase ?? []).map((image, si) => (
+          {(project.showcase ?? []).map((image, si) => {
+            const commitPath = (path: string) => {
+              if (path === image.path) return;
+              const entries: [string, unknown][] = [[`${base}.showcase.${si}.path`, path]];
+              if (image.path && project.thumbnail === image.path) entries.push([`${base}.thumbnail`, path]);
+              setMany(entries);
+            };
+            return (
             <figure key={si} className="space-y-3 rounded-lg border border-ink-700 bg-ink-900/80 p-4">
               {image.path.trim() ? (
                 <a href={assetUrl(image.path)} target="_blank" rel="noopener noreferrer">
@@ -177,12 +184,16 @@ export default function ProjectDetail() {
                 <>
                   <label className="block space-y-1 text-xs text-slate-400">
                     <span>{t.imagePath}</span>
-                    <Editable
-                      path={`${base}.showcase.${si}.path`}
-                      onChange={(path) => {
-                        const entries: [string, unknown][] = [[`${base}.showcase.${si}.path`, path]];
-                        if (image.path && project.thumbnail === image.path) entries.push([`${base}.thumbnail`, path]);
-                        setMany(entries);
+                    <input
+                      key={`${base}.showcase.${si}.path|${image.path}`}
+                      type="text"
+                      defaultValue={image.path}
+                      aria-label={`${base}.showcase.${si}.path`}
+                      className="w-full rounded border border-signal/40 bg-ink-800 px-2 py-1 text-inherit outline-none focus:border-signal"
+                      placeholder={lang === 'es' ? 'Escribe un ejemplo' : 'Enter an example'}
+                      onBlur={(e) => commitPath(e.currentTarget.value)}
+                      onKeyDown={(e) => {
+                        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') commitPath(e.currentTarget.value);
                       }}
                     />
                   </label>
@@ -220,7 +231,8 @@ export default function ProjectDetail() {
                 <figcaption className="text-sm text-slate-300">{image.caption[lang]}</figcaption>
               )}
             </figure>
-          ))}
+            );
+          })}
         </div>
         <div className="mt-3">
           <AddButton path={`${base}.showcase`} item={{ path: '', caption: { es: '', en: '' } }} label={t.addImage} />

@@ -66,17 +66,33 @@ test('selects and clears a showcase image for the project card', () => {
   assert.equal(render(makeProject([image('one.png')]), false).nodes.some((node) => node.props?.['aria-pressed'] !== undefined), false);
 });
 
-test('keeps the selected path in sync with edits and deletion', () => {
+test('keeps the selected path in sync after clearing and retyping before blur', () => {
   let result = render(makeProject([image('one.png'), image('two.png')], 'one.png'));
-  const field = result.nodes.find((node) => node.type === result.editable && node.props.path === 'projects.0.showcase.0.path');
-  field.props.onChange('renamed.png');
+  const field = result.nodes.find((node) => node.type === 'input' && node.props['aria-label'] === 'projects.0.showcase.0.path');
+  assert.equal(field.props.defaultValue, 'one.png');
+  assert.equal(field.props.onChange, undefined);
+  const input = { value: '' };
+  input.value = 'renamed.png';
+  assert.equal(result.calls.length, 0);
+  field.props.onBlur({ currentTarget: input });
   assert.deepEqual(Array.from(result.calls[0][1], (entry) => Array.from(entry)), [
     ['projects.0.showcase.0.path', 'renamed.png'], ['projects.0.thumbnail', 'renamed.png'],
   ]);
+
+  result = render(makeProject([image('one.png')], 'one.png'));
+  const shortcutField = result.nodes.find((node) => node.type === 'input' && node.props['aria-label'] === 'projects.0.showcase.0.path');
+  shortcutField.props.onKeyDown({ ctrlKey: true, shiftKey: true, key: 'E', currentTarget: { value: 'shortcut.png' } });
+  assert.deepEqual(Array.from(result.calls[0][1], (entry) => Array.from(entry)), [
+    ['projects.0.showcase.0.path', 'shortcut.png'], ['projects.0.thumbnail', 'shortcut.png'],
+  ]);
+});
+
+test('clears the selected thumbnail when its last screenshot is deleted', () => {
+  let result = render(makeProject([image('one.png'), image('two.png')], 'one.png'));
   const remove = result.nodes.filter((node) => node.type === 'button' && node.props.children?.[1] === 'Eliminar');
   remove[0].props.onClick();
-  assert.equal(result.calls[1][1][1][0], 'projects.0.thumbnail');
-  assert.equal(result.calls[1][1][1][1], '');
+  assert.equal(result.calls[0][1][1][0], 'projects.0.thumbnail');
+  assert.equal(result.calls[0][1][1][1], '');
 
   result = render(makeProject([image('one.png'), image('one.png')], 'one.png'));
   result.nodes.find((node) => node.type === 'button' && node.props.children?.[1] === 'Eliminar').props.onClick();

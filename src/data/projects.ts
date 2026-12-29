@@ -101,7 +101,7 @@ export const projects: Project[] = [
     links: {
       code: 'https://github.com/m-alex-99/wecall',
       demo: 'https://github.com/m-alex-99/wecall#getting-started',
-      product: 'https://github.com/m-alex-99/wecall/releases/tag/v0.6.0',
+      product: 'https://github.com/m-alex-99/wecall/releases/download/v0.6.0/WeCall-Setup-0.6.0.exe',
     },
   },
   {

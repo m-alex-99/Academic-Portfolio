@@ -50,6 +50,7 @@ const isStrArr = (v: unknown): boolean => isArr(v, isStr);
 
 const isTimeline = (v: unknown): boolean =>
   isObj(v) && isLoc(v.title) && isStr(v.place) && isLoc(v.period) &&
+  (v.location === undefined || isLoc(v.location)) &&
   (v.bullets === undefined || isArr(v.bullets, isLoc)) && (v.description === undefined || isLoc(v.description));
 
 const isProfile = (p: unknown): boolean =>

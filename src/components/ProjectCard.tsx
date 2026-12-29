@@ -26,8 +26,8 @@ export default function ProjectCard({ project }: { project: Project }) {
         <h3 className="text-lg font-semibold text-white">{project.title}</h3>
         <p className="line-clamp-2 text-sm text-slate-400">{project.summary[lang]}</p>
         <div className="flex flex-wrap gap-1.5">
-          {project.tech.map((x) => (
-            <TechBadge key={x} name={x} />
+          {project.tech.map((x, i) => (
+            <TechBadge key={i} name={x} />
           ))}
         </div>
         <span className="mt-auto pt-2 font-mono text-xs text-signal transition group-hover:translate-x-1">

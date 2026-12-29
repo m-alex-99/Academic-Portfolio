@@ -1,0 +1,74 @@
+import { useRef, useState } from 'react';
+import { useContent } from '../data/store';
+
+const btn = 'rounded border border-ink-700 px-3 py-1 font-mono text-xs text-slate-300 hover:border-signal hover:text-signal';
+
+export default function EditToolbar() {
+  const { editMode, toggleEdit, exportJson, importJson, reset, hasDraft } = useContent();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [msg, setMsg] = useState('');
+
+  const footer = (
+    <footer className="mx-auto flex max-w-5xl justify-end px-6 pb-8">
+      <button
+        type="button"
+        onClick={toggleEdit}
+        className="font-mono text-xs text-ink-700 transition hover:text-signal"
+        title="Modo edición (Ctrl+Shift+E)"
+      >
+        ✎
+      </button>
+    </footer>
+  );
+  if (!editMode) return footer;
+
+  return (
+    <>
+      {footer}
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-signal/40 bg-ink-900/95 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-6 py-3">
+          <span className="font-mono text-xs text-signal">● MODO EDICIÓN</span>
+          <span className="font-mono text-xs text-slate-500">
+            {hasDraft ? 'Borrador guardado en este navegador' : 'Sin cambios'}
+          </span>
+          {msg ? <span className="font-mono text-xs text-amber-400">{msg}</span> : null}
+          <div className="ml-auto flex flex-wrap gap-2">
+            <button type="button" className={btn} onClick={exportJson}>
+              Exportar content.json
+            </button>
+            <button type="button" className={btn} onClick={() => fileRef.current?.click()}>
+              Importar
+            </button>
+            <button
+              type="button"
+              className={btn}
+              onClick={() => window.confirm('¿Descartar el borrador local?') && reset()}
+            >
+              Restaurar
+            </button>
+            <button type="button" className={`${btn} border-signal text-signal`} onClick={toggleEdit}>
+              Salir
+            </button>
+          </div>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json"
+            hidden
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              try {
+                await importJson(f);
+                setMsg('');
+              } catch {
+                setMsg('Archivo no válido');
+              }
+              e.target.value = '';
+            }}
+          />
+        </div>
+      </div>
+    </>
+  );
+}

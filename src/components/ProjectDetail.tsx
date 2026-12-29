@@ -1,9 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
-import { projects } from '../data/projects';
+import { useContent } from '../data/store';
+import { AddButton, Editable, EditableTags, RemoveButton } from './Editable';
 import { useLang } from '../i18n';
 import { assetUrl, isPlaceholder } from '../utils';
 import SectionTitle from './SectionTitle';
-import TechBadge from './TechBadge';
 
 function ActionButton({ href, label, soon }: { href: string; label: string; soon: string }) {
   if (isPlaceholder(href)) {
@@ -23,7 +23,10 @@ function ActionButton({ href, label, soon }: { href: string; label: string; soon
 export default function ProjectDetail() {
   const { slug } = useParams();
   const { lang, t } = useLang();
-  const project = projects.find((p) => p.slug === slug);
+  const { content, editMode } = useContent();
+  const idx = content.projects.findIndex((p) => p.slug === slug);
+  const project = content.projects[idx];
+  const base = `projects.${idx}`;
 
   const back = (
     <Link to="/" className="font-mono text-sm text-signal hover:underline">
@@ -44,12 +47,19 @@ export default function ProjectDetail() {
     <main className="mx-auto max-w-4xl space-y-10 px-6 py-10">
       {back}
       <header className="space-y-4">
-        <h1 className="text-4xl font-bold tracking-tight text-white">{project.title}</h1>
-        <div className="flex flex-wrap gap-1.5">
-          {project.tech.map((x) => (
-            <TechBadge key={x} name={x} />
-          ))}
-        </div>
+        <h1 className="text-4xl font-bold tracking-tight text-white"><Editable path={`${base}.title`} /></h1>
+        <EditableTags path={`${base}.tech`} />
+        {editMode ? (
+          <div className="space-y-2">
+            <Editable path={`${base}.summary`} localized />
+            {(['code', 'demo', 'product'] as const).map((k) => (
+              <div key={k} className="flex items-center gap-2">
+                <span className="w-16 font-mono text-xs text-slate-500">{k}</span>
+                <Editable path={`${base}.links.${k}`} />
+              </div>
+            ))}
+          </div>
+        ) : null}
         <div className="flex flex-wrap gap-3 pt-2">
           <ActionButton href={project.links.code} label={t.fullCode} soon={t.unavailable} />
           <ActionButton href={project.links.demo} label={t.demo} soon={t.unavailable} />
@@ -57,7 +67,7 @@ export default function ProjectDetail() {
         </div>
       </header>
 
-      <p className="leading-relaxed text-slate-300">{project.description[lang]}</p>
+      <div className="leading-relaxed text-slate-300"><Editable path={`${base}.description`} localized multiline /></div>
 
       {project.media ? (
         <section className="space-y-4 rounded-lg border border-ink-700 bg-ink-900/80 p-5">
@@ -89,22 +99,25 @@ export default function ProjectDetail() {
       <section>
         <SectionTitle>{t.objectives}</SectionTitle>
         <ul className="space-y-2 text-slate-300">
-          {project.objectives.map((o) => (
-            <li key={o.es} className="flex gap-3">
+          {project.objectives.map((_, oi) => (
+            <li key={oi} className="flex items-start gap-3">
               <span className="font-mono text-signal">›</span>
-              {o[lang]}
+              <span className="flex-1"><Editable path={`${base}.objectives.${oi}`} localized /></span>
+              <RemoveButton path={`${base}.objectives`} index={oi} label="" />
             </li>
           ))}
         </ul>
+        <div className="mt-3"><AddButton path={`${base}.objectives`} item={{ es: 'Nuevo objetivo', en: 'New objective' }} label="objetivo" /></div>
       </section>
 
       <section>
         <SectionTitle>{t.architecture}</SectionTitle>
         <div className="grid gap-4 sm:grid-cols-2">
-          {project.architecture.map((b) => (
-            <div key={b.title.es} className="rounded-lg border border-ink-700 bg-ink-900/80 p-5">
-              <h3 className="font-mono text-sm text-signal">{b.title[lang]}</h3>
-              <p className="mt-2 text-sm text-slate-400">{b.description[lang]}</p>
+          {project.architecture.map((b, bi) => (
+            <div key={bi} className="space-y-2 rounded-lg border border-ink-700 bg-ink-900/80 p-5">
+              <h3 className="font-mono text-sm text-signal"><Editable path={`${base}.architecture.${bi}.title`} localized /></h3>
+              <div className="text-sm text-slate-400"><Editable path={`${base}.architecture.${bi}.description`} localized multiline /></div>
+              <RemoveButton path={`${base}.architecture`} index={bi} />
               {b.image ? (
                 <img src={assetUrl(b.image)} alt={b.title[lang]} className="mt-3 w-full rounded" />
               ) : null}

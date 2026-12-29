@@ -5,20 +5,42 @@ import ProjectDetail from './components/ProjectDetail';
 import ResumeSection from './components/ResumeSection';
 import SectionTitle from './components/SectionTitle';
 import SkillsSection from './components/SkillsSection';
-import { projects } from './data/projects';
+import EditToolbar from './components/EditToolbar';
+import { AddButton } from './components/Editable';
+import type { Project } from './data/projects';
+import { DataProvider, useContent } from './data/store';
 import { LangProvider, useLang } from './i18n';
+
+const newProject = (): Project => {
+  const n = Date.now().toString(36);
+  const l = (es: string, en = es) => ({ es, en });
+  return {
+    slug: `proyecto-${n}`,
+    title: 'Nuevo proyecto',
+    summary: l('Resumen breve'),
+    description: l('Descripción detallada'),
+    tech: [],
+    objectives: [],
+    architecture: [],
+    links: { code: '[TODO: URL]', demo: '[TODO: URL]', product: '[TODO: URL]' },
+  };
+};
 
 function Home() {
   const { t } = useLang();
+  const { content } = useContent();
   return (
     <main className="mx-auto max-w-5xl space-y-14 px-6 pb-20">
       <ResumeSection />
       <section>
         <SectionTitle>{t.projects}</SectionTitle>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p) => (
+          {content.projects.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
+        </div>
+        <div className="mt-4">
+          <AddButton path="projects" item={newProject()} label="proyecto" />
         </div>
       </section>
       <SkillsSection />
@@ -29,6 +51,7 @@ function Home() {
 export default function App() {
   return (
     <LangProvider>
+      <DataProvider>
       <header className="sticky top-0 z-10 border-b border-ink-700 bg-ink-950/80 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
           <Link to="/" className="font-mono text-sm text-slate-200">
@@ -41,6 +64,8 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
       </Routes>
+      <EditToolbar />
+      </DataProvider>
     </LangProvider>
   );
 }

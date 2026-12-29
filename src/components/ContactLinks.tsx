@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { profile } from '../data/profile';
+import { useContent } from '../data/store';
+import { Editable } from './Editable';
 
 const icons: Record<string, ReactNode> = {
   github: (
@@ -13,13 +14,26 @@ const icons: Record<string, ReactNode> = {
   ),
 };
 
-const links = [
-  { key: 'github', label: profile.github.replace(/\/$/, '').split('/').pop() ?? '', href: profile.github },
-  { key: 'linkedin', label: profile.linkedin.replace(/\/$/, '').split('/').pop() ?? '', href: profile.linkedin },
-  { key: 'email', label: profile.email, href: `mailto:${profile.email}` },
-];
-
 export default function ContactLinks() {
+  const { content, editMode } = useContent();
+  const { profile } = content;
+  const links = [
+    { key: 'github', label: profile.github.replace(/\/$/, '').split('/').pop() ?? '', href: profile.github },
+    { key: 'linkedin', label: profile.linkedin.replace(/\/$/, '').split('/').pop() ?? '', href: profile.linkedin },
+    { key: 'email', label: profile.email, href: `mailto:${profile.email}` },
+  ];
+  if (editMode) {
+    return (
+      <ul className="w-full space-y-2">
+        {links.map((l) => (
+          <li key={l.key} className="flex items-center gap-2">
+            <span className="w-16 font-mono text-xs text-slate-500">{l.key}</span>
+            <Editable path={`profile.${l.key}`} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <ul className="flex flex-wrap gap-x-6 gap-y-2">
       {links.map((l) => (

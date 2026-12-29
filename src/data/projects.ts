@@ -35,24 +35,28 @@ export const projects: Project[] = [
     title: 'WeCall',
     thumbnail: 'assets/wecall.png', // [TODO: add image to public/assets]
     summary: {
-      es: 'Videotelefonía IP en tiempo real: línea futura de mi TFG, evolucionada con WebSockets.',
-      en: 'Real-time IP videotelephony: future line of my B.Sc. thesis, evolved with WebSockets.',
+      es: 'Espacio virtual para colaborar por voz, vídeo y gráficamente. Nació como mi TFG y se reconstruye con vibe coding.',
+      en: 'A virtual space to collaborate by voice, video and graphics. Born as my thesis, rebuilt with vibe coding.',
     },
     description: {
-      es: 'Evolución de la aplicación de videotelefonía IP desarrollada en el TFG (señalización SIP/SDP y streaming de audio y vídeo sobre RTP/RTCP). [TODO: describir el alcance concreto de WeCall]',
-      en: 'Evolution of the IP videotelephony application built for my B.Sc. thesis (SIP/SDP signaling and audio/video streaming over RTP/RTCP). [TODO: describe the concrete scope of WeCall]',
+      es: 'WeCall nació como mi TFG, con un enfoque académico: una aplicación de videotelefonía IP con señalización SIP/SDP y audio y vídeo sobre RTP/RTCP. Al apoyarse en librerías antiguas, resultaba difícil de probar en entornos modernos por problemas de compatibilidad. Por eso planteé esta nueva versión, que sigue la filosofía del vibe coding: programo agentes, planes y skills para refactorizar WeCall hasta convertirlo en una aplicación moderna, manteniendo la idea original de crear un espacio virtual donde un grupo de usuarios pueda colaborar por voz, vídeo y de forma gráfica.',
+      en: 'WeCall started as my B.Sc. thesis project, with an academic focus: an IP videotelephony application with SIP/SDP signaling and audio/video over RTP/RTCP. Because it relied on outdated libraries, it was hard to run in modern environments due to compatibility issues. That is why I started this new version, following the modern philosophy of vibe coding: I build agents, plans and skills to refactor WeCall into a modern application, while keeping the original idea of creating a virtual space where a group of users can collaborate by voice, video and graphically.',
     },
     objectives: [
       {
-        es: 'Comunicación de audio y vídeo en tiempo real con baja latencia.',
-        en: 'Low-latency real-time audio and video communication.',
+        es: 'Crear un espacio virtual donde un grupo de usuarios colabore por voz, vídeo y de forma gráfica.',
+        en: 'Create a virtual space where a group of users can collaborate by voice, video and graphically.',
       },
       {
-        es: '[TODO: objetivos específicos de WeCall]',
-        en: '[TODO: WeCall-specific objectives]',
+        es: 'Modernizar el TFG original, superando los problemas de compatibilidad de sus librerías antiguas.',
+        en: 'Modernize the original thesis project, overcoming the compatibility issues of its outdated libraries.',
+      },
+      {
+        es: 'Refactorizar con vibe coding: agentes, planes y skills.',
+        en: 'Refactor through vibe coding: agents, plans and skills.',
       },
     ],
-    tech: ['WebSockets', 'SIP/SDP', 'RTP/RTCP', '[TODO: stack final]'],
+    tech: ['WebSockets', 'SIP/SDP', 'RTP/RTCP', 'AI Agents', '[TODO: stack final]'],
     architecture: [
       {
         title: { es: 'Señalización', en: 'Signaling' },

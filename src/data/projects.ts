@@ -151,6 +151,12 @@ export const projects: Project[] = [
       },
     ],
     tech: ['React 19', 'TypeScript', 'Vite', 'Tauri 2', 'WebRTC', 'LiveKit', 'Fastify 5', 'zod', 'Yjs', 'SQLite', 'Vitest', 'npm workspaces'],
+    showcase: [
+      { path: 'media/wecall-login.png', caption: { es: 'Login · Inicio de sesión', en: 'Login · Sign-in screen' } },
+      { path: 'media/wecall-home.png', caption: { es: 'Home · Inicio con datos de demostración', en: 'Home · Dashboard with demo data' } },
+      { path: 'media/wecall-people.png', caption: { es: 'Personas · Contactos y chat privado con datos de demostración', en: 'People · Contacts and private chat with demo data' } },
+      { path: 'media/wecall-profile.png', caption: { es: 'Perfil · Preferencias y dispositivos con una cuenta de demostración', en: 'Profile · Preferences and devices with a demo account' } },
+    ],
     architectureConnections: [
       { from: { es: 'Cliente React / Tauri', en: 'React / Tauri client' }, to: { es: 'Servidor Fastify', en: 'Fastify server' }, label: { es: 'Cuentas, chat y salas', en: 'Accounts, chat and rooms' } },
       { from: { es: 'Servidor Fastify', en: 'Fastify server' }, to: { es: 'Base de datos SQLite', en: 'SQLite database' }, label: { es: 'Persistencia', en: 'Persistence' } },

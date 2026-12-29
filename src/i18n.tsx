@@ -9,6 +9,11 @@ export interface Localized {
 
 const ui = {
   es: {
+    navigation: 'Acceso rápido a secciones',
+    navProfile: 'perfil',
+    navExperience: 'experiencia & formación',
+    navProjects: 'proyectos',
+    navSkills: 'habilidades',
     about: 'Perfil',
     skills: 'Habilidades técnicas',
     softSkills: 'Habilidades blandas',
@@ -43,6 +48,11 @@ const ui = {
     viewProject: 'Ver proyecto',
   },
   en: {
+    navigation: 'Section shortcuts',
+    navProfile: 'profile',
+    navExperience: 'experience & education',
+    navProjects: 'projects',
+    navSkills: 'skills',
     about: 'Profile',
     skills: 'Technical skills',
     softSkills: 'Soft skills',

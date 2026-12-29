@@ -37,7 +37,7 @@ function Home() {
   return (
     <main className="mx-auto max-w-5xl space-y-14 px-6 pb-20">
       <ResumeSection />
-      <section>
+      <section id="projects" className="scroll-mt-28">
         <SectionTitle>{t.projects}</SectionTitle>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {content.projects.map((p, i) => (
@@ -95,17 +95,57 @@ function Home() {
           <AddButton path="projects" item={newProject()} label="proyecto" />
         </div>
       </section>
-      <SkillsSection />
+      {editMode ? <SkillsSection /> : null}
     </main>
   );
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
   return null;
+}
+
+function SiteHeader() {
+  const { t } = useLang();
+  const { editMode } = useContent();
+  const nav = [
+    { id: 'profile', label: 'navProfile' },
+    { id: 'experience', label: 'navExperience' },
+    { id: 'projects', label: 'navProjects' },
+    { id: 'skills', label: 'navSkills' },
+  ] as const;
+  return (
+    <header className="sticky top-0 z-10 border-b border-ink-700 bg-ink-950/80 backdrop-blur">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3 sm:flex-nowrap sm:px-6">
+        <Link to="/" className="shrink-0 font-mono text-sm text-slate-200">
+          <span className="text-signal">~/</span>portfolio<span className="animate-pulse text-signal">_</span>
+        </Link>
+        <nav aria-label={t.navigation} className="order-3 flex w-full min-w-0 gap-4 overflow-x-auto font-mono text-xs sm:order-none sm:w-auto sm:flex-1 sm:gap-3 sm:text-sm">
+          {nav.filter(({ id }) => id !== 'skills' || editMode).map(({ id, label }) => (
+            <Link
+              key={id}
+              to={{ pathname: '/', hash: `#${id}` }}
+              className="shrink-0 rounded px-1 py-1 text-slate-400 transition hover:text-signal focus-visible:outline focus-visible:outline-1 focus-visible:outline-signal"
+            >
+              <span className="text-signal">/</span>{t[label]}
+            </Link>
+          ))}
+        </nav>
+        <div className="ml-auto flex shrink-0 items-center">
+          <AiToggle />
+          <EditToggle />
+          <LanguageToggle />
+        </div>
+      </div>
+    </header>
+  );
 }
 
 export default function App() {
@@ -114,18 +154,7 @@ export default function App() {
       <AdminProvider>
       <DataProvider>
       <ScrollToTop />
-      <header className="sticky top-0 z-10 border-b border-ink-700 bg-ink-950/80 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
-          <Link to="/" className="font-mono text-sm text-slate-200">
-            <span className="text-signal">~/</span>portfolio<span className="animate-pulse text-signal">_</span>
-          </Link>
-          <div className="flex items-center">
-            <AiToggle />
-            <EditToggle />
-            <LanguageToggle />
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />

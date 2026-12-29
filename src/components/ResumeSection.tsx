@@ -13,10 +13,10 @@ const emptyItem: TimelineItem = {
   period: { es: 'Periodo', en: 'Period' },
 };
 
-function Timeline({ title, path, items }: { title: string; path: string; items: TimelineItem[] }) {
+function Timeline({ id, title, path, items }: { id?: string; title: string; path: string; items: TimelineItem[] }) {
   const { editMode } = useContent();
   return (
-    <div>
+    <section id={id} className="scroll-mt-28">
       <SectionTitle>{title}</SectionTitle>
       <ul className="space-y-6">
         {items.map((i, idx) => {
@@ -63,7 +63,7 @@ function Timeline({ title, path, items }: { title: string; path: string; items: 
       <div className="mt-4">
         <AddButton path={path} item={emptyItem} label="entrada" />
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -97,17 +97,17 @@ export default function ResumeSection() {
         </p>
       </section>
 
-      <section>
+      <section id="profile" className="scroll-mt-28">
         <SectionTitle>{t.about}</SectionTitle>
         <div className="max-w-3xl leading-relaxed text-slate-300">
           <Editable path="profile.summary" localized multiline />
         </div>
       </section>
 
-      <div className="grid gap-12 md:grid-cols-2">
+      <div id="experience" className="grid scroll-mt-28 gap-12 md:grid-cols-2">
         <Timeline title={t.experience} path="profile.experience" items={profile.experience} />
         <div className="space-y-12">
-          <Timeline title={t.education} path="profile.education" items={profile.education} />
+          <Timeline id="education" title={t.education} path="profile.education" items={profile.education} />
           <Timeline title={t.training} path="profile.training" items={profile.training} />
           <div>
             <SectionTitle>{t.languages}</SectionTitle>

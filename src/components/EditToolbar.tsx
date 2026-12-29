@@ -1,10 +1,13 @@
 import { useRef, useState } from 'react';
 import { useContent } from '../data/store';
+import { useAdmin } from '../admin';
 
 const btn = 'rounded border border-ink-700 px-3 py-1 font-mono text-xs text-slate-300 hover:border-signal hover:text-signal';
 
 export function EditToggle() {
   const { editMode, toggleEdit } = useContent();
+  const { isAdmin } = useAdmin();
+  if (!isAdmin) return null;
   return (
     <button
       type="button"

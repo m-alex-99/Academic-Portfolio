@@ -1,0 +1,150 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+
+// Only this GitHub account unlocks the admin tools (edit mode and AI assistant).
+export const OWNER_LOGIN = 'm-alex-99';
+const TOKEN_KEY = 'portfolio.admin.token.v1';
+
+interface AdminCtx {
+  isAdmin: boolean;
+  checking: boolean;
+  login: (token: string) => Promise<boolean>;
+  logout: () => void;
+}
+
+const Ctx = createContext<AdminCtx | null>(null);
+
+async function isOwner(token: string): Promise<boolean> {
+  try {
+    const r = await fetch('https://api.github.com/user', {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+    });
+    if (!r.ok) return false;
+    const u = (await r.json()) as { login?: string };
+    return u.login?.toLowerCase() === OWNER_LOGIN;
+  } catch {
+    return false;
+  }
+}
+
+const readToken = () => {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+};
+
+export function AdminProvider({ children }: { children: ReactNode }) {
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [checking, setChecking] = useState(() => readToken() !== null);
+
+  // Re-verify the stored token on every load so a revoked token stops granting access.
+  useEffect(() => {
+    const token = readToken();
+    if (!token) return;
+    isOwner(token).then((ok) => {
+      if (!ok) localStorage.removeItem(TOKEN_KEY);
+      setIsAdmin(ok);
+      setChecking(false);
+    });
+  }, []);
+
+  const login = useCallback(async (token: string) => {
+    const t = token.trim();
+    const ok = t !== '' && (await isOwner(t));
+    if (ok) {
+      try {
+        localStorage.setItem(TOKEN_KEY, t);
+      } catch {
+        /* session-only access if storage is blocked */
+      }
+    }
+    setIsAdmin(ok);
+    return ok;
+  }, []);
+
+  const logout = useCallback(() => {
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+    } catch {
+      /* ignore */
+    }
+    setIsAdmin(false);
+  }, []);
+
+  const value = useMemo(() => ({ isAdmin, checking, login, logout }), [isAdmin, checking, login, logout]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function useAdmin(): AdminCtx {
+  const c = useContext(Ctx);
+  if (!c) throw new Error('useAdmin must be used inside AdminProvider');
+  return c;
+}
+
+export function AdminLogin() {
+  const { isAdmin, checking, login, logout } = useAdmin();
+  const [token, setToken] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    const ok = await login(token);
+    setBusy(false);
+    setToken('');
+    if (!ok) setError(`Token no válido o la cuenta no es @${OWNER_LOGIN}.`);
+  };
+
+  return (
+    <main className="mx-auto max-w-xl space-y-5 px-6 py-16">
+      <h1 className="font-mono text-xl text-white">
+        <span className="text-signal">$</span> admin
+      </h1>
+      {checking ? (
+        <p className="text-slate-400">Comprobando…</p>
+      ) : isAdmin ? (
+        <div className="space-y-4">
+          <p className="text-slate-300">
+            Sesión iniciada como <span className="text-signal">@{OWNER_LOGIN}</span>. Ya ves ✎ (edición) y ✦ (IA) en la cabecera.
+          </p>
+          <div className="flex gap-3">
+            <Link to="/" className="rounded border border-signal px-3 py-1 font-mono text-sm text-signal">
+              Ir al portfolio
+            </Link>
+            <button type="button" onClick={logout} className="rounded border border-ink-700 px-3 py-1 font-mono text-sm text-slate-300">
+              Cerrar sesión
+            </button>
+          </div>
+        </div>
+      ) : (
+        <form onSubmit={submit} className="space-y-4">
+          <p className="text-sm text-slate-400">
+            Solo la cuenta <span className="text-slate-200">@{OWNER_LOGIN}</span> puede usar el modo edición y el asistente de IA. Pega un token de GitHub
+            (Settings → Developer settings → Personal access tokens, sin permisos adicionales). Solo se usa para comprobar tu usuario y se guarda en este navegador.
+          </p>
+          <input
+            type="password"
+            autoComplete="off"
+            value={token}
+            onChange={(e) => setToken(e.target.value)}
+            placeholder="github_pat_…"
+            aria-label="Token de GitHub"
+            className="w-full rounded border border-ink-700 bg-ink-900 px-3 py-2 font-mono text-sm text-slate-200"
+          />
+          {error ? <p className="text-sm text-amber-400">{error}</p> : null}
+          <button
+            type="submit"
+            disabled={busy || !token.trim()}
+            className="rounded border border-signal px-3 py-1 font-mono text-sm text-signal disabled:opacity-40"
+          >
+            {busy ? 'Verificando…' : 'Entrar'}
+          </button>
+        </form>
+      )}
+    </main>
+  );
+}

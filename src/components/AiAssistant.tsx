@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { downloadGeneratedCv } from '../cv/downloadCv';
 import { useContent } from '../data/store';
+import { useAdmin } from '../admin';
 import { useLang } from '../i18n';
 import type { Localized } from '../i18n';
 import type { Profile, SkillGroup, SoftSkill } from '../data/profile';
@@ -9,6 +10,8 @@ const STORAGE_KEY = 'portfolio.ai.v1';
 const AI_TOGGLE_EVENT = 'portfolio:toggle-ai';
 
 export function AiToggle() {
+  const { isAdmin } = useAdmin();
+  if (!isAdmin) return null;
   return (
     <button
       type="button"
@@ -164,6 +167,11 @@ function mergeProposal(profile: Profile, proposal: Proposal): Profile {
 }
 
 export default function AiAssistant() {
+  const { isAdmin } = useAdmin();
+  return isAdmin ? <AiPanel /> : null;
+}
+
+function AiPanel() {
   const { content, setMany } = useContent();
   const { lang } = useLang();
   const [offer, setOffer] = useState('');

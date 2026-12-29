@@ -3,28 +3,29 @@ import { useContent } from '../data/store';
 
 const btn = 'rounded border border-ink-700 px-3 py-1 font-mono text-xs text-slate-300 hover:border-signal hover:text-signal';
 
+export function EditToggle() {
+  const { editMode, toggleEdit } = useContent();
+  return (
+    <button
+      type="button"
+      onClick={toggleEdit}
+      title="Modo edición (Ctrl+Shift+E)"
+      aria-pressed={editMode}
+      className={`mr-3 rounded border px-2.5 py-1 font-mono text-sm transition ${editMode ? 'border-signal bg-signal/20 text-signal' : 'border-ink-700 text-slate-400 hover:border-signal hover:text-signal'}`}
+    >
+      ✎
+    </button>
+  );
+}
+
 export default function EditToolbar() {
   const { editMode, toggleEdit, exportJson, importJson, reset, hasDraft } = useContent();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState('');
 
-  const footer = (
-    <footer className="mx-auto flex max-w-5xl justify-end px-6 pb-8">
-      <button
-        type="button"
-        onClick={toggleEdit}
-        className="font-mono text-xs text-ink-700 transition hover:text-signal"
-        title="Modo edición (Ctrl+Shift+E)"
-      >
-        ✎
-      </button>
-    </footer>
-  );
-  if (!editMode) return footer;
-
+  if (!editMode) return null;
   return (
     <>
-      {footer}
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-signal/40 bg-ink-900/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-6 py-3">
           <span className="font-mono text-xs text-signal">● MODO EDICIÓN</span>

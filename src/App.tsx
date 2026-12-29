@@ -5,7 +5,7 @@ import ProjectDetail from './components/ProjectDetail';
 import ResumeSection from './components/ResumeSection';
 import SectionTitle from './components/SectionTitle';
 import SkillsSection from './components/SkillsSection';
-import EditToolbar from './components/EditToolbar';
+import EditToolbar, { EditToggle } from './components/EditToolbar';
 import { AddButton } from './components/Editable';
 import type { Project } from './data/projects';
 import { DataProvider, useContent } from './data/store';
@@ -57,7 +57,10 @@ export default function App() {
           <Link to="/" className="font-mono text-sm text-slate-200">
             <span className="text-signal">~/</span>portfolio<span className="animate-pulse text-signal">_</span>
           </Link>
-          <LanguageToggle />
+          <div className="flex items-center">
+            <EditToggle />
+            <LanguageToggle />
+          </div>
         </div>
       </header>
       <Routes>

@@ -5,7 +5,7 @@ import ts from 'typescript';
 
 const source = await readFile(new URL('../src/data/draftMigration.ts', import.meta.url), 'utf8');
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
-const { upgradeWeCallDraft } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+const { upgradeWeCallDraft, upgradeProjectDrafts } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
 
 const published = {
   links: { code: 'https://example.com/code', demo: 'https://example.com/demo', product: 'https://example.com/installer' },
@@ -55,4 +55,29 @@ test('adds the installer card once without replacing a customized draft', () => 
 
   const existing = { ...draft, projects: [{ ...draft.projects[0], architecture: [custom, installer] }] };
   assert.deepEqual(upgradeWeCallDraft(existing, current).projects[0].architecture, [custom, installer]);
+});
+
+test('adds new optional project sections to old drafts without replacing custom sections', () => {
+  const published = [
+    {
+      slug: 'portfolio',
+      links: { code: 'https://example.com/portfolio', demo: 'https://example.com/demo' },
+      architectureConnections: [{ from: { es: 'A', en: 'A' }, to: { es: 'B', en: 'B' }, label: { es: 'C', en: 'C' } }],
+      showcase: [{ path: 'media/portfolio.png', caption: { es: 'Portfolio', en: 'Portfolio' } }],
+    },
+  ];
+  const draft = { profile: { name: 'Custom' }, projects: [{ slug: 'portfolio', links: published[0].links }] };
+  const upgraded = upgradeProjectDrafts(draft, published);
+  assert.deepEqual(upgraded.projects[0].architectureConnections, published[0].architectureConnections);
+  assert.deepEqual(upgraded.projects[0].showcase, published[0].showcase);
+
+  const custom = {
+    ...draft,
+    projects: [{
+      ...draft.projects[0],
+      architectureConnections: [],
+      showcase: [{ path: 'media/custom.png', caption: { es: 'Personalizada', en: 'Custom' } }],
+    }],
+  };
+  assert.equal(upgradeProjectDrafts(custom, published), custom);
 });

@@ -43,3 +43,27 @@ export function upgradeWeCallDraft(content: Content, published: Project | undefi
     ...(installerCardUpdated ? { wecallInstallerCardUpdated: true } : {}),
   } : content;
 }
+
+export function upgradeProjectDrafts(content: Content, publishedProjects: Project[]): Content {
+  let changed = false;
+  const weCall = publishedProjects.find((project) => project.slug === 'wecall');
+  let upgraded = upgradeWeCallDraft(content, weCall);
+
+  const projects = upgraded.projects.map((project) => {
+    const published = publishedProjects.find((candidate) => candidate.slug === project.slug);
+    if (!published) return project;
+
+    let next = project;
+    if (project.architectureConnections === undefined && published.architectureConnections !== undefined) {
+      next = { ...next, architectureConnections: published.architectureConnections };
+      changed = true;
+    }
+    if (project.showcase === undefined && published.showcase !== undefined) {
+      next = { ...next, showcase: published.showcase };
+      changed = true;
+    }
+    return next;
+  });
+
+  return changed ? { ...upgraded, projects } : upgraded;
+}

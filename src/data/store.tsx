@@ -15,7 +15,7 @@ import { projects as sampleProjects } from './sample/projects';
 import type { Localized } from '../i18n';
 import { assetUrl } from '../utils';
 import { useAdmin } from '../admin';
-import { upgradeWeCallDraft } from './draftMigration';
+import { upgradeProjectDrafts } from './draftMigration';
 
 export interface Content {
   profile: Profile;
@@ -115,7 +115,7 @@ function loadDraft(): { content: Content; upgraded: boolean } | null {
     const parsed: unknown = raw ? JSON.parse(raw) : null;
     if (!isContent(parsed)) return null;
     const normalized = normalize(parsed);
-    const content = SAMPLE ? normalized : upgradeWeCallDraft(normalized, defaultProjects.find((p) => p.slug === 'wecall'));
+    const content = SAMPLE ? normalized : upgradeProjectDrafts(normalized, defaultProjects);
     return { content, upgraded: content !== normalized };
   } catch {
     return null;
@@ -230,7 +230,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         const parsed: unknown = JSON.parse(await file.text());
         if (!isContent(parsed)) throw new Error('Formato no válido');
         const normalized = normalize(parsed);
-        commit(SAMPLE ? normalized : upgradeWeCallDraft(normalized, defaultProjects.find((p) => p.slug === 'wecall')));
+        commit(SAMPLE ? normalized : upgradeProjectDrafts(normalized, defaultProjects));
       },
       reset: () => {
         try {

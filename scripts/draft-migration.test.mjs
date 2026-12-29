@@ -81,7 +81,6 @@ test('adds new optional project sections to old drafts without replacing custom 
   };
   assert.equal(upgradeProjectDrafts(custom, published), custom);
 });
-
 test('removes the retired LTE project from old drafts', () => {
   const published = [{ slug: 'portfolio', links: { code: 'https://example.com', demo: 'https://example.com' } }];
   const draft = {

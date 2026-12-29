@@ -1,0 +1,6 @@
+name = "portfolio-oauth"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+
+# Configure CALLBACK_URL and GITHUB_CLIENT_ID in Cloudflare Workers settings.
+# Set GITHUB_CLIENT_SECRET as a Worker secret, never in this file.

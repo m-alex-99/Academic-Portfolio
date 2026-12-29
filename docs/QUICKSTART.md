@@ -4,7 +4,7 @@
 
 **Requisitos:** Node.js 20 o posterior y npm; Git para clonar. Para el ZIP solo hace falta Node.js. El inicio de sesión de GitHub y las fuentes externas requieren conexión.
 
-1. Pulsa **Use this template** en GitHub, crea tu repositorio y clónalo. En la copia, configura **Settings > Pages > GitHub Actions**. En **Settings > Secrets and variables > Actions > Variables**, crea `VITE_DATASET=sample` y `VITE_OWNER_LOGIN` con tu usuario de GitHub; ejecuta de nuevo el workflow de despliegue. Son valores públicos, nunca tokens.
+1. Pulsa **Use this template** en GitHub, crea tu repositorio y clónalo. En la copia, configura **Settings > Pages > GitHub Actions**. El despliegue detecta automáticamente el propietario del repositorio, por lo que no necesitas configurar `VITE_OWNER_LOGIN`. Si el repositorio pertenece a una organización, crea esa variable en **Settings > Secrets and variables > Actions > Variables** con tu usuario personal de GitHub. Para publicar los datos ficticios, crea también `VITE_DATASET=sample` y ejecuta de nuevo el workflow. Son valores de configuración públicos, nunca tokens.
 2. Ejecuta `npm install`. Crea `.env.local` en la raíz con `VITE_DATASET=sample` y `VITE_OWNER_LOGIN=tu-usuario` en líneas separadas.
 3. Ejecuta `npm run dev` y abre la URL indicada. Deberías ver «Nombre Apellido», proyectos ficticios y el selector ES/EN; **Descargar CV** genera un PDF con esos datos. Para abrir las herramientas visita `#/admin` y usa un token propio sin permisos adicionales.
 
@@ -18,7 +18,7 @@ La plantilla copia también los datos y archivos originales del repositorio en s
 
 **Requirements:** Node.js 20 or later and npm; Git to clone. The ZIP only needs Node.js. GitHub sign-in and external fonts require a connection.
 
-1. Click **Use this template** on GitHub, create your repository and clone it. In the copy, select **Settings > Pages > GitHub Actions**. Under **Settings > Secrets and variables > Actions > Variables**, create `VITE_DATASET=sample` and set `VITE_OWNER_LOGIN` to your GitHub username; rerun the deployment workflow. These are public values, never tokens.
+1. Click **Use this template** on GitHub, create your repository and clone it. In the copy, select **Settings > Pages > GitHub Actions**. Deployment automatically detects the repository owner, so `VITE_OWNER_LOGIN` is not needed. For an organization-owned repository, set that variable under **Settings > Secrets and variables > Actions > Variables** to your personal GitHub username. To publish fictional data, also create `VITE_DATASET=sample` and rerun the deployment workflow. These are public settings, never tokens.
 2. Run `npm install`. Create `.env.local` at the root with `VITE_DATASET=sample` and `VITE_OWNER_LOGIN=your-username` on separate lines.
 3. Run `npm run dev` and open the displayed URL. You should see “Nombre Apellido”, fictional projects and the ES/EN selector; **Download CV** generates a PDF with those values. To access the tools, visit `#/admin` and use your own token without extra permissions.
 

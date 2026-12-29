@@ -26,7 +26,7 @@ jobs:
       - run: npm run build
         env:
           VITE_DATASET: ${{ vars.VITE_DATASET }}
-          VITE_OWNER_LOGIN: ${{ vars.VITE_OWNER_LOGIN }}
+          VITE_OWNER_LOGIN: ${{ vars.VITE_OWNER_LOGIN || github.repository_owner }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -24,6 +24,9 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_DATASET: ${{ vars.VITE_DATASET }}
+          VITE_OWNER_LOGIN: ${{ vars.VITE_OWNER_LOGIN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

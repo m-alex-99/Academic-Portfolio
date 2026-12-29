@@ -2,8 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { Link } from 'react-router-dom';
 
 // Only this GitHub account unlocks the admin tools (edit mode and AI assistant).
-export const OWNER_LOGIN = 'm-alex-99';
-const TOKEN_KEY = 'portfolio.admin.token.v1';
+export const OWNER_LOGIN = import.meta.env.VITE_OWNER_LOGIN?.trim() || (import.meta.env.VITE_DATASET === 'sample' ? 'usuario-ejemplo' : 'm-alex-99');
+const TOKEN_KEY = import.meta.env.VITE_DATASET === 'sample' ? 'portfolio.sample.admin.token.v1' : 'portfolio.admin.token.v1';
 
 interface AdminCtx {
   isAdmin: boolean;
@@ -21,7 +21,7 @@ async function isOwner(token: string): Promise<boolean> {
     });
     if (!r.ok) return false;
     const u = (await r.json()) as { login?: string };
-    return u.login?.toLowerCase() === OWNER_LOGIN;
+    return u.login?.toLowerCase() === OWNER_LOGIN.toLowerCase();
   } catch {
     return false;
   }

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useContent } from '../data/store';
 import { Editable } from './Editable';
+import { isPlaceholder } from '../utils';
 
 const icons: Record<string, ReactNode> = {
   github: (
@@ -38,7 +39,7 @@ export default function ContactLinks() {
     <ul className="flex flex-wrap gap-x-6 gap-y-2">
       {links.map((l) => (
         <li key={l.key}>
-          <a
+          {isPlaceholder(l.label) ? <span className="font-mono text-sm text-slate-400">{l.label}</span> : <a
             href={l.href}
             target={l.key === 'email' ? undefined : '_blank'}
             rel="noopener noreferrer"
@@ -48,7 +49,7 @@ export default function ContactLinks() {
               {icons[l.key]}
             </svg>
             {l.label}
-          </a>
+          </a>}
         </li>
       ))}
     </ul>

@@ -10,6 +10,8 @@ import {
 } from 'react';
 import { profile as defaultProfile, type Profile } from './profile';
 import { projects as defaultProjects, type Project } from './projects';
+import { profile as sampleProfile } from './sample/profile';
+import { projects as sampleProjects } from './sample/projects';
 import type { Localized } from '../i18n';
 import { assetUrl } from '../utils';
 import { useAdmin } from '../admin';
@@ -19,9 +21,12 @@ export interface Content {
   projects: Project[];
 }
 
-const DRAFT_KEY = 'portfolio.draft.v1';
+const SAMPLE = import.meta.env.VITE_DATASET === 'sample';
+const DRAFT_KEY = SAMPLE ? 'portfolio.sample.draft.v1' : 'portfolio.draft.v1';
 
-const defaults: Content = { profile: defaultProfile, projects: defaultProjects };
+const defaults: Content = SAMPLE
+  ? { profile: sampleProfile, projects: sampleProjects }
+  : { profile: defaultProfile, projects: defaultProjects };
 
 export const getIn = (root: unknown, path: string): unknown =>
   path.split('.').reduce<unknown>((acc, key) => (acc == null ? acc : (acc as Record<string, unknown>)[key]), root);
@@ -68,7 +73,7 @@ const isContent = (v: unknown): v is Content =>
 
 // Fills profile fields added after a draft or content.json was saved.
 const normalize = (c: Content): Content => {
-  const profile = { ...defaultProfile, ...c.profile };
+  const profile = { ...defaults.profile, ...c.profile };
   // Early drafts stored soft skills as a bare localized string; upgrade them to title + description.
   profile.softSkills = profile.softSkills.map((s) =>
     'title' in s ? s : { title: s as unknown as Localized, description: { es: '', en: '' } },
@@ -119,6 +124,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const revRef = useRef(0);
 
   const loadPublished = useCallback((rev: number) => {
+    if (SAMPLE) return;
     fetch(assetUrl('content.json'))
       .then((r) => (r.ok ? r.json() : null))
       .then((json: unknown) => {

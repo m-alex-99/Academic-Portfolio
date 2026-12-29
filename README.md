@@ -5,6 +5,14 @@ Personal portfolio of a Telecommunications (Telematics) engineer, published on G
 
 Portafolio personal de ingeniero de telecomunicación (Telemática), publicado en GitHub Pages.
 
+## Probar / Try it
+
+**ES:** Descarga `portfolio-demo.zip` desde [Releases](../../releases), descomprímelo e instala Node.js 20 o posterior. Abre `start.bat` (Windows) o ejecuta `./start.sh` (macOS/Linux): se abrirá `http://localhost:4173`. El ZIP contiene únicamente datos ficticios. Para crear tu propia copia, pulsa **Use this template**, y sigue [QUICKSTART](docs/QUICKSTART.md).
+
+**EN:** Download `portfolio-demo.zip` from [Releases](../../releases), extract it and install Node.js 20 or later. Open `start.bat` (Windows) or run `./start.sh` (macOS/Linux): it opens `http://localhost:4173`. The ZIP contains fictional data only. To create your own copy, click **Use this template** and follow [QUICKSTART](docs/QUICKSTART.md).
+
+The demo requires Node.js on the user's computer; it does not require npm or an internet connection to serve the site. Fonts and GitHub login require internet.
+
 ## Features / Funcionalidades
 
 - **About & CV:** profile, experience, education, languages, technical and soft skills. ES/EN toggle.
@@ -47,13 +55,19 @@ public/              CV PDFs, project assets (thumbnails, TFG video and report)
 
 ## Admin access and the AI assistant
 
-- Create a GitHub personal access token with no extra permissions and paste it at `#/admin`. It is only used to check that the account is `m-alex-99`, and it is stored in the browser and re-verified on each load.
+- Set `VITE_OWNER_LOGIN` at build time to your own GitHub login (case-insensitive). Without it the personal build defaults to `m-alex-99`; the sample build defaults to `usuario-ejemplo`. Create a GitHub personal access token with no extra permissions and paste it at `#/admin`. It is stored in the browser and re-verified on each load.
 - The AI assistant uses any OpenAI-compatible endpoint. Endpoint, model and API key (⚙) are stored only in your browser's `localStorage`; they are never committed or published.
 - This is a static site: the admin gate hides the tools but is not server-side security. Visitors cannot change the published site; only commits to `main` do.
+
+`VITE_DATASET=sample` selects fictional data, excludes the entire `public/` folder from the build and uses separate draft, admin and AI storage keys. It neither loads `content.json` nor falls back to a static CV. The default (`personal`) preserves this repository's current deployment. Sample edits remain local: to publish custom content, replace the sample files or use your own personal dataset and `public/content.json`.
+
+Run `npm run package:demo` to create `release/portfolio-demo.zip` with a relative-base build and local Node server. Pushing a `v*` tag runs the release workflow and publishes the ZIP and its SHA-256 checksum.
 
 ## Deployment
 
 Every push to `main` runs `.github/workflows/deploy.yml` and publishes to GitHub Pages. `main` is protected: changes go through a pull request with the `build` check.
+
+For a template copy, under **Settings > Pages** select **GitHub Actions**. Under **Settings > Secrets and variables > Actions > Variables**, set `VITE_DATASET` to `sample` and `VITE_OWNER_LOGIN` to your own login, then run the deployment workflow again. Repository variables are public build configuration, not secrets. Without `VITE_DATASET=sample`, a copy of this repository builds the original personal content.
 
 ## Privacy
 

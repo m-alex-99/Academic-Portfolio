@@ -12,7 +12,9 @@ export async function downloadGeneratedCv(content: Content, lang: Lang, suffix =
   const blob = await pdf(doc).toBlob();
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `CV-MAlexander-${lang.toUpperCase()}${suffix}.pdf`;
+  a.download = import.meta.env.VITE_DATASET === 'sample'
+    ? `CV-ejemplo-${lang.toUpperCase()}${suffix}.pdf`
+    : `CV-MAlexander-${lang.toUpperCase()}${suffix}.pdf`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

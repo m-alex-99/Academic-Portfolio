@@ -15,7 +15,7 @@
     },
     "location": {
       "es": "Málaga, España",
-      "en": "Málaga, España"
+      "en": "Málaga, Spain"
     },
     "email": "m.alex.mp.telecom@gmail.com",
     "linkedin": "https://www.linkedin.com/in/m-alex-m-p",
@@ -314,8 +314,7 @@
       ],
       "links": {
         "code": "https://github.com/m-alex-99/portfolio",
-        "demo": "https://m-alex-99.github.io/portfolio/",
-        "product": "https://m-alex-99.github.io/portfolio/"
+        "demo": "https://m-alex-99.github.io/portfolio/"
       },
       "architectureConnections": [
         {
@@ -388,7 +387,7 @@
     {
       "slug": "wecall",
       "title": "WeCall",
-      "thumbnail": "assets/wecall.png",
+      "thumbnail": "media/wecall-home.png",
       "summary": {
         "es": "Espacio virtual para colaborar por voz, vídeo y gráficamente. Nació como mi TFG y se reconstruye con vibe coding.",
         "en": "A virtual space to collaborate by voice, video and graphics. Born as my thesis, rebuilt with vibe coding."
@@ -431,30 +430,9 @@
         "WebSockets",
         "SIP/SDP",
         "RTP/RTCP",
-        "AI Agents",
-        "[TODO: stack final]"
+        "AI Agents"
       ],
       "architecture": [
-        {
-          "title": {
-            "es": "Señalización",
-            "en": "Signaling"
-          },
-          "description": {
-            "es": "[TODO: cómo se establecen las sesiones (WebSockets, SIP/SDP)]",
-            "en": "[TODO: how sessions are established (WebSockets, SIP/SDP)]"
-          }
-        },
-        {
-          "title": {
-            "es": "Transporte multimedia",
-            "en": "Media transport"
-          },
-          "description": {
-            "es": "[TODO: transporte de audio y vídeo (RTP/RTCP)]",
-            "en": "[TODO: audio and video transport (RTP/RTCP)]"
-          }
-        },
         {
           "title": {
             "es": "Instalador para Windows",
@@ -471,64 +449,7 @@
         "demo": "https://github.com/m-alex-99/wecall#getting-started",
         "product": "https://github.com/m-alex-99/wecall/releases/download/v0.6.0/WeCall-Setup-0.6.0.exe"
       },
-      "architectureConnections": [
-        {
-          "from": {
-            "es": "Cliente React / Tauri",
-            "en": "React / Tauri client"
-          },
-          "to": {
-            "es": "Servidor Fastify",
-            "en": "Fastify server"
-          },
-          "label": {
-            "es": "Cuentas, chat y salas",
-            "en": "Accounts, chat and rooms"
-          }
-        },
-        {
-          "from": {
-            "es": "Servidor Fastify",
-            "en": "Fastify server"
-          },
-          "to": {
-            "es": "Base de datos SQLite",
-            "en": "SQLite database"
-          },
-          "label": {
-            "es": "Persistencia",
-            "en": "Persistence"
-          }
-        },
-        {
-          "from": {
-            "es": "Cliente React / Tauri",
-            "en": "React / Tauri client"
-          },
-          "to": {
-            "es": "LiveKit / WebRTC",
-            "en": "LiveKit / WebRTC"
-          },
-          "label": {
-            "es": "Audio y vídeo",
-            "en": "Audio and video"
-          }
-        },
-        {
-          "from": {
-            "es": "Servidor Fastify",
-            "en": "Fastify server"
-          },
-          "to": {
-            "es": "Documento Yjs",
-            "en": "Yjs document"
-          },
-          "label": {
-            "es": "Pizarra colaborativa",
-            "en": "Collaborative whiteboard"
-          }
-        }
-      ],
+      "architectureConnections": [],
       "showcase": [
         {
           "path": "media/wecall-login.png",

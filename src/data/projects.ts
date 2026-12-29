@@ -182,7 +182,7 @@ export const projects: Project[] = [
     ],
     links: {
       code: 'https://github.com/m-alex-99/portfolio',
-      demo: '[TODO: URL]',
+      demo: 'https://m-alex-99.github.io/portfolio/',
       product: 'https://m-alex-99.github.io/portfolio/',
     },
   },

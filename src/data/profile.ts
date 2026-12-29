@@ -40,18 +40,18 @@ export interface Profile {
 export const profile: Profile = {
   name: 'Michael Alexander Mengual Pirpamer',
   headline: {
-    es: 'Ingeniero de Telecomunicación (Telemática)',
-    en: 'Telecommunications Engineer (Telematics)',
+    es: 'Ingeniero de Telecomunicación (Telemática) · Backend y DevOps',
+    en: 'Telecommunications Engineer (Telematics) · Backend & DevOps',
   },
   tagline: {
-    es: 'Redes y Comunicaciones · Software, Datos e IA',
-    en: 'Networks & Communications · Software, Data & AI',
+    es: 'Backend y DevOps · Redes IP y Cloud · Orientado a Datos e IA',
+    en: 'Backend & DevOps · IP Networks & Cloud · Data & AI Oriented',
   },
   summary: {
-    es: 'Ingeniero de telecomunicación (Telemática) con base en redes IP, comunicaciones multimedia y redes móviles, y experiencia práctica en desarrollo de software, CI/CD y resolución de incidencias en Avanade. Formado en la Universidad de Málaga. Busco seguir creciendo en software, datos e IA en equipos que valoren el aprendizaje rápido y la entrega de soluciones útiles.',
-    en: 'Telecommunications engineer (Telematics) with a foundation in IP networks, multimedia communications and mobile networks, and hands-on experience in software development, CI/CD and incident resolution at Avanade. Graduate of the University of Málaga. Looking to grow in software, data and AI on teams that value fast learning and delivering useful solutions.',
+    es: 'Ingeniero en Tecnologías de Telecomunicación, especialidad en Telemática, por la Universidad de Málaga, con el TFG defendido en septiembre de 2026. Desde octubre de 2026 trabajo en Madrid en desarrollo backend, CI/CD sobre Azure e integraciones en FCC. Mi etapa previa incluye prácticas de Modern Workplace en Avanade. Cuento con una base en redes IP, comunicaciones multimedia y sistemas, y quiero evolucionar hacia ingeniería de datos y cloud networking.',
+    en: 'I hold a degree in Telecommunications Engineering, specializing in Telematics, from the University of Málaga, and defended my bachelor’s thesis in September 2026. Since October 2026, I have been working in Madrid on backend development, CI/CD on Azure and integrations at FCC. My previous experience includes Modern Workplace internships at Avanade. My background covers IP networks, multimedia communications and systems, and I aim to move toward data engineering and cloud networking.',
   },
-  location: 'Málaga, España',
+  location: 'Madrid, España',
   email: 'm.alex.mp.telecom@gmail.com',
   linkedin: 'https://www.linkedin.com/in/m-alex-m-p',
   github: 'https://github.com/m-alex-99',
@@ -80,19 +80,19 @@ export const profile: Profile = {
   experience: [
     {
       title: {
-        es: 'Ingeniero de Telecomunicaciones / Software',
-        en: 'Telecommunications / Software Engineer',
+        es: 'Ingeniero de Telecomunicaciones / Software (Backend y DevOps)',
+        en: 'Telecommunications / Software Engineer (Backend & DevOps)',
       },
       place: 'FCC',
       period: { es: 'Octubre 2026 – Actualidad', en: 'October 2026 – Present' },
       bullets: [
         {
-          es: 'Integración continua (CI/CD) sobre Azure.',
-          en: 'Continuous integration and delivery (CI/CD) on Azure.',
+          es: 'Desarrollo y mantenimiento backend, junto con pipelines CI/CD sobre Azure.',
+          en: 'Backend development and maintenance, together with CI/CD pipelines on Azure.',
         },
         {
-          es: 'Resolución de bugs e integraciones críticas.',
-          en: 'Bug fixing and critical integrations.',
+          es: 'Resolución de incidencias y soporte a integraciones críticas.',
+          en: 'Incident resolution and support for critical integrations.',
         },
       ],
     },
@@ -105,16 +105,16 @@ export const profile: Profile = {
       period: { es: 'Octubre 2025 – Abril 2026', en: 'October 2025 – April 2026' },
       bullets: [
         {
-          es: 'Despliegue y soporte de soluciones corporativas, automatizando procesos y optimizando flujos de trabajo diarios.',
-          en: 'Supported the deployment of enterprise solutions, driving process automation and streamlining daily workflows.',
+          es: 'Despliegue y soporte de soluciones corporativas con foco en .NET/C#, Azure y automatización de flujos.',
+          en: 'Deployment and support of corporate solutions focused on .NET/C#, Azure and workflow automation.',
         },
         {
-          es: 'Gestión y resolución de incidencias técnicas complejas con metodologías Agile y JIRA, asegurando SLAs.',
-          en: 'Managed and resolved complex technical incidents using Agile methodologies and JIRA, meeting target SLAs.',
+          es: 'Gestión de incidencias con Agile y JIRA, alineada con los niveles de servicio acordados (SLAs).',
+          en: 'Incident management with Agile and JIRA, aligned with agreed service-level agreements (SLAs).',
         },
         {
-          es: 'Colaboración directa con el equipo para aportar soluciones y documentar procesos.',
-          en: 'Collaborated closely with the team to deliver solutions and document processes.',
+          es: 'Documentación técnica y coordinación con el equipo.',
+          en: 'Technical documentation and team coordination.',
         },
       ],
     },
@@ -127,12 +127,12 @@ export const profile: Profile = {
       period: { es: 'Septiembre 2021 – Junio 2025', en: 'September 2021 – June 2025' },
       bullets: [
         {
-          es: 'Docencia individual de matemáticas, física y tecnología a estudiantes de secundaria y bachillerato.',
-          en: 'One-to-one teaching of mathematics, physics and technology to secondary and high-school students.',
+          es: 'Imparto clases particulares de matemáticas, física y tecnología a estudiantes de secundaria y bachillerato.',
+          en: 'I teach mathematics, physics and technology privately to secondary and high-school students.',
         },
         {
-          es: 'Planificación de sesiones y seguimiento del progreso de cada alumno.',
-          en: 'Session planning and progress tracking for each student.',
+          es: 'Planifico las sesiones y sigo el progreso de cada alumno.',
+          en: 'I plan sessions and track each student’s progress.',
         },
       ],
     },

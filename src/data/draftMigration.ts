@@ -9,8 +9,11 @@ export function upgradeWeCallDraft(content: Content, published: Project | undefi
     if (project.slug !== 'wecall') return project;
     const links = { ...project.links };
     for (const key of ['code', 'demo', 'product'] as const) {
-      if (links[key].trim() === '[TODO: URL]' && published.links[key].trim()) {
-        links[key] = published.links[key];
+      const current = links[key];
+      const replacement = published.links[key];
+      if (typeof current === 'string' && typeof replacement === 'string' &&
+          current.trim() === '[TODO: URL]' && replacement.trim()) {
+        links[key] = replacement;
         changed = true;
       }
     }

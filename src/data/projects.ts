@@ -13,7 +13,7 @@ export interface ProjectLinks {
   /** Web demo, GIF or quick-start guide */
   demo: string;
   /** Deployed app or GitHub Release */
-  product: string;
+  product?: string;
 }
 
 export interface ProjectMedia {
@@ -43,12 +43,12 @@ export const projects: Project[] = [
     slug: 'wecall',
     title: 'WeCall (v0.6.0)',
     summary: {
-      es: 'He modernizado mi TFG como aplicación de escritorio para videollamadas grupales, pizarra colaborativa y chat.',
-      en: 'I modernized my thesis project as a desktop app for group video calls, collaborative whiteboarding and chat.',
+      es: 'Migración de mi TFG de Java 8 a una arquitectura React 19, TypeScript y Tauri 2 para videollamadas, pizarra colaborativa y chat.',
+      en: 'Migration of my bachelor’s thesis from Java 8 to a React 19, TypeScript and Tauri 2 architecture for video calls, collaborative whiteboarding and chat.',
     },
     description: {
-      es: 'He reimplementado mi TFG original en Java 8 como una aplicación de escritorio para grupos de 3 a 5 personas, con una interfaz oscura inspirada en Discord y Teams. WeCall ofrece cuentas, contactos, chat privado y llamadas directas, además de salas de grupo con audio, vídeo, pizarra, chat, apodos y gestión de miembros. Incluye cinco idiomas, temas y opciones para alojar o unir equipos por LAN o VPN. Es un prototipo funcional: las llamadas entre equipos, la cámara, el micrófono y la instalación en un equipo limpio aún no se han verificado. El instalador de Windows no está firmado.',
-      en: 'I reimplemented my original Java 8 thesis project as a desktop app for groups of 3 to 5 people, with a dark interface inspired by Discord and Teams. WeCall offers accounts, contacts, private chat and direct calls, as well as group rooms with audio, video, a whiteboard, chat, nicknames and member management. It includes five languages, themes and options to host or join over a LAN or VPN. It is a functional prototype: calls across computers, camera and microphone behavior, and installation on a clean machine have not yet been verified. The Windows installer is unsigned.',
+      es: 'La migración desde Java 8 adopta React 19 y TypeScript en la interfaz, Tauri 2 como aplicación de escritorio y Fastify 5 como backend. Las llamadas y conexiones multimedia usan WebRTC y LiveKit; la colaboración de la pizarra se apoya en Yjs. La seguridad incluye scrypt, tokens de sesión hasheados, SQL parametrizado y validación con zod; Vitest cubre las pruebas automatizadas. La aplicación mantiene cuentas, contactos, chat privado y llamadas directas, además de salas de grupo con audio, vídeo, pizarra, chat, apodos y gestión de miembros. Estado actual: prototipo funcional en fase de verificación de llamadas entre equipos, dispositivos A/V e instalación limpia; el instalador de Windows no está firmado.',
+      en: 'The migration from Java 8 uses React 19 and TypeScript for the interface, Tauri 2 for the desktop application and Fastify 5 as the backend. Calls and multimedia connections use WebRTC and LiveKit; collaborative whiteboarding is powered by Yjs. Security includes scrypt, hashed session tokens, parameterized SQL and zod validation; Vitest provides automated testing. The application supports accounts, contacts, private chat and direct calls, as well as group rooms with audio, video, a whiteboard, chat, nicknames and member management. Current status: functional prototype in the verification phase for calls between teams, A/V devices and clean installation; the Windows installer is unsigned.',
     },
     media: {
       title: { es: 'WeCall original (TFG)', en: 'Original WeCall (B.Sc. thesis)' },
@@ -141,12 +141,12 @@ export const projects: Project[] = [
     slug: 'portfolio',
     title: 'Portfolio',
     summary: {
-      es: 'Portfolio web data-driven que genera el CV en PDF y se edita desde un modo administrador con asistente de IA.',
-      en: 'Data-driven portfolio website that generates the PDF CV and is edited from an admin mode with an AI assistant.',
+      es: 'Portfolio web basado en datos para mostrar el perfil, generar el CV en PDF y administrar el contenido desde una interfaz dedicada.',
+      en: 'Data-driven portfolio website for presenting the profile, generating a PDF CV and managing content through a dedicated interface.',
     },
     description: {
-      es: 'Mi portfolio profesional, desplegado en GitHub Pages sin backend. Todo el contenido (perfil, experiencia, habilidades y proyectos) vive en datos tipados y se puede editar desde un modo administrador: añadir, borrar y reordenar proyectos, y exportar el contenido como content.json. El CV en PDF se genera en el navegador a partir de esos mismos datos, con un formato compatible con sistemas ATS. Un asistente de IA permite pegar la descripción de un puesto y proponer habilidades técnicas o blandas coherentes con mi perfil para personalizar el CV.',
-      en: 'My professional portfolio, deployed to GitHub Pages with no backend. All content (profile, experience, skills and projects) lives in typed data and can be edited from an admin mode: add, delete and reorder projects, and export the content as content.json. The PDF CV is generated in the browser from that same data, in an ATS-friendly layout. An AI assistant lets me paste a job description and proposes technical or soft skills consistent with my profile to tailor the CV.',
+      es: 'Portfolio profesional desplegado en GitHub Pages sin backend. El perfil, la experiencia, las habilidades y los proyectos se mantienen como datos tipados y pueden administrarse desde un modo dedicado: añadir, eliminar y ordenar proyectos, además de exportar el contenido como content.json. El CV en PDF se genera en el navegador con esos mismos datos y un formato compatible con sistemas ATS. Un asistente de IA permite introducir la descripción de una oferta y proponer ajustes de habilidades coherentes con el perfil.',
+      en: 'Professional portfolio deployed on GitHub Pages without a backend. The profile, experience, skills and projects are stored as typed data and can be managed from a dedicated mode: add, remove and reorder projects, and export the content as content.json. The PDF CV is generated in the browser from the same data with an ATS-friendly format. An AI assistant accepts a job description and proposes skill adjustments consistent with the profile.',
     },
     objectives: [
       {
@@ -189,7 +189,6 @@ export const projects: Project[] = [
     links: {
       code: 'https://github.com/m-alex-99/portfolio',
       demo: 'https://m-alex-99.github.io/portfolio/',
-      product: 'https://m-alex-99.github.io/portfolio/',
     },
   },
 ];

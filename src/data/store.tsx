@@ -68,7 +68,8 @@ const isProject = (p: unknown): boolean =>
   isStr(p.slug) && isStr(p.title) && isLoc(p.summary) && isLoc(p.description) &&
   isArr(p.objectives, isLoc) && isStrArr(p.tech) &&
   isArr(p.architecture, (b) => isObj(b) && isLoc(b.title) && isLoc(b.description)) &&
-  isObj(p.links) && [p.links.code, p.links.demo, p.links.product].every(isStr);
+  isObj(p.links) && isStr(p.links.code) && isStr(p.links.demo) &&
+  (p.links.product === undefined || isStr(p.links.product));
 
 const isContent = (v: unknown): v is Content =>
   isObj(v) && isProfile(v.profile) && isArr(v.projects, isProject);

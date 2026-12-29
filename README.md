@@ -53,6 +53,7 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 
 - **Add a project:** append an entry to `src/data/projects.ts`; no component changes needed. Use `[TODO: URL]` where a public link is still missing (the button shows as unavailable).
 - **Edit visually:** sign in at `#/admin`, press the ✎ button, edit, then **Export** to download `content.json`. Put it in `public/content.json` and commit to publish it.
+- **Profile location:** edit the locality separately in Spanish and English. Older drafts and imported files retain their original location in both languages until edited.
 - **Timeline locations:** experience, education and training entries can have an optional ES/EN locality. Set it in edit mode; it is shown in the portfolio and generated CV only when present.
 - **Architecture and showcase:** add architecture blocks, localized connections between blocks and screenshots in project edit mode. Place image files under `public/` and enter their relative paths (for example `media/screen.png`); provide each caption in both languages. These optional fields also work in `src/data/projects.ts` and `content.json`.
 - Edits live in the browser (`localStorage`) until published this way; use **Restore** to discard a local draft.

@@ -101,7 +101,7 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
         <Text style={s.name}>{profile.name}</Text>
         <Text style={s.headline}>{headline}</Text>
         <Text style={s.contact}>
-          {[profile.location, profile.email].filter(Boolean).join(' | ')}
+          {[profile.location[lang], profile.email].filter(Boolean).join(' | ')}
           {'\n'}
           <Text style={s.contactLine}>
             {[strip(profile.linkedin), strip(profile.github)].filter(Boolean).join(' | ')}
@@ -167,7 +167,7 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
         ) : null}
 
         {heading(l.languages)}
-        <Text>{profile.languages.map((x) => `${x.name[lang]} (${x.level[lang]})`).join(', ')}</Text>
+        <Text>{profile.languages.map((x) => `${x.name[lang]}: ${x.level[lang]}`).join(', ')}</Text>
       </Page>
     </Document>
   );

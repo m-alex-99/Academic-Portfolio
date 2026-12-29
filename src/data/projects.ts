@@ -131,4 +131,59 @@ export const projects: Project[] = [
       product: '[TODO: URL]',
     },
   },
+  {
+    slug: 'portfolio',
+    title: 'Portfolio',
+    summary: {
+      es: 'Esta web: un portfolio data-driven que genera mi CV en PDF y se edita desde un modo admin con asistente de IA.',
+      en: 'This site: a data-driven portfolio that generates my PDF CV and is edited from an admin mode with an AI assistant.',
+    },
+    description: {
+      es: 'Mi portfolio profesional, desplegado en GitHub Pages sin backend. Todo el contenido (perfil, experiencia, habilidades y proyectos) vive en datos tipados y se puede editar desde un modo administrador: añadir, borrar y reordenar proyectos, y exportar el contenido como content.json. El CV en PDF se genera en el navegador a partir de esos mismos datos, con un formato compatible con sistemas ATS. Un asistente de IA permite pegar la descripción de un puesto y proponer habilidades técnicas o blandas coherentes con mi perfil para personalizar el CV.',
+      en: 'My professional portfolio, deployed to GitHub Pages with no backend. All content (profile, experience, skills and projects) lives in typed data and can be edited from an admin mode: add, delete and reorder projects, and export the content as content.json. The PDF CV is generated in the browser from that same data, in an ATS-friendly layout. An AI assistant lets me paste a job description and proposes technical or soft skills consistent with my profile to tailor the CV.',
+    },
+    objectives: [
+      {
+        es: 'Una única fuente de datos para la web y el CV en PDF.',
+        en: 'A single source of data for both the website and the PDF CV.',
+      },
+      {
+        es: 'Añadir proyectos sin tocar componentes.',
+        en: 'Add projects without touching components.',
+      },
+      {
+        es: 'Generar CVs personalizados para cada oferta con ayuda de IA.',
+        en: 'Generate CVs tailored to each job offer with AI assistance.',
+      },
+    ],
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GitHub Pages', 'AI Agents'],
+    architecture: [
+      {
+        title: { es: 'Contenido data-driven', en: 'Data-driven content' },
+        description: {
+          es: 'Un store tipado (defaults, content.json y borrador local) alimenta todos los componentes y el generador de PDF.',
+          en: 'A typed store (defaults, content.json and local draft) feeds every component and the PDF generator.',
+        },
+      },
+      {
+        title: { es: 'Generación de CV', en: 'CV generation' },
+        description: {
+          es: 'El PDF se renderiza en el navegador con @react-pdf/renderer en una sola columna con cabeceras estándar (ATS).',
+          en: 'The PDF is rendered in the browser with @react-pdf/renderer, single column with standard headings (ATS-friendly).',
+        },
+      },
+      {
+        title: { es: 'Despliegue', en: 'Deployment' },
+        description: {
+          es: 'GitHub Actions compila y publica en GitHub Pages con HashRouter y base relativo.',
+          en: 'GitHub Actions builds and publishes to GitHub Pages using HashRouter and a relative base.',
+        },
+      },
+    ],
+    links: {
+      code: 'https://github.com/m-alex-99/portfolio',
+      demo: '[TODO: URL]',
+      product: 'https://m-alex-99.github.io/portfolio/',
+    },
+  },
 ];

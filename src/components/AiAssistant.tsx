@@ -1,0 +1,262 @@
+import { useMemo, useState } from 'react';
+import { useContent } from '../data/store';
+import type { Localized } from '../i18n';
+import type { SkillGroup, SoftSkill } from '../data/profile';
+
+const STORAGE_KEY = 'portfolio.ai.v1';
+
+interface AiSettings {
+  endpoint: string;
+  model: string;
+  apiKey: string;
+}
+
+const DEFAULTS: AiSettings = {
+  endpoint: 'https://api.openai.com/v1/chat/completions',
+  model: 'gpt-4o-mini',
+  apiKey: '',
+};
+
+interface Proposal {
+  technical: { group: Localized; items: string[] }[];
+  soft: SoftSkill[];
+}
+
+interface Msg {
+  role: 'user' | 'assistant';
+  text: string;
+  proposal?: Proposal;
+  applied?: boolean;
+}
+
+const loadSettings = (): AiSettings => {
+  try {
+    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') };
+  } catch {
+    return DEFAULTS;
+  }
+};
+
+const SYSTEM = `Eres un asistente que personaliza el CV de una persona para una oferta de empleo.
+Recibirás su perfil en JSON y, en el chat, descripciones de puestos.
+Reglas:
+- Propón SOLO habilidades técnicas o blandas que estén respaldadas por su formación, experiencia, proyectos o habilidades actuales. No inventes experiencia ni tecnologías que no domine.
+- No repitas habilidades que ya existen.
+- Si la oferta pide algo que no encaja con su perfil, dilo con honestidad en "reply".
+- Responde SIEMPRE con un único objeto JSON, sin texto fuera de él, con este formato:
+{"reply":"explicación breve en español","technical":[{"group":{"es":"...","en":"..."},"items":["..."]}],"soft":[{"title":{"es":"...","en":"..."},"description":{"es":"...","en":"..."}}]}
+- En "technical", usa el nombre de un grupo existente cuando encaje; si no, crea uno nuevo.
+- "technical" y "soft" pueden ser listas vacías.`;
+
+function parseReply(raw: string): { reply: string; proposal?: Proposal } {
+  const start = raw.indexOf('{');
+  const end = raw.lastIndexOf('}');
+  if (start < 0 || end <= start) return { reply: raw };
+  try {
+    const data = JSON.parse(raw.slice(start, end + 1));
+    const technical = Array.isArray(data.technical) ? data.technical : [];
+    const soft = Array.isArray(data.soft) ? data.soft : [];
+    const hasAny = technical.length > 0 || soft.length > 0;
+    return {
+      reply: String(data.reply ?? ''),
+      proposal: hasAny ? { technical, soft } : undefined,
+    };
+  } catch {
+    return { reply: raw };
+  }
+}
+
+const norm = (s: string) => s.trim().toLowerCase();
+
+export default function AiAssistant() {
+  const { content, editMode, set } = useContent();
+  const [open, setOpen] = useState(false);
+  const [showCfg, setShowCfg] = useState(false);
+  const [cfg, setCfg] = useState<AiSettings>(loadSettings);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [input, setInput] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const context = useMemo(
+    () =>
+      JSON.stringify({
+        headline: content.profile.headline,
+        summary: content.profile.summary,
+        skills: content.profile.skills,
+        softSkills: content.profile.softSkills,
+        experience: content.profile.experience,
+        education: content.profile.education,
+        training: content.profile.training,
+        projects: content.projects.map((p) => ({ title: p.title, tech: p.tech })),
+      }),
+    [content],
+  );
+
+  if (!editMode) return null;
+
+  const saveCfg = (next: AiSettings) => {
+    setCfg(next);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  };
+
+  const send = async () => {
+    const text = input.trim();
+    if (!text || busy) return;
+    if (!cfg.apiKey) {
+      setShowCfg(true);
+      setError('Configura primero tu API key.');
+      return;
+    }
+    const history: Msg[] = [...msgs, { role: 'user', text }];
+    setMsgs(history);
+    setInput('');
+    setBusy(true);
+    setError('');
+    try {
+      const res = await fetch(cfg.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.apiKey}` },
+        body: JSON.stringify({
+          model: cfg.model,
+          messages: [
+            { role: 'system', content: `${SYSTEM}\n\nPerfil actual:\n${context}` },
+            ...history.map((m) => ({ role: m.role, content: m.text })),
+          ],
+        }),
+      });
+      if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
+      const json = await res.json();
+      const raw: string = json.choices?.[0]?.message?.content ?? '';
+      const { reply, proposal } = parseReply(raw);
+      setMsgs([...history, { role: 'assistant', text: reply || '(sin respuesta)', proposal }]);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Error al llamar a la IA');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const apply = (index: number) => {
+    const proposal = msgs[index].proposal;
+    if (!proposal) return;
+    const groups: SkillGroup[] = content.profile.skills.map((g) => ({ ...g, items: [...g.items] }));
+    for (const add of proposal.technical) {
+      if (!add?.group || !Array.isArray(add.items)) continue;
+      let target = groups.find((g) => norm(g.label.es) === norm(add.group.es ?? ''));
+      if (!target) {
+        target = { label: { es: add.group.es ?? '', en: add.group.en ?? add.group.es ?? '' }, items: [] };
+        groups.push(target);
+      }
+      const known = new Set(target.items.map(norm));
+      for (const it of add.items) if (!known.has(norm(it))) target.items.push(it);
+    }
+    const soft = [...content.profile.softSkills];
+    for (const s of proposal.soft) {
+      if (!s?.title || soft.some((x) => norm(x.title.es) === norm(s.title.es ?? ''))) continue;
+      soft.push({
+        title: { es: s.title.es ?? '', en: s.title.en ?? s.title.es ?? '' },
+        description: { es: s.description?.es ?? '', en: s.description?.en ?? s.description?.es ?? '' },
+      });
+    }
+    set('profile.skills', groups);
+    set('profile.softSkills', soft);
+    setMsgs(msgs.map((m, i) => (i === index ? { ...m, applied: true } : m)));
+  };
+
+  const field =
+    'w-full rounded border border-ink-700 bg-ink-950 px-2 py-1 font-mono text-xs text-slate-200 outline-none focus:border-signal';
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="fixed bottom-16 right-4 z-30 rounded-full border border-signal bg-ink-900 px-4 py-2 font-mono text-sm text-signal shadow-lg hover:bg-signal/10"
+      >
+        ✦ IA
+      </button>
+      {open ? (
+        <div className="fixed bottom-28 right-4 z-30 flex h-[28rem] max-h-[70vh] w-[22rem] max-w-[calc(100vw-2rem)] flex-col rounded-lg border border-signal/40 bg-ink-900 shadow-2xl">
+          <div className="flex items-center justify-between border-b border-ink-700 px-3 py-2">
+            <span className="font-mono text-xs text-signal">✦ Asistente de CV</span>
+            <div className="flex gap-2">
+              <button type="button" className="font-mono text-xs text-slate-400 hover:text-signal" onClick={() => setShowCfg((s) => !s)}>
+                ⚙
+              </button>
+              <button type="button" className="font-mono text-xs text-slate-400 hover:text-signal" onClick={() => setOpen(false)}>
+                ✕
+              </button>
+            </div>
+          </div>
+
+          {showCfg ? (
+            <div className="space-y-2 border-b border-ink-700 p-3">
+              <input className={field} placeholder="Endpoint (compatible OpenAI)" value={cfg.endpoint} onChange={(e) => saveCfg({ ...cfg, endpoint: e.target.value })} />
+              <input className={field} placeholder="Modelo" value={cfg.model} onChange={(e) => saveCfg({ ...cfg, model: e.target.value })} />
+              <input className={field} type="password" placeholder="API key" value={cfg.apiKey} onChange={(e) => saveCfg({ ...cfg, apiKey: e.target.value })} />
+              <p className="font-mono text-[10px] leading-snug text-slate-500">
+                La clave se guarda solo en este navegador (localStorage) y nunca se publica ni se exporta.
+              </p>
+            </div>
+          ) : null}
+
+          <div className="flex-1 space-y-3 overflow-y-auto p-3 text-sm">
+            {msgs.length === 0 ? (
+              <p className="text-slate-500">Pega la descripción de un puesto y te propondré habilidades técnicas o blandas coherentes con tu perfil.</p>
+            ) : null}
+            {msgs.map((m, i) => (
+              <div key={i} className={m.role === 'user' ? 'text-right' : ''}>
+                <div className={`inline-block max-w-full whitespace-pre-wrap rounded px-2 py-1 text-left ${m.role === 'user' ? 'bg-signal/15 text-slate-200' : 'bg-ink-800 text-slate-300'}`}>
+                  {m.text.length > 600 && m.role === 'user' ? `${m.text.slice(0, 600)}…` : m.text}
+                </div>
+                {m.proposal ? (
+                  <div className="mt-2 rounded border border-ink-700 p-2 text-left text-xs text-slate-400">
+                    {m.proposal.technical.map((t, k) => (
+                      <p key={`t${k}`}>
+                        <b className="text-slate-300">{t.group?.es}:</b> {t.items?.join(', ')}
+                      </p>
+                    ))}
+                    {m.proposal.soft.map((s, k) => (
+                      <p key={`s${k}`}>
+                        <b className="text-slate-300">{s.title?.es}:</b> {s.description?.es}
+                      </p>
+                    ))}
+                    <button
+                      type="button"
+                      disabled={m.applied}
+                      onClick={() => apply(i)}
+                      className="mt-2 rounded border border-signal px-2 py-1 font-mono text-signal disabled:opacity-50"
+                    >
+                      {m.applied ? '✓ Aplicado' : 'Aplicar al CV'}
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+            ))}
+            {busy ? <p className="font-mono text-xs text-slate-500">Pensando…</p> : null}
+            {error ? <p className="break-words font-mono text-xs text-red-400">{error}</p> : null}
+          </div>
+
+          <div className="border-t border-ink-700 p-2">
+            <textarea
+              className={`${field} h-20 resize-none`}
+              placeholder="Pega aquí la oferta o escribe…"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) send();
+              }}
+            />
+            <div className="mt-1 flex items-center justify-between">
+              <span className="font-mono text-[10px] text-slate-600">Ctrl+Enter para enviar</span>
+              <button type="button" disabled={busy} onClick={send} className="rounded border border-signal px-3 py-1 font-mono text-xs text-signal disabled:opacity-50">
+                Enviar
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}

@@ -6,6 +6,7 @@ import ProjectDetail from './components/ProjectDetail';
 import ResumeSection from './components/ResumeSection';
 import SectionTitle from './components/SectionTitle';
 import SkillsSection from './components/SkillsSection';
+import AiAssistant from './components/AiAssistant';
 import EditToolbar, { EditToggle } from './components/EditToolbar';
 import { AddButton, RemoveButton } from './components/Editable';
 import type { Project } from './data/projects';
@@ -96,6 +97,7 @@ export default function App() {
         <Route path="/projects/:slug" element={<ProjectDetail />} />
       </Routes>
       <EditToolbar />
+      <AiAssistant />
       </DataProvider>
     </LangProvider>
   );

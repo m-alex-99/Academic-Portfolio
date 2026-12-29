@@ -118,7 +118,6 @@ function SiteHeader() {
   const nav = [
     { id: 'profile', label: 'navProfile' },
     { id: 'experience', label: 'navExperience' },
-    { id: 'education', label: 'navEducation' },
     { id: 'projects', label: 'navProjects' },
     { id: 'skills', label: 'navSkills' },
   ] as const;

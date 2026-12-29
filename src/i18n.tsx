@@ -11,8 +11,7 @@ const ui = {
   es: {
     navigation: 'Acceso rápido a secciones',
     navProfile: 'perfil',
-    navExperience: 'experiencia',
-    navEducation: 'formación',
+    navExperience: 'experiencia & formación',
     navProjects: 'proyectos',
     navSkills: 'habilidades',
     about: 'Perfil',
@@ -48,8 +47,7 @@ const ui = {
   en: {
     navigation: 'Section shortcuts',
     navProfile: 'profile',
-    navExperience: 'experience',
-    navEducation: 'education',
+    navExperience: 'experience & education',
     navProjects: 'projects',
     navSkills: 'skills',
     about: 'Profile',

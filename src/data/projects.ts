@@ -41,15 +41,14 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'wecall',
-    title: 'WeCall',
-    thumbnail: 'assets/wecall.png', // [TODO: add image to public/assets]
+    title: 'WeCall (v0.6.0)',
     summary: {
-      es: 'Plataforma de colaboración por voz, vídeo y pizarra gráfica en tiempo real. Origen en mi TFG; reconstruida con agentes de IA.',
-      en: 'Real-time voice, video and graphics collaboration platform. Originated as my thesis project; rebuilt with AI agents.',
+      es: 'He modernizado mi TFG como aplicación de escritorio para videollamadas grupales, pizarra colaborativa y chat.',
+      en: 'I modernized my thesis project as a desktop app for group video calls, collaborative whiteboarding and chat.',
     },
     description: {
-      es: 'WeCall nació como mi TFG, con un enfoque académico: una aplicación de videotelefonía IP con señalización SIP/SDP y audio y vídeo sobre RTP/RTCP. Al apoyarse en librerías antiguas, resultaba difícil de probar en entornos modernos por problemas de compatibilidad. Por eso planteé esta nueva versión, que sigue la filosofía del vibe coding: programo agentes, planes y skills para refactorizar WeCall hasta convertirlo en una aplicación moderna, manteniendo la idea original de crear un espacio virtual donde un grupo de usuarios pueda colaborar por voz, vídeo y de forma gráfica.',
-      en: 'WeCall started as my B.Sc. thesis project, with an academic focus: an IP videotelephony application with SIP/SDP signaling and audio/video over RTP/RTCP. Because it relied on outdated libraries, it was hard to run in modern environments due to compatibility issues. That is why I started this new version, following the modern philosophy of vibe coding: I build agents, plans and skills to refactor WeCall into a modern application, while keeping the original idea of creating a virtual space where a group of users can collaborate by voice, video and graphically.',
+      es: 'He reimplementado mi TFG original en Java 8 como una aplicación de escritorio para grupos de 3 a 5 personas, con una interfaz oscura inspirada en Discord y Teams. WeCall ofrece cuentas, contactos, chat privado y llamadas directas, además de salas de grupo con audio, vídeo, pizarra, chat, apodos y gestión de miembros. Incluye cinco idiomas, temas y opciones para alojar o unir equipos por LAN o VPN. Es un prototipo funcional: las llamadas entre equipos, la cámara, el micrófono y la instalación en un equipo limpio aún no se han verificado. El instalador de Windows no está firmado.',
+      en: 'I reimplemented my original Java 8 thesis project as a desktop app for groups of 3 to 5 people, with a dark interface inspired by Discord and Teams. WeCall offers accounts, contacts, private chat and direct calls, as well as group rooms with audio, video, a whiteboard, chat, nicknames and member management. It includes five languages, themes and options to host or join over a LAN or VPN. It is a functional prototype: calls across computers, camera and microphone behavior, and installation on a clean machine have not yet been verified. The Windows installer is unsigned.',
     },
     media: {
       title: { es: 'WeCall original (TFG)', en: 'Original WeCall (B.Sc. thesis)' },
@@ -63,39 +62,46 @@ export const projects: Project[] = [
     },
     objectives: [
       {
-        es: 'Crear un espacio virtual donde un grupo de usuarios colabore por voz, vídeo y de forma gráfica.',
-        en: 'Create a virtual space where a group of users can collaborate by voice, video and graphically.',
+        es: 'Facilitar la comunicación y colaboración en grupos pequeños mediante llamadas, chat y pizarra.',
+        en: 'Enable small groups to communicate and collaborate through calls, chat and a whiteboard.',
       },
       {
-        es: 'Modernizar el TFG original, superando los problemas de compatibilidad de sus librerías antiguas.',
-        en: 'Modernize the original thesis project, overcoming the compatibility issues of its outdated libraries.',
+        es: 'Modernizar el TFG y corregir problemas del sistema original, como la deserialización insegura, los hilos ilimitados y los sockets sin cerrar.',
+        en: 'Modernize the thesis project and address legacy issues such as unsafe deserialization, unlimited threads and unclosed sockets.',
       },
       {
-        es: 'Refactorizar con vibe coding: agentes, planes y skills.',
-        en: 'Refactor through vibe coding: agents, plans and skills.',
+        es: 'Mantener la calidad con pruebas automáticas, ESLint y Prettier.',
+        en: 'Maintain quality with automated tests, ESLint and Prettier.',
       },
     ],
-    tech: ['WebSockets', 'SIP/SDP', 'RTP/RTCP', 'LLM Agents', '[TODO: stack final]'],
+    tech: ['React 19', 'TypeScript', 'Vite', 'Tauri 2', 'WebRTC', 'LiveKit', 'Fastify 5', 'zod', 'Yjs', 'SQLite', 'Vitest', 'npm workspaces'],
     architecture: [
       {
-        title: { es: 'Señalización', en: 'Signaling' },
+        title: { es: 'Comunicación', en: 'Communication' },
         description: {
-          es: '[TODO: cómo se establecen las sesiones (WebSockets, SIP/SDP)]',
-          en: '[TODO: how sessions are established (WebSockets, SIP/SDP)]',
+          es: 'He integrado WebRTC y LiveKit para las llamadas, junto con un servidor Fastify para las cuentas, contactos y salas.',
+          en: 'I integrated WebRTC and LiveKit for calls, alongside a Fastify server for accounts, contacts and rooms.',
         },
       },
       {
-        title: { es: 'Transporte multimedia', en: 'Media transport' },
+        title: { es: 'Pizarra colaborativa', en: 'Collaborative whiteboard' },
         description: {
-          es: '[TODO: transporte de audio y vídeo (RTP/RTCP)]',
-          en: '[TODO: audio and video transport (RTP/RTCP)]',
+          es: 'La pizarra usa dos capas de canvas y un documento Yjs que solo modifica el servidor. Hay un único editor por sala; su permiso se puede solicitar, conceder, denegar o revocar.',
+          en: 'The whiteboard uses two canvas layers and a Yjs document written only by the server. Each room has one editor whose permission can be requested, granted, denied or revoked.',
+        },
+      },
+      {
+        title: { es: 'Seguridad', en: 'Security' },
+        description: {
+          es: 'Protejo las contraseñas con scrypt y almaceno los tokens de sesión como hash. Uso SQL parametrizado, validación estricta con zod para cada mensaje y límites de tamaño, tasa y conexiones WebSocket.',
+          en: 'I protect passwords with scrypt and store session tokens as hashes. I use parameterized SQL, strict zod validation for every message, and size, rate and WebSocket connection limits.',
         },
       },
     ],
     links: {
-      code: '[TODO: URL]',
-      demo: '[TODO: URL]',
-      product: '[TODO: URL]',
+      code: 'https://github.com/m-alex-99/wecall',
+      demo: 'https://github.com/m-alex-99/wecall#getting-started',
+      product: 'https://github.com/m-alex-99/wecall/releases/tag/v0.6.0',
     },
   },
   {

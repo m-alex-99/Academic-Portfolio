@@ -40,6 +40,7 @@ const labels: Record<Lang, Record<string, string>> = {
     education: 'Formación',
     training: 'Otras formaciones',
     skills: 'Habilidades técnicas',
+    softSkills: 'Habilidades blandas',
     languages: 'Idiomas',
     projects: 'Proyectos',
   },
@@ -49,6 +50,7 @@ const labels: Record<Lang, Record<string, string>> = {
     education: 'Education',
     training: 'Additional training',
     skills: 'Technical skills',
+    softSkills: 'Soft skills',
     languages: 'Languages',
     projects: 'Projects',
   },
@@ -119,6 +121,13 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
             {g.items.join(', ')}
           </Text>
         ))}
+
+        {profile.softSkills?.length ? (
+          <>
+            <Text style={s.h2}>{l.softSkills}</Text>
+            <Text>{profile.softSkills.map((x) => x[lang]).join(', ')}</Text>
+          </>
+        ) : null}
 
         {shownProjects.length ? (
           <>

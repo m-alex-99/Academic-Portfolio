@@ -6,7 +6,7 @@ import ResumeSection from './components/ResumeSection';
 import SectionTitle from './components/SectionTitle';
 import SkillsSection from './components/SkillsSection';
 import EditToolbar, { EditToggle } from './components/EditToolbar';
-import { AddButton } from './components/Editable';
+import { AddButton, RemoveButton } from './components/Editable';
 import type { Project } from './data/projects';
 import { DataProvider, useContent } from './data/store';
 import { LangProvider, useLang } from './i18n';
@@ -35,8 +35,11 @@ function Home() {
       <section>
         <SectionTitle>{t.projects}</SectionTitle>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {content.projects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+          {content.projects.map((p, i) => (
+            <div key={p.slug} className="flex flex-col gap-2">
+              <ProjectCard project={p} />
+              <RemoveButton path="projects" index={i} label="Eliminar proyecto" />
+            </div>
           ))}
         </div>
         <div className="mt-4">

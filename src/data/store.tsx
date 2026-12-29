@@ -35,6 +35,9 @@ const setIn = <T,>(root: T, path: string[], value: unknown): T => {
 const isContent = (v: unknown): v is Content =>
   !!v && typeof v === 'object' && 'profile' in v && Array.isArray((v as Content).projects);
 
+// Fills profile fields added after a draft or content.json was saved.
+const normalize = (c: Content): Content => ({ ...c, profile: { ...defaultProfile, ...c.profile } });
+
 interface DataCtx {
   content: Content;
   editMode: boolean;
@@ -54,7 +57,7 @@ function loadDraft(): Content | null {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : null;
-    return isContent(parsed) ? parsed : null;
+    return isContent(parsed) ? normalize(parsed) : null;
   } catch {
     return null;
   }
@@ -72,7 +75,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     fetch(assetUrl('content.json'))
       .then((r) => (r.ok ? r.json() : null))
       .then((json: unknown) => {
-        if (isContent(json)) setContent(json);
+        if (isContent(json)) setContent(normalize(json));
       })
       .catch(() => undefined);
   }, [draft]);
@@ -122,7 +125,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       importJson: async (file) => {
         const parsed: unknown = JSON.parse(await file.text());
         if (!isContent(parsed)) throw new Error('Formato no válido');
-        commit(parsed);
+        commit(normalize(parsed));
       },
       reset: () => {
         localStorage.removeItem(DRAFT_KEY);
@@ -131,7 +134,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         fetch(assetUrl('content.json'))
           .then((r) => (r.ok ? r.json() : null))
           .then((json: unknown) => {
-            if (isContent(json)) setContent(json);
+            if (isContent(json)) setContent(normalize(json));
           })
           .catch(() => undefined);
       },

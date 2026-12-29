@@ -11,6 +11,7 @@ const ui = {
   es: {
     about: 'Perfil',
     skills: 'Habilidades técnicas',
+    softSkills: 'Habilidades blandas',
     experience: 'Experiencia',
     education: 'Formación',
     training: 'Otras formaciones',
@@ -30,6 +31,7 @@ const ui = {
   en: {
     about: 'Profile',
     skills: 'Technical skills',
+    softSkills: 'Soft skills',
     experience: 'Experience',
     education: 'Education',
     training: 'Additional training',

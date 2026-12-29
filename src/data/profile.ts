@@ -26,6 +26,7 @@ export interface Profile {
   experience: TimelineItem[];
   education: TimelineItem[];
   training: TimelineItem[];
+  softSkills: Localized[];
   languages: { name: Localized; level: Localized }[];
   /** Files under public/. A missing language falls back to Spanish. */
   cv: Partial<Record<Lang, string>> & { es: string };
@@ -134,6 +135,13 @@ export const profile: Profile = {
       place: 'Universidad de Málaga (UMA)',
       period: { es: 'Sept – Dic 2022', en: 'Sept – Dec 2022' },
     },
+  ],
+  softSkills: [
+    { es: 'Trabajo en equipo', en: 'Teamwork' },
+    { es: 'Resolución de problemas', en: 'Problem solving' },
+    { es: 'Aprendizaje rápido', en: 'Fast learning' },
+    { es: 'Comunicación clara', en: 'Clear communication' },
+    { es: 'Metodologías ágiles', en: 'Agile methodologies' },
   ],
   languages: [
     { name: { es: 'Español', en: 'Spanish' }, level: { es: 'Nativo', en: 'Native' } },

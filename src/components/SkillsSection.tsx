@@ -7,7 +7,7 @@ export default function SkillsSection() {
   const { t } = useLang();
   const { content } = useContent();
   return (
-    <section>
+    <section className="space-y-4">
       <SectionTitle>{t.skills}</SectionTitle>
       <div className="grid gap-4 sm:grid-cols-2">
         {content.profile.skills.map((_, i) => (
@@ -26,6 +26,19 @@ export default function SkillsSection() {
           item={{ label: { es: 'Nueva categoría', en: 'New category' }, items: [] }}
           label="categoría"
         />
+      </div>
+
+      <SectionTitle>{t.softSkills}</SectionTitle>
+      <ul className="flex flex-wrap gap-2">
+        {(content.profile.softSkills ?? []).map((_, i) => (
+          <li key={i} className="flex items-center gap-2 rounded-full border border-ink-700 bg-ink-900/80 px-3 py-1 text-sm text-slate-300">
+            <Editable path={`profile.softSkills.${i}`} localized />
+            <RemoveButton path="profile.softSkills" index={i} label="" />
+          </li>
+        ))}
+      </ul>
+      <div className="mt-3">
+        <AddButton path="profile.softSkills" item={{ es: 'Nueva habilidad', en: 'New skill' }} label="soft skill" />
       </div>
     </section>
   );

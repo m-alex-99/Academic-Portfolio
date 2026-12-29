@@ -11,8 +11,8 @@ const NAVY = '#0f172a';
 Font.registerHyphenationCallback((word) => [word]);
 
 const s = StyleSheet.create({
-  page: { paddingTop: 0, paddingBottom: 30, paddingHorizontal: 42, fontSize: 9.6, fontFamily: 'Helvetica', color: '#1f2937', lineHeight: 1.28 },
-  band: { height: 8, backgroundColor: TEAL, marginHorizontal: -42, marginBottom: 18 },
+  page: { paddingTop: 0, paddingBottom: 24, paddingHorizontal: 42, fontSize: 9.2, fontFamily: 'Helvetica', color: '#1f2937', lineHeight: 1.2 },
+  band: { height: 8, backgroundColor: TEAL, marginHorizontal: -42, marginBottom: 16 },
   name: { fontSize: 24, fontFamily: 'Helvetica-Bold', color: NAVY, lineHeight: 1.25, marginBottom: 5 },
   headline: { fontSize: 12, color: TEAL, fontFamily: 'Helvetica-Bold', marginTop: 0 },
   contact: { marginTop: 5, color: '#4b5563', fontSize: 9.1 },
@@ -22,13 +22,13 @@ const s = StyleSheet.create({
     fontFamily: 'Helvetica-Bold',
     color: TEAL,
     letterSpacing: 0.8,
-    marginTop: 10,
-    marginBottom: 4,
+    marginTop: 8,
+    marginBottom: 3,
     borderBottomWidth: 1,
     borderBottomColor: TEAL,
     paddingBottom: 2,
   },
-  item: { marginBottom: 5, paddingLeft: 7, borderLeftWidth: 1.5, borderLeftColor: '#a5d8e3' },
+  item: { marginBottom: 4, paddingLeft: 7, borderLeftWidth: 1.5, borderLeftColor: '#a5d8e3' },
   bold: { fontFamily: 'Helvetica-Bold', color: NAVY },
   meta: { color: '#4b5563', fontFamily: 'Helvetica-Oblique' },
   bullet: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 1 },
@@ -84,7 +84,7 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
         {i.description?.[lang] ? <Text>{i.description[lang]}</Text> : null}
         {i.bullets?.map((b, bi) => (
           <View key={bi} style={s.bullet} wrap={false}>
-            <Text style={s.dot}>•</Text>
+            <Text style={s.dot}>-</Text>
             <Text style={s.grow}>{b[lang]}</Text>
           </View>
         ))}
@@ -92,13 +92,14 @@ export default function CvDocument({ content, lang }: { content: Content; lang: 
     ));
 
   const shownProjects = projects.filter((p) => stripTodo(p.title) && stripTodo(p.summary[lang]));
+  const headline = profile.headline[lang].replace(/\s·\s/g, ' - ');
 
   return (
     <Document title={`${profile.name} - CV`} author={profile.name} subject="CV">
       <Page size="A4" style={s.page}>
         <View style={s.band} fixed />
         <Text style={s.name}>{profile.name}</Text>
-        <Text style={s.headline}>{profile.headline[lang]}</Text>
+        <Text style={s.headline}>{headline}</Text>
         <Text style={s.contact}>
           {[profile.location, profile.email].filter(Boolean).join(' | ')}
           {'\n'}

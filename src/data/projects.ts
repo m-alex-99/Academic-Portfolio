@@ -13,7 +13,7 @@ export interface ProjectLinks {
   /** Web demo, GIF or quick-start guide */
   demo: string;
   /** Deployed app or GitHub Release */
-  product: string;
+  product?: string;
 }
 
 export interface ProjectMedia {

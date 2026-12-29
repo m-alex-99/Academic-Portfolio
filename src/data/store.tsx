@@ -21,6 +21,7 @@ export interface Content {
   profile: Profile;
   projects: Project[];
   wecallLinksUpdated?: boolean;
+  wecallInstallerCardUpdated?: boolean;
 }
 
 const SAMPLE = import.meta.env.VITE_DATASET === 'sample';

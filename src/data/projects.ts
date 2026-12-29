@@ -97,6 +97,13 @@ export const projects: Project[] = [
           en: 'I protect passwords with scrypt and store session tokens as hashes. I use parameterized SQL, strict zod validation for every message, and size, rate and WebSocket connection limits.',
         },
       },
+      {
+        title: { es: 'Instalador para Windows', en: 'Windows installer' },
+        description: {
+          es: 'He creado un instalador con Inno Setup que reúne la aplicación y sus componentes para simplificar la puesta en marcha. El instalador no está firmado y aún no se ha verificado en un equipo limpio.',
+          en: 'I created an Inno Setup installer that bundles the application and its components for simpler setup. The installer is unsigned and has not yet been verified on a clean machine.',
+        },
+      },
     ],
     links: {
       code: 'https://github.com/m-alex-99/wecall',

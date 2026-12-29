@@ -15,6 +15,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <span className="font-mono text-sm text-slate-400">&lt;{project.slug} /&gt;</span>
         {project.thumbnail ? (
           <img
+            key={project.thumbnail}
             src={assetUrl(project.thumbnail)}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"

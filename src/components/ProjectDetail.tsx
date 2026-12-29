@@ -24,7 +24,7 @@ function ActionButton({ href, label, soon }: { href: string; label: string; soon
 export default function ProjectDetail() {
   const { slug } = useParams();
   const { lang, t } = useLang();
-  const { content, editMode } = useContent();
+  const { content, editMode, set, setMany } = useContent();
   const idx = content.projects.findIndex((p) => p.slug === slug);
   const project = content.projects[idx];
   const base = `projects.${idx}`;
@@ -177,13 +177,44 @@ export default function ProjectDetail() {
                 <>
                   <label className="block space-y-1 text-xs text-slate-400">
                     <span>{t.imagePath}</span>
-                    <Editable path={`${base}.showcase.${si}.path`} />
+                    <Editable
+                      path={`${base}.showcase.${si}.path`}
+                      onChange={(path) => {
+                        const entries: [string, unknown][] = [[`${base}.showcase.${si}.path`, path]];
+                        if (image.path && project.thumbnail === image.path) entries.push([`${base}.thumbnail`, path]);
+                        setMany(entries);
+                      }}
+                    />
                   </label>
                   <label className="block space-y-1 text-xs text-slate-400">
                     <span>{t.imageCaption}</span>
                     <Editable path={`${base}.showcase.${si}.caption`} localized />
                   </label>
-                  <RemoveButton path={`${base}.showcase`} index={si} label={t.remove} />
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      disabled={!image.path.trim()}
+                      aria-pressed={!!image.path && project.thumbnail === image.path}
+                      onClick={() => set(`${base}.thumbnail`, project.thumbnail === image.path ? '' : image.path)}
+                      className="rounded border border-signal/50 px-2 py-0.5 font-mono text-xs text-signal hover:bg-signal/10 disabled:opacity-40"
+                    >
+                      {image.path && project.thumbnail === image.path ? t.cardImageSelected : t.useCardImage}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const remaining = (project.showcase ?? []).filter((_, index) => index !== si);
+                        const entries: [string, unknown][] = [[`${base}.showcase`, remaining]];
+                        if (image.path && project.thumbnail === image.path && !remaining.some((item) => item.path === image.path)) {
+                          entries.push([`${base}.thumbnail`, '']);
+                        }
+                        setMany(entries);
+                      }}
+                      className="rounded border border-red-500/40 px-2 py-0.5 font-mono text-xs text-red-400 hover:bg-red-500/10"
+                    >
+                      × {t.remove}
+                    </button>
+                  </div>
                 </>
               ) : (
                 <figcaption className="text-sm text-slate-300">{image.caption[lang]}</figcaption>

@@ -93,7 +93,7 @@ export default function ResumeSection() {
           </div>
         </div>
         <p className="font-mono text-xs text-slate-400">
-          <Editable path="profile.location" />
+          <Editable path="profile.location" localized />
         </p>
       </section>
 

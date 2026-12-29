@@ -1,11 +1,59 @@
 import { readFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
+import { createRequire } from 'node:module';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
 
 const source = await readFile(new URL('../src/data/draftMigration.ts', import.meta.url), 'utf8');
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
-const { upgradeWeCallDraft, upgradeProjectDrafts } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+const { upgradeProfileLocation, upgradeWeCallDraft, upgradeProjectDrafts } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+
+test('preserves legacy profile locations and already localized values', () => {
+  assert.deepEqual(upgradeProfileLocation('Custom location'), { es: 'Custom location', en: 'Custom location' });
+  assert.deepEqual(upgradeProfileLocation(''), { es: '', en: '' });
+  const localized = { es: 'Madrid, España', en: 'Madrid, Spain' };
+  assert.equal(upgradeProfileLocation(localized), localized);
+});
+
+test('CV uses the selected profile location and formats language levels', async () => {
+  const source = await readFile(new URL('../src/cv/CvDocument.tsx', import.meta.url), 'utf8');
+  const js = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText;
+  const require = createRequire(import.meta.url);
+  const exports = {};
+  runInNewContext(js, {
+    exports,
+    require: (id) => {
+      if (id === '@react-pdf/renderer') return {
+        Document: 'Document', Page: 'Page', Text: 'Text', View: 'View',
+        Font: { registerHyphenationCallback() {} }, StyleSheet: { create: (styles) => styles },
+      };
+      if (id === '../utils') return { isPlaceholder: () => false, stripTodo: (text) => text };
+      return require(id);
+    },
+  });
+  const profile = {
+    name: 'Test', headline: { es: 'Perfil', en: 'Profile' },
+    location: { es: 'Madrid, España', en: 'Madrid, Spain' },
+    email: 'test@example.com', linkedin: '', github: '',
+    summary: { es: '', en: '' }, skills: [], experience: [], education: [],
+    training: [], softSkills: [], languages: [
+      { name: { es: 'Inglés', en: 'English' }, level: { es: 'Avanzado (B2)', en: 'Advanced (B2)' } },
+      { name: { es: 'Español', en: 'Spanish' }, level: { es: 'Nativo', en: 'Native' } },
+    ],
+  };
+  for (const [lang, expected, other, languages] of [
+    ['es', 'Madrid, España', 'Madrid, Spain', 'Inglés: Avanzado (B2), Español: Nativo'],
+    ['en', 'Madrid, Spain', 'Madrid, España', 'English: Advanced (B2), Spanish: Native'],
+  ]) {
+    const tree = JSON.stringify(exports.default({ content: { profile, projects: [] }, lang }));
+    assert.ok(tree.includes(expected));
+    assert.ok(!tree.includes(other));
+    assert.ok(tree.includes(languages));
+  }
+});
 
 const published = {
   links: { code: 'https://example.com/code', demo: 'https://example.com/demo', product: 'https://example.com/installer' },

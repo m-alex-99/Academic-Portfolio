@@ -8,7 +8,7 @@ export const profile: Profile = {
     es: 'Perfil de ejemplo con interés en crear soluciones útiles y trabajar en equipo.',
     en: 'Example profile interested in building useful solutions and collaborating with others.',
   },
-  location: 'Ciudad, País / City, Country',
+  location: { es: 'Ciudad, País', en: 'City, Country' },
   email: '[TODO: EMAIL]',
   linkedin: '[TODO: URL]',
   github: '[TODO: URL]',

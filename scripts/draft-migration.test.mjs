@@ -37,3 +37,22 @@ test('does not repeat migration or add a deleted project', () => {
   assert.equal(upgradeWeCallDraft(deleted, published), deleted);
   assert.equal(upgradeWeCallDraft(deleted, undefined), deleted);
 });
+
+test('adds the installer card once without replacing a customized draft', () => {
+  const installer = { title: { es: 'Instalador para Windows', en: 'Windows installer' }, description: { es: 'Instalador', en: 'Installer' } };
+  const current = { ...published, architecture: [installer] };
+  const custom = { title: { es: 'Personalizado', en: 'Custom' }, description: { es: 'Mi contenido', en: 'My content' } };
+  const draft = { wecallLinksUpdated: true, profile: { name: 'Custom' }, projects: [
+    { slug: 'wecall', links: { ...published.links }, architecture: [custom] },
+  ] };
+  const upgraded = upgradeWeCallDraft(draft, current);
+  assert.equal(upgraded.profile, draft.profile);
+  assert.deepEqual(upgraded.projects[0].architecture, [custom, installer]);
+  assert.deepEqual(draft.projects[0].architecture, [custom]);
+  assert.equal(upgraded.wecallInstallerCardUpdated, true);
+  const removed = { ...upgraded, projects: [{ ...upgraded.projects[0], architecture: [custom] }] };
+  assert.equal(upgradeWeCallDraft(removed, current), removed);
+
+  const existing = { ...draft, projects: [{ ...draft.projects[0], architecture: [custom, installer] }] };
+  assert.deepEqual(upgradeWeCallDraft(existing, current).projects[0].architecture, [custom, installer]);
+});

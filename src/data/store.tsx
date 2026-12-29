@@ -15,7 +15,7 @@ import { projects as sampleProjects } from './sample/projects';
 import type { Localized } from '../i18n';
 import { assetUrl } from '../utils';
 import { OWNER_LOGIN, useAdmin } from '../admin';
-import { upgradeProjectDrafts } from './draftMigration';
+import { upgradeProfileLocation, upgradeProjectDrafts } from './draftMigration';
 import { publishContent } from './publishContent';
 
 export interface Content {
@@ -24,6 +24,10 @@ export interface Content {
   wecallLinksUpdated?: boolean;
   wecallInstallerCardUpdated?: boolean;
 }
+
+type StoredContent = Omit<Content, 'profile'> & {
+  profile: Omit<Profile, 'location'> & { location: string | Localized };
+};
 
 const SAMPLE = import.meta.env.VITE_DATASET === 'sample';
 const DRAFT_KEY = SAMPLE ? 'portfolio.sample.draft.v1' : 'portfolio.draft.v1';
@@ -57,7 +61,8 @@ const isTimeline = (v: unknown): boolean =>
 
 const isProfile = (p: unknown): boolean =>
   isObj(p) &&
-  [p.name, p.location, p.email, p.linkedin, p.github].every(isStr) &&
+  [p.name, p.email, p.linkedin, p.github].every(isStr) &&
+  (isStr(p.location) || isLoc(p.location)) &&
   [p.headline, p.tagline, p.summary].every(isLoc) &&
   isArr(p.skills, (g) => isObj(g) && isLoc(g.label) && isStrArr(g.items)) &&
   [p.experience, p.education, p.training].every((l) => isArr(l, isTimeline)) &&
@@ -78,12 +83,12 @@ const isProject = (p: unknown): boolean =>
   isObj(p.links) && isStr(p.links.code) && isStr(p.links.demo) &&
   (p.links.product === undefined || isStr(p.links.product));
 
-const isContent = (v: unknown): v is Content =>
+const isContent = (v: unknown): v is StoredContent =>
   isObj(v) && isProfile(v.profile) && isArr(v.projects, isProject);
 
 // Fills profile fields added after a draft or content.json was saved.
-const normalize = (c: Content): Content => {
-  const profile = { ...defaults.profile, ...c.profile };
+const normalize = (c: StoredContent): Content => {
+  const profile = { ...defaults.profile, ...c.profile, location: upgradeProfileLocation(c.profile.location) };
   // Early drafts stored soft skills as a bare localized string; upgrade them to title + description.
   profile.softSkills = profile.softSkills.map((s) =>
     'title' in s ? s : { title: s as unknown as Localized, description: { es: '', en: '' } },
@@ -118,7 +123,7 @@ function loadDraft(): { content: Content; upgraded: boolean } | null {
     if (!isContent(parsed)) return null;
     const normalized = normalize(parsed);
     const content = SAMPLE ? normalized : upgradeProjectDrafts(normalized, defaultProjects);
-    return { content, upgraded: content !== normalized };
+    return { content, upgraded: content !== normalized || typeof parsed.profile.location === 'string' };
   } catch {
     return null;
   }

@@ -1,5 +1,10 @@
 import type { Content } from './store';
 import type { Project } from './projects';
+import type { Localized } from '../i18n';
+
+export function upgradeProfileLocation(location: string | Localized): Localized {
+  return typeof location === 'string' ? { es: location, en: location } : location;
+}
 
 export function upgradeWeCallDraft(content: Content, published: Project | undefined): Content {
   if (!published) return content;

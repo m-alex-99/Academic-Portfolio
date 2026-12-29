@@ -24,7 +24,7 @@ export interface Profile {
   headline: Localized;
   tagline: Localized;
   summary: Localized;
-  location: string;
+  location: Localized;
   email: string;
   linkedin: string;
   github: string;
@@ -52,7 +52,7 @@ export const profile: Profile = {
     es: 'Ingeniero en Tecnologías de Telecomunicación, especialidad en Telemática, por la Universidad de Málaga, con el TFG defendido en septiembre de 2026. Desde octubre de 2026 trabajo en Madrid en desarrollo backend, CI/CD sobre Azure e integraciones en FCC. Mi etapa previa incluye prácticas de Modern Workplace en Avanade. Cuento con una base en redes IP, comunicaciones multimedia y sistemas, y quiero evolucionar hacia ingeniería de datos y cloud networking.',
     en: 'I hold a degree in Telecommunications Engineering, specializing in Telematics, from the University of Málaga, and defended my bachelor’s thesis in September 2026. Since October 2026, I have been working in Madrid on backend development, CI/CD on Azure and integrations at FCC. My previous experience includes Modern Workplace internships at Avanade. My background covers IP networks, multimedia communications and systems, and I aim to move toward data engineering and cloud networking.',
   },
-  location: 'Madrid, España',
+  location: { es: 'Madrid, España', en: 'Madrid, Spain' },
   email: 'm.alex.mp.telecom@gmail.com',
   linkedin: 'https://www.linkedin.com/in/m-alex-m-p',
   github: 'https://github.com/m-alex-99',

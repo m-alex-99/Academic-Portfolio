@@ -4,6 +4,7 @@ import { AddButton, Editable, EditableTags, RemoveButton } from './Editable';
 import { useLang } from '../i18n';
 import { assetUrl, isPlaceholder } from '../utils';
 import SectionTitle from './SectionTitle';
+import ArchitectureDiagram from './ArchitectureDiagram';
 
 function ActionButton({ href, label, soon }: { href: string; label: string; soon: string }) {
   if (!href.trim() || isPlaceholder(href)) {
@@ -114,34 +115,21 @@ export default function ProjectDetail() {
 
       <section>
         <SectionTitle>{t.architecture}</SectionTitle>
-        {(project.architectureConnections ?? []).length === 0 && !editMode ? (
-          <p className="mb-5 text-sm text-slate-400">{t.architectureEmpty}</p>
-        ) : null}
+        <ArchitectureDiagram connections={project.architectureConnections ?? []} />
         <div className="mb-5 space-y-3">
-          {(project.architectureConnections ?? []).map((connection, ci) => (
+          {editMode ? (project.architectureConnections ?? []).map((_, ci) => (
             <div key={ci} className="rounded-lg border border-ink-700 bg-ink-900/80 p-4">
-              {editMode ? (
-                <div className="grid gap-3 sm:grid-cols-3">
-                  {(['from', 'label', 'to'] as const).map((field) => (
-                    <label key={field} className="space-y-1 text-xs text-slate-400">
-                      <span>{field === 'from' ? t.connectionFrom : field === 'to' ? t.connectionTo : t.connectionLabel}</span>
-                      <Editable path={`${base}.architectureConnections.${ci}.${field}`} localized />
-                    </label>
-                  ))}
-                  <RemoveButton path={`${base}.architectureConnections`} index={ci} label={t.remove} />
-                </div>
-              ) : (
-                <div className="flex flex-col items-center gap-2 text-center sm:flex-row">
-                  <span className="flex-1 rounded border border-signal/40 bg-ink-800 px-3 py-2 text-sm text-white">{connection.from[lang]}</span>
-                  <span className="flex flex-col items-center font-mono text-xs text-slate-400">
-                    <span>{connection.label[lang]}</span>
-                    <span className="text-lg text-signal" aria-hidden="true"><span className="sm:hidden">↓</span><span className="hidden sm:inline">→</span></span>
-                  </span>
-                  <span className="flex-1 rounded border border-signal/40 bg-ink-800 px-3 py-2 text-sm text-white">{connection.to[lang]}</span>
-                </div>
-              )}
+              <div className="grid gap-3 sm:grid-cols-3">
+                {(['from', 'label', 'to'] as const).map((field) => (
+                  <label key={field} className="space-y-1 text-xs text-slate-400">
+                    <span>{field === 'from' ? t.connectionFrom : field === 'to' ? t.connectionTo : t.connectionLabel}</span>
+                    <Editable path={`${base}.architectureConnections.${ci}.${field}`} localized />
+                  </label>
+                ))}
+                <RemoveButton path={`${base}.architectureConnections`} index={ci} label={t.remove} />
+              </div>
             </div>
-          ))}
+          )) : null}
           <AddButton
             path={`${base}.architectureConnections`}
             item={{ from: { es: '', en: '' }, to: { es: '', en: '' }, label: { es: '', en: '' } }}

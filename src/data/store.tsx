@@ -14,8 +14,9 @@ import { profile as sampleProfile } from './sample/profile';
 import { projects as sampleProjects } from './sample/projects';
 import type { Localized } from '../i18n';
 import { assetUrl } from '../utils';
-import { useAdmin } from '../admin';
+import { OWNER_LOGIN, useAdmin } from '../admin';
 import { upgradeProfileLocation, upgradeProjectDrafts } from './draftMigration';
+import { publishContent } from './publishContent';
 
 export interface Content {
   profile: Profile;
@@ -109,6 +110,7 @@ interface DataCtx {
   moveItem: (path: string, from: number, to: number) => void;
   exportJson: () => void;
   importJson: (file: File) => Promise<void>;
+  publish: () => Promise<string>;
   reset: () => void;
 }
 
@@ -133,7 +135,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [content, setContent] = useState<Content>(draft ?? defaults);
   const [hasDraft, setHasDraft] = useState(draft !== null);
   const [saveError, setSaveError] = useState(false);
-  const { isAdmin } = useAdmin();
+  const { isAdmin, token } = useAdmin();
   const [editRequested, setEditMode] = useState(false);
   const editMode = editRequested && isAdmin;
   // Always the latest content, so successive updates never build on a stale snapshot.
@@ -152,7 +154,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const loadPublished = useCallback((rev: number) => {
     if (SAMPLE) return;
-    fetch(assetUrl('content.json'))
+    fetch(assetUrl('content.json'), { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((json: unknown) => {
         if (rev !== revRef.current || !isContent(json)) return;
@@ -237,6 +239,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
         const normalized = normalize(parsed);
         commit(SAMPLE ? normalized : upgradeProjectDrafts(normalized, defaultProjects));
       },
+      publish: async () => {
+        if (SAMPLE) throw new Error('La demo solo permite exportar los cambios; no publica contenido.');
+        if (!isAdmin || !token) throw new Error('Inicia sesión en administración antes de publicar.');
+        const repository = import.meta.env.VITE_GITHUB_REPOSITORY?.trim() ||
+          (OWNER_LOGIN === 'm-alex-99' ? 'm-alex-99/portfolio' : '');
+        return publishContent(contentRef.current, token, repository);
+      },
       reset: () => {
         try {
           localStorage.removeItem(DRAFT_KEY);
@@ -251,7 +260,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         loadPublished(revRef.current);
       },
     }),
-    [content, editMode, hasDraft, saveError, commit, loadPublished, toggleEdit],
+    [content, editMode, hasDraft, saveError, commit, loadPublished, toggleEdit, isAdmin, token],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

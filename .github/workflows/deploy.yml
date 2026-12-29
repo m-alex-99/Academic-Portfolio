@@ -27,6 +27,7 @@ jobs:
         env:
           VITE_DATASET: ${{ vars.VITE_DATASET }}
           VITE_OWNER_LOGIN: ${{ vars.VITE_OWNER_LOGIN || github.repository_owner }}
+          VITE_GITHUB_REPOSITORY: ${{ github.repository }}
           VITE_GITHUB_CLIENT_ID: ${{ vars.VITE_GITHUB_CLIENT_ID }}
           VITE_OAUTH_EXCHANGE_URL: ${{ vars.VITE_OAUTH_EXCHANGE_URL }}
       - uses: actions/upload-pages-artifact@v3

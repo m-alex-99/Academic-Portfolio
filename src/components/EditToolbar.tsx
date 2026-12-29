@@ -22,11 +22,34 @@ export function EditToggle() {
 }
 
 export default function EditToolbar() {
-  const { editMode, toggleEdit, exportJson, importJson, reset, hasDraft, saveError } = useContent();
+  const { isAdmin } = useAdmin();
+  const { content, editMode, toggleEdit, exportJson, importJson, publish, reset, hasDraft, saveError } = useContent();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState('');
+  const [publishing, setPublishing] = useState(false);
+  const publicationLock = useRef(false);
+  const [published, setPublished] = useState<{ content: typeof content; url: string } | null>(null);
 
-  if (!editMode) return null;
+  const publishDraft = async () => {
+    if (publicationLock.current) return;
+    if (!window.confirm('¿Crear una PR con este contenido? La web se actualizará para todos tras fusionarla y completar el despliegue. Los archivos de imagen nuevos deben añadirse al repositorio por separado.')) return;
+    publicationLock.current = true;
+    setPublishing(true);
+    setMsg('');
+    const snapshot = content;
+    try {
+      const url = await publish();
+      setPublished({ content: snapshot, url });
+      setMsg('PR creada. Revisa y fusiona para publicar; el borrador local se conserva.');
+    } catch (error) {
+      setMsg(error instanceof Error ? error.message : 'No se pudo crear la PR.');
+    } finally {
+      publicationLock.current = false;
+      setPublishing(false);
+    }
+  };
+
+  if (!isAdmin || !editMode) return null;
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-signal/40 bg-ink-900/95 backdrop-blur">
@@ -39,8 +62,14 @@ export default function EditToolbar() {
                 ? 'Borrador guardado en este navegador'
                 : 'Sin cambios'}
           </span>
-          {msg ? <span className="font-mono text-xs text-amber-400">{msg}</span> : null}
+          {msg ? <span role="status" className="font-mono text-xs text-amber-400">{msg}</span> : null}
+          {published ? <a href={published.url} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-signal underline">Revisar PR</a> : null}
           <div className="ml-auto flex flex-wrap gap-2">
+            {import.meta.env.VITE_DATASET !== 'sample' ? (
+              <button type="button" className={`${btn} border-signal text-signal disabled:opacity-40`} onClick={publishDraft} disabled={publishing || published?.content === content}>
+                {publishing ? 'Creando PR…' : 'Publicar cambios'}
+              </button>
+            ) : null}
             <button type="button" className={btn} onClick={exportJson}>
               Exportar content.json
             </button>

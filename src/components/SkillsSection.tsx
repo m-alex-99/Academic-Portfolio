@@ -7,7 +7,7 @@ export default function SkillsSection() {
   const { t } = useLang();
   const { content } = useContent();
   return (
-    <section className="space-y-4">
+    <section id="skills" className="scroll-mt-28 space-y-4">
       <SectionTitle>{t.skills}</SectionTitle>
       <div className="grid gap-4 sm:grid-cols-2">
         {content.profile.skills.map((_, i) => (

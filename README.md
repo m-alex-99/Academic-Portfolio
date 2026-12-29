@@ -54,6 +54,7 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 - **Add a project:** append an entry to `src/data/projects.ts`; no component changes needed. Use `[TODO: URL]` where a public link is still missing (the button shows as unavailable).
 - **Edit visually:** sign in at `#/admin`, press the ✎ button, edit, then **Export** to download `content.json`. Put it in `public/content.json` and commit to publish it.
 - Edits live in the browser (`localStorage`) until published this way; use **Restore** to discard a local draft.
+- Older personal drafts automatically receive the published WeCall links where they still contain the original `[TODO: URL]` placeholders. Other draft content and customized links are preserved.
 
 ## Acceso de administrador / Admin access
 

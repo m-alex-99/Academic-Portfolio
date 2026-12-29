@@ -16,6 +16,6 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: node --test oauth-worker/worker.test.mjs
+      - run: node --test oauth-worker/worker.test.mjs scripts/draft-migration.test.mjs
       - run: npm run build
       - run: npm run package:demo

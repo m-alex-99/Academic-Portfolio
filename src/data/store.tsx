@@ -15,10 +15,12 @@ import { projects as sampleProjects } from './sample/projects';
 import type { Localized } from '../i18n';
 import { assetUrl } from '../utils';
 import { useAdmin } from '../admin';
+import { upgradeWeCallDraft } from './draftMigration';
 
 export interface Content {
   profile: Profile;
   projects: Project[];
+  wecallLinksUpdated?: boolean;
 }
 
 const SAMPLE = import.meta.env.VITE_DATASET === 'sample';
@@ -100,18 +102,22 @@ interface DataCtx {
 
 const Ctx = createContext<DataCtx | null>(null);
 
-function loadDraft(): Content | null {
+function loadDraft(): { content: Content; upgraded: boolean } | null {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : null;
-    return isContent(parsed) ? normalize(parsed) : null;
+    if (!isContent(parsed)) return null;
+    const normalized = normalize(parsed);
+    const content = SAMPLE ? normalized : upgradeWeCallDraft(normalized, defaultProjects.find((p) => p.slug === 'wecall'));
+    return { content, upgraded: content !== normalized };
   } catch {
     return null;
   }
 }
 
 export function DataProvider({ children }: { children: ReactNode }) {
-  const [draft] = useState(loadDraft);
+  const [loadedDraft] = useState(loadDraft);
+  const draft = loadedDraft?.content ?? null;
   const [content, setContent] = useState<Content>(draft ?? defaults);
   const [hasDraft, setHasDraft] = useState(draft !== null);
   const [saveError, setSaveError] = useState(false);
@@ -122,6 +128,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const contentRef = useRef(content);
   // Bumped on every commit/reset; async loads apply their result only while it is unchanged.
   const revRef = useRef(0);
+
+  useEffect(() => {
+    if (!loadedDraft?.upgraded || revRef.current !== 0) return;
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(loadedDraft.content));
+    } catch {
+      setSaveError(true);
+    }
+  }, [loadedDraft]);
 
   const loadPublished = useCallback((rev: number) => {
     if (SAMPLE) return;
@@ -207,7 +222,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
       importJson: async (file) => {
         const parsed: unknown = JSON.parse(await file.text());
         if (!isContent(parsed)) throw new Error('Formato no válido');
-        commit(normalize(parsed));
+        const normalized = normalize(parsed);
+        commit(SAMPLE ? normalized : upgradeWeCallDraft(normalized, defaultProjects.find((p) => p.slug === 'wecall')));
       },
       reset: () => {
         try {

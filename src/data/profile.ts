@@ -48,8 +48,8 @@ export const profile: Profile = {
     en: 'Networks & Communications · Software, Data & AI',
   },
   summary: {
-    es: 'Soy Alex, ingeniero de telecomunicación con alma de desarrollador. Me apasiona entender cómo viajan los datos, desde un paquete SIP hasta una celda 5G, y convertir esa base en software que funcione de verdad. Me he formado en la Universidad de Málaga y he trabajado resolviendo incidencias y automatizando procesos en Avanade. Ahora quiero seguir creciendo en software, datos e IA, en equipos que valoren aprender rápido y construir cosas útiles.',
-    en: "I'm Alex, a telecommunications engineer with a developer's mindset. I love understanding how data travels, from a SIP packet to a 5G cell, and turning that foundation into software that actually works. I trained at the University of Málaga and have worked solving incidents and automating processes at Avanade. Now I want to keep growing in software, data and AI, on teams that value learning fast and building useful things.",
+    es: 'Ingeniero de telecomunicación (Telemática) con base en redes IP, comunicaciones multimedia y redes móviles, y experiencia práctica en desarrollo de software, CI/CD y resolución de incidencias en Avanade. Formado en la Universidad de Málaga. Busco seguir creciendo en software, datos e IA en equipos que valoren el aprendizaje rápido y la entrega de soluciones útiles.',
+    en: 'Telecommunications engineer (Telematics) with a foundation in IP networks, multimedia communications and mobile networks, and hands-on experience in software development, CI/CD and incident resolution at Avanade. Graduate of the University of Málaga. Looking to grow in software, data and AI on teams that value fast learning and delivering useful solutions.',
   },
   location: 'Málaga, España',
   email: 'm.alex.mp.telecom@gmail.com',
@@ -58,7 +58,7 @@ export const profile: Profile = {
   skills: [
     {
       label: { es: 'Comunicaciones IP y multimedia', en: 'IP & multimedia communications' },
-      items: ['IPv4/IPv6', 'TCP/UDP', 'SIP/SDP', 'RTP/RTCP', 'CDNs', 'MPEG-DASH', 'QoS'],
+      items: ['IPv4/IPv6', 'TCP/UDP', 'SIP/SDP', 'RTP/RTCP', 'CDN', 'MPEG-DASH', 'QoS'],
     },
     {
       label: { es: 'Redes móviles y radiofrecuencia', en: 'Mobile networks & RF' },
@@ -125,6 +125,16 @@ export const profile: Profile = {
       },
       place: 'Freelance',
       period: { es: 'Septiembre 2021 – Junio 2025', en: 'September 2021 – June 2025' },
+      bullets: [
+        {
+          es: 'Docencia individual de matemáticas, física y tecnología a estudiantes de secundaria y bachillerato.',
+          en: 'One-to-one teaching of mathematics, physics and technology to secondary and high-school students.',
+        },
+        {
+          es: 'Planificación de sesiones y seguimiento del progreso de cada alumno.',
+          en: 'Session planning and progress tracking for each student.',
+        },
+      ],
     },
   ],
   education: [

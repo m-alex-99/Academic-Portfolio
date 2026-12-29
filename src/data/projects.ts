@@ -44,8 +44,8 @@ export const projects: Project[] = [
     title: 'WeCall',
     thumbnail: 'assets/wecall.png', // [TODO: add image to public/assets]
     summary: {
-      es: 'Espacio virtual para colaborar por voz, vídeo y gráficamente. Nació como mi TFG y se reconstruye con vibe coding.',
-      en: 'A virtual space to collaborate by voice, video and graphics. Born as my thesis, rebuilt with vibe coding.',
+      es: 'Plataforma de colaboración por voz, vídeo y pizarra gráfica en tiempo real. Origen en mi TFG; reconstruida con agentes de IA.',
+      en: 'Real-time voice, video and graphics collaboration platform. Originated as my thesis project; rebuilt with AI agents.',
     },
     description: {
       es: 'WeCall nació como mi TFG, con un enfoque académico: una aplicación de videotelefonía IP con señalización SIP/SDP y audio y vídeo sobre RTP/RTCP. Al apoyarse en librerías antiguas, resultaba difícil de probar en entornos modernos por problemas de compatibilidad. Por eso planteé esta nueva versión, que sigue la filosofía del vibe coding: programo agentes, planes y skills para refactorizar WeCall hasta convertirlo en una aplicación moderna, manteniendo la idea original de crear un espacio virtual donde un grupo de usuarios pueda colaborar por voz, vídeo y de forma gráfica.',
@@ -75,7 +75,7 @@ export const projects: Project[] = [
         en: 'Refactor through vibe coding: agents, plans and skills.',
       },
     ],
-    tech: ['WebSockets', 'SIP/SDP', 'RTP/RTCP', 'AI Agents', '[TODO: stack final]'],
+    tech: ['WebSockets', 'SIP/SDP', 'RTP/RTCP', 'LLM Agents', '[TODO: stack final]'],
     architecture: [
       {
         title: { es: 'Señalización', en: 'Signaling' },
@@ -135,8 +135,8 @@ export const projects: Project[] = [
     slug: 'portfolio',
     title: 'Portfolio',
     summary: {
-      es: 'Esta web: un portfolio data-driven que genera mi CV en PDF y se edita desde un modo admin con asistente de IA.',
-      en: 'This site: a data-driven portfolio that generates my PDF CV and is edited from an admin mode with an AI assistant.',
+      es: 'Portfolio web data-driven que genera el CV en PDF y se edita desde un modo administrador con asistente de IA.',
+      en: 'Data-driven portfolio website that generates the PDF CV and is edited from an admin mode with an AI assistant.',
     },
     description: {
       es: 'Mi portfolio profesional, desplegado en GitHub Pages sin backend. Todo el contenido (perfil, experiencia, habilidades y proyectos) vive en datos tipados y se puede editar desde un modo administrador: añadir, borrar y reordenar proyectos, y exportar el contenido como content.json. El CV en PDF se genera en el navegador a partir de esos mismos datos, con un formato compatible con sistemas ATS. Un asistente de IA permite pegar la descripción de un puesto y proponer habilidades técnicas o blandas coherentes con mi perfil para personalizar el CV.',
@@ -156,7 +156,7 @@ export const projects: Project[] = [
         en: 'Generate CVs tailored to each job offer with AI assistance.',
       },
     ],
-    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GitHub Pages', 'AI Agents'],
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GitHub Pages', 'LLM Agents'],
     architecture: [
       {
         title: { es: 'Contenido data-driven', en: 'Data-driven content' },

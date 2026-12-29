@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import LanguageToggle from './components/LanguageToggle';
 import ProjectCard from './components/ProjectCard';
@@ -7,7 +7,7 @@ import ResumeSection from './components/ResumeSection';
 import SectionTitle from './components/SectionTitle';
 import SkillsSection from './components/SkillsSection';
 import AiAssistant, { AiToggle } from './components/AiAssistant';
-import { AdminLogin, AdminProvider } from './admin';
+import { AdminLogin, AdminProvider, useAdmin } from './admin';
 import EditToolbar, { EditToggle } from './components/EditToolbar';
 import { AddButton, RemoveButton } from './components/Editable';
 import type { Project } from './data/projects';
@@ -112,9 +112,19 @@ function ScrollToTop() {
   return null;
 }
 
-function SiteHeader() {
+interface Publication {
+  publishDraft: () => Promise<void>;
+  publishing: boolean;
+  disabled: boolean;
+  msg: string;
+  url: string | null;
+}
+
+function SiteHeader({ publication }: { publication: Publication }) {
   const { t } = useLang();
   const { editMode } = useContent();
+  const { isAdmin } = useAdmin();
+  const canPublish = isAdmin && import.meta.env.VITE_DATASET !== 'sample';
   const nav = [
     { id: 'profile', label: 'navProfile' },
     { id: 'experience', label: 'navExperience' },
@@ -140,11 +150,64 @@ function SiteHeader() {
         </nav>
         <div className="ml-auto flex shrink-0 items-center">
           <AiToggle />
+          {canPublish ? (
+            <button type="button" className="mr-3 rounded border border-signal px-2.5 py-1 font-mono text-sm text-signal disabled:opacity-40" onClick={publication.publishDraft} disabled={publication.disabled} title={publication.publishing ? 'Creando PR…' : 'Publicar cambios'} aria-label={publication.publishing ? 'Creando PR…' : 'Publicar cambios'}>
+              ↑
+            </button>
+          ) : null}
           <EditToggle />
           <LanguageToggle />
         </div>
       </div>
+      {canPublish && (publication.publishing || publication.msg || publication.url) ? (
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-4 pb-3 font-mono text-xs sm:px-6">
+          {publication.publishing || publication.msg ? <span role="status" className="text-amber-400">{publication.publishing ? 'Creando PR…' : publication.msg}</span> : null}
+          {publication.url ? <a href={publication.url} target="_blank" rel="noopener noreferrer" className="text-signal underline">Revisar PR</a> : null}
+        </div>
+      ) : null}
     </header>
+  );
+}
+
+function AppContent() {
+  const { content, publish } = useContent();
+  const [msg, setMsg] = useState('');
+  const [publishing, setPublishing] = useState(false);
+  const publicationLock = useRef(false);
+  const [published, setPublished] = useState<{ content: typeof content; url: string } | null>(null);
+
+  const publishDraft = async () => {
+    if (publicationLock.current) return;
+    if (!window.confirm('¿Crear una PR con este contenido? La web se actualizará para todos tras fusionarla y completar el despliegue. Los archivos de imagen nuevos deben añadirse al repositorio por separado.')) return;
+    publicationLock.current = true;
+    setPublishing(true);
+    setMsg('');
+    const snapshot = content;
+    try {
+      const url = await publish();
+      setPublished({ content: snapshot, url });
+      setMsg('PR creada. Revisa y fusiona para publicar; el borrador local se conserva.');
+    } catch (error) {
+      setMsg(error instanceof Error ? error.message : 'No se pudo crear la PR.');
+    } finally {
+      publicationLock.current = false;
+      setPublishing(false);
+    }
+  };
+  const publication = { publishDraft, publishing, disabled: publishing || published?.content === content, msg, url: published?.url ?? null };
+
+  return (
+    <>
+      <ScrollToTop />
+      <SiteHeader publication={publication} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="/admin" element={<AdminLogin />} />
+      </Routes>
+      <EditToolbar publication={publication} />
+      <AiAssistant />
+    </>
   );
 }
 
@@ -153,15 +216,7 @@ export default function App() {
     <LangProvider>
       <AdminProvider>
       <DataProvider>
-      <ScrollToTop />
-      <SiteHeader />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects/:slug" element={<ProjectDetail />} />
-        <Route path="/admin" element={<AdminLogin />} />
-      </Routes>
-      <EditToolbar />
-      <AiAssistant />
+      <AppContent />
       </DataProvider>
       </AdminProvider>
     </LangProvider>

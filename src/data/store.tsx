@@ -12,6 +12,7 @@ import { profile as defaultProfile, type Profile } from './profile';
 import { projects as defaultProjects, type Project } from './projects';
 import type { Localized } from '../i18n';
 import { assetUrl } from '../utils';
+import { useAdmin } from '../admin';
 
 export interface Content {
   profile: Profile;
@@ -109,7 +110,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [content, setContent] = useState<Content>(draft ?? defaults);
   const [hasDraft, setHasDraft] = useState(draft !== null);
   const [saveError, setSaveError] = useState(false);
-  const [editMode, setEditMode] = useState(false);
+  const { isAdmin } = useAdmin();
+  const [editRequested, setEditMode] = useState(false);
+  const editMode = editRequested && isAdmin;
   // Always the latest content, so successive updates never build on a stale snapshot.
   const contentRef = useRef(content);
   // Bumped on every commit/reset; async loads apply their result only while it is unchanged.
@@ -146,7 +149,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const toggleEdit = useCallback(() => setEditMode((v) => !v), []);
+  const toggleEdit = useCallback(() => {
+    if (isAdmin) setEditMode((v) => !v);
+  }, [isAdmin]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

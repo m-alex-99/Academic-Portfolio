@@ -7,6 +7,7 @@ import ResumeSection from './components/ResumeSection';
 import SectionTitle from './components/SectionTitle';
 import SkillsSection from './components/SkillsSection';
 import AiAssistant, { AiToggle } from './components/AiAssistant';
+import { AdminLogin, AdminProvider } from './admin';
 import EditToolbar, { EditToggle } from './components/EditToolbar';
 import { AddButton, RemoveButton } from './components/Editable';
 import type { Project } from './data/projects';
@@ -110,6 +111,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <LangProvider>
+      <AdminProvider>
       <DataProvider>
       <ScrollToTop />
       <header className="sticky top-0 z-10 border-b border-ink-700 bg-ink-950/80 backdrop-blur">
@@ -127,10 +129,12 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="/admin" element={<AdminLogin />} />
       </Routes>
       <EditToolbar />
       <AiAssistant />
       </DataProvider>
+      </AdminProvider>
     </LangProvider>
   );
 }

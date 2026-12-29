@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { beginGitHubOAuth, getGitHubOAuthCallback, oauthConfigured } from './githubOAuth';
 
 // Only this GitHub account unlocks the admin tools (edit mode and AI assistant).
 export const OWNER_LOGIN = import.meta.env.VITE_OWNER_LOGIN?.trim() || (import.meta.env.VITE_DATASET === 'sample' ? 'usuario-ejemplo' : 'm-alex-99');
@@ -8,6 +9,7 @@ const TOKEN_KEY = import.meta.env.VITE_DATASET === 'sample' ? 'portfolio.sample.
 interface AdminCtx {
   isAdmin: boolean;
   checking: boolean;
+  oauthError: string;
   login: (token: string) => Promise<boolean>;
   logout: () => void;
 }
@@ -37,18 +39,11 @@ const readToken = () => {
 
 export function AdminProvider({ children }: { children: ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false);
-  const [checking, setChecking] = useState(() => readToken() !== null);
-
-  // Re-verify the stored token on every load so a revoked token stops granting access.
-  useEffect(() => {
-    const token = readToken();
-    if (!token) return;
-    isOwner(token).then((ok) => {
-      if (!ok) localStorage.removeItem(TOKEN_KEY);
-      setIsAdmin(ok);
-      setChecking(false);
-    });
-  }, []);
+  const [checking, setChecking] = useState(() =>
+    readToken() !== null || new URLSearchParams(window.location.search).has('code') ||
+    new URLSearchParams(window.location.search).has('error'),
+  );
+  const [oauthError, setOAuthError] = useState('');
 
   const login = useCallback(async (token: string) => {
     const t = token.trim();
@@ -73,7 +68,30 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     setIsAdmin(false);
   }, []);
 
-  const value = useMemo(() => ({ isAdmin, checking, login, logout }), [isAdmin, checking, login, logout]);
+  useEffect(() => {
+    let active = true;
+    getGitHubOAuthCallback().then(async (accessToken) => {
+      if (!active) return;
+      if (accessToken) {
+        const ok = await login(accessToken);
+        if (active && !ok) setOAuthError(`La cuenta autorizada no es @${OWNER_LOGIN}.`);
+        return;
+      }
+      const token = readToken();
+      if (!token) return;
+      const ok = await isOwner(token);
+      if (!active) return;
+      if (!ok) localStorage.removeItem(TOKEN_KEY);
+      setIsAdmin(ok);
+    }).catch((err: unknown) => {
+      if (active) setOAuthError(err instanceof Error ? err.message : 'Error de autorización.');
+    }).finally(() => {
+      if (active) setChecking(false);
+    });
+    return () => { active = false; };
+  }, [login]);
+
+  const value = useMemo(() => ({ isAdmin, checking, oauthError, login, logout }), [isAdmin, checking, oauthError, login, logout]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
@@ -84,10 +102,22 @@ export function useAdmin(): AdminCtx {
 }
 
 export function AdminLogin() {
-  const { isAdmin, checking, login, logout } = useAdmin();
+  const { isAdmin, checking, oauthError, login, logout } = useAdmin();
   const [token, setToken] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [oauthBusy, setOauthBusy] = useState(false);
+
+  const startOAuth = async () => {
+    setOauthBusy(true);
+    setError('');
+    try {
+      await beginGitHubOAuth();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo iniciar GitHub.');
+      setOauthBusy(false);
+    }
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -123,8 +153,15 @@ export function AdminLogin() {
       ) : (
         <form onSubmit={submit} className="space-y-4">
           <p className="text-sm text-slate-400">
-            Solo la cuenta <span className="text-slate-200">@{OWNER_LOGIN}</span> puede usar el modo edición y el asistente de IA. Pega un token de GitHub
-            (Settings → Developer settings → Personal access tokens, sin permisos adicionales). Solo se usa para comprobar tu usuario y se guarda en este navegador.
+            Solo la cuenta <span className="text-slate-200">@{OWNER_LOGIN}</span> puede usar el modo edición y el asistente de IA.
+          </p>
+          {oauthConfigured ? (
+            <button type="button" onClick={startOAuth} disabled={oauthBusy} className="rounded border border-signal px-3 py-1 font-mono text-sm text-signal disabled:opacity-40">
+              {oauthBusy ? 'Conectando…' : 'Continuar con GitHub'}
+            </button>
+          ) : null}
+          <p className="text-sm text-slate-400">
+            También puedes usar un token personal de GitHub sin permisos adicionales. Se guarda en este navegador.
           </p>
           <input
             type="password"
@@ -135,7 +172,7 @@ export function AdminLogin() {
             aria-label="Token de GitHub"
             className="w-full rounded border border-ink-700 bg-ink-900 px-3 py-2 font-mono text-sm text-slate-200"
           />
-          {error ? <p className="text-sm text-amber-400">{error}</p> : null}
+          {error || oauthError ? <p className="text-sm text-amber-400">{error || oauthError}</p> : null}
           <button
             type="submit"
             disabled={busy || !token.trim()}

@@ -6,7 +6,7 @@
 
 1. Pulsa **Use this template** en GitHub, crea tu repositorio y clónalo. En la copia, configura **Settings > Pages > GitHub Actions**. El despliegue detecta automáticamente el propietario del repositorio, por lo que no necesitas configurar `VITE_OWNER_LOGIN`. Si el repositorio pertenece a una organización, crea esa variable en **Settings > Secrets and variables > Actions > Variables** con tu usuario personal de GitHub. Para publicar los datos ficticios, crea también `VITE_DATASET=sample` y ejecuta de nuevo el workflow. Son valores de configuración públicos, nunca tokens.
 2. Ejecuta `npm install`. Crea `.env.local` en la raíz con `VITE_DATASET=sample` y `VITE_OWNER_LOGIN=tu-usuario` en líneas separadas.
-3. Ejecuta `npm run dev` y abre la URL indicada. Deberías ver «Nombre Apellido», proyectos ficticios y el selector ES/EN; **Descargar CV** genera un PDF con esos datos. Para abrir las herramientas visita `#/admin` y usa un token propio sin permisos adicionales.
+3. Ejecuta `npm run dev` y abre la URL indicada. Deberías ver «Nombre Apellido», proyectos ficticios y el selector ES/EN; **Descargar CV** genera un PDF con esos datos. Para abrir las herramientas visita `#/admin` y usa un token propio sin permisos adicionales. También puedes configurar [OAuth](#oauth--github-login-optional--opcional) para entrar con GitHub.
 
 **Problemas habituales:** si aparece el contenido original, revisa `VITE_DATASET=sample`, reinicia Vite y vuelve a compilar; los cambios de variables no modifican builds ya publicados. Si no puedes iniciar sesión, comprueba el usuario configurado, la conexión y el token. Si el puerto 4173 está ocupado, detén el proceso que lo usa o ejecuta la web con `npm run dev`. Para el ZIP, descomprímelo completamente antes de abrir `start.bat` o ejecutar `./start.sh`.
 
@@ -20,10 +20,28 @@ La plantilla copia también los datos y archivos originales del repositorio en s
 
 1. Click **Use this template** on GitHub, create your repository and clone it. In the copy, select **Settings > Pages > GitHub Actions**. Deployment automatically detects the repository owner, so `VITE_OWNER_LOGIN` is not needed. For an organization-owned repository, set that variable under **Settings > Secrets and variables > Actions > Variables** to your personal GitHub username. To publish fictional data, also create `VITE_DATASET=sample` and rerun the deployment workflow. These are public settings, never tokens.
 2. Run `npm install`. Create `.env.local` at the root with `VITE_DATASET=sample` and `VITE_OWNER_LOGIN=your-username` on separate lines.
-3. Run `npm run dev` and open the displayed URL. You should see “Nombre Apellido”, fictional projects and the ES/EN selector; **Download CV** generates a PDF with those values. To access the tools, visit `#/admin` and use your own token without extra permissions.
+3. Run `npm run dev` and open the displayed URL. You should see “Nombre Apellido”, fictional projects and the ES/EN selector; **Download CV** generates a PDF with those values. To access the tools, visit `#/admin` and use your own token without extra permissions. Alternatively, configure [OAuth](#oauth--github-login-optional--opcional) to sign in with GitHub.
 
 **Troubleshooting:** if original content appears, check `VITE_DATASET=sample`, restart Vite and rebuild; changing variables does not alter an existing deployment. If sign-in fails, check the configured username, connection and token. If port 4173 is in use, stop the process using it or run the site with `npm run dev`. Extract the ZIP completely before opening `start.bat` or running `./start.sh`.
 
 The admin gate only hides UI controls: **it is not real security**. Edits are saved in the browser, not published automatically. Never share tokens or keys. Sample mode does not load `public/content.json`: replace the data in `src/data/sample/` to customize it.
 
 The template also copies the original repository's data and assets into its source, although the sample build excludes them. Remove or replace them in your copy before sharing it; the demo ZIP does not include them.
+
+## OAuth / GitHub login (optional / opcional)
+
+**ES:** Para mostrar «Continuar con GitHub» necesitas una cuenta de Cloudflare Workers y registrar una OAuth App propia en [GitHub Developer Settings](https://github.com/settings/developers). El plan gratuito de Workers tiene límites y sus condiciones pueden cambiar. La app solicita autorización explícita y no pide permisos adicionales. No subas secretos al repositorio ni los pegues en el chat.
+
+1. Registra una OAuth App. Configura su **Homepage URL** y **Authorization callback URL** con la URL base exacta del portfolio, por ejemplo `https://usuario.github.io/repositorio/` (sin `#/admin`). Copia el Client ID y crea un Client Secret.
+2. Despliega `oauth-worker/worker.mjs` como Worker en Cloudflare, por ejemplo desde el panel **Workers & Pages**. Configura las variables `CALLBACK_URL` con la URL base exacta y `GITHUB_CLIENT_ID` con el Client ID. Añade `GITHUB_CLIENT_SECRET` como **secret** del Worker, no como variable pública. Despliega de nuevo y anota su URL HTTPS.
+3. En GitHub, en **Settings > Secrets and variables > Actions > Variables**, configura `VITE_GITHUB_CLIENT_ID` con el Client ID y `VITE_OAUTH_EXCHANGE_URL` con la URL HTTPS del Worker. Ejecuta de nuevo el workflow de Pages. En `#/admin`, pulsa **Continuar con GitHub**, autoriza la app y vuelve al portfolio. La cuenta autorizada debe coincidir con `VITE_OWNER_LOGIN` o con el propietario del repositorio.
+
+La configuración del Worker solo acepta solicitudes desde el origen de `CALLBACK_URL`. Para pruebas locales necesitas una OAuth App y un Worker configurados para el origen y callback locales; no reutilices una URL de producción. Cada copia debe configurar su propia app y servicio. Las credenciales OAuth son distintas del token de IA. La sesión puede caducar; vuelve a autorizarla. Sin configurar OAuth sigue disponible el acceso manual.
+
+**EN:** To show **Continue with GitHub**, register your own OAuth app in [GitHub Developer Settings](https://github.com/settings/developers) and deploy `oauth-worker/worker.mjs` to Cloudflare Workers. Free-plan limits and terms can change. Never commit or share the client secret.
+
+1. Set the OAuth app's homepage and callback URL to the exact portfolio base URL, e.g. `https://user.github.io/repository/` (without `#/admin`). Create a client secret.
+2. Configure the Worker with `CALLBACK_URL` (the same exact base URL), `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` as a Worker **secret**. Deploy it and copy its HTTPS URL.
+3. Set GitHub Actions variables `VITE_GITHUB_CLIENT_ID` and `VITE_OAUTH_EXCHANGE_URL` to the client ID and Worker URL, then rerun the Pages workflow. The authorized account must match the configured owner. Each copy needs its own app and Worker.
+
+The Worker accepts only requests from the callback origin. Local testing requires a separate app and Worker configured for the local origin and callback. OAuth tokens can expire; sign in again. Manual token login remains available if OAuth is not configured.

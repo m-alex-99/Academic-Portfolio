@@ -81,3 +81,16 @@ test('adds new optional project sections to old drafts without replacing custom 
   };
   assert.equal(upgradeProjectDrafts(custom, published), custom);
 });
+test('removes the retired LTE project from old drafts', () => {
+  const published = [{ slug: 'portfolio', links: { code: 'https://example.com', demo: 'https://example.com' } }];
+  const draft = {
+    profile: { name: 'Custom' },
+    projects: [
+      { slug: 'lte-analysis', title: 'LTE Performance Analysis', links: published[0].links },
+      { slug: 'portfolio', title: 'Portfolio', links: published[0].links },
+    ],
+  };
+  const upgraded = upgradeProjectDrafts(draft, published);
+  assert.deepEqual(upgraded.projects.map((project) => project.slug), ['portfolio']);
+  assert.deepEqual(draft.projects.map((project) => project.slug), ['lte-analysis', 'portfolio']);
+});

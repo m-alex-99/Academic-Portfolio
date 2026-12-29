@@ -49,7 +49,10 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
   const weCall = publishedProjects.find((project) => project.slug === 'wecall');
   let upgraded = upgradeWeCallDraft(content, weCall);
 
-  const projects = upgraded.projects.map((project) => {
+  const filteredProjects = upgraded.projects.filter((project) => project.slug !== 'lte-analysis');
+  if (filteredProjects.length !== upgraded.projects.length) changed = true;
+
+  const projects = filteredProjects.map((project) => {
     const published = publishedProjects.find((candidate) => candidate.slug === project.slug);
     if (!published) return project;
 

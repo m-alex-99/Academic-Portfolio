@@ -54,6 +54,7 @@ interface DataCtx {
   set: (path: string, value: unknown) => void;
   addItem: (path: string, item: unknown) => void;
   removeItem: (path: string, index: number) => void;
+  moveItem: (path: string, from: number, to: number) => void;
   exportJson: () => void;
   importJson: (file: File) => Promise<void>;
   reset: () => void;
@@ -121,6 +122,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
       removeItem: (path, index) => {
         const list = (getIn(content, path) as unknown[]) ?? [];
         commit(setIn(content, path.split('.'), list.filter((_, i) => i !== index)));
+      },
+      moveItem: (path, from, to) => {
+        const list = [...((getIn(content, path) as unknown[]) ?? [])];
+        if (from === to || from < 0 || to < 0 || from >= list.length || to >= list.length) return;
+        const [moved] = list.splice(from, 1);
+        list.splice(to, 0, moved);
+        commit(setIn(content, path.split('.'), list));
       },
       exportJson: () => {
         const blob = new Blob([JSON.stringify(content, null, 2)], { type: 'application/json' });

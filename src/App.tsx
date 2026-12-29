@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import LanguageToggle from './components/LanguageToggle';
 import ProjectCard from './components/ProjectCard';
@@ -28,7 +29,9 @@ const newProject = (): Project => {
 
 function Home() {
   const { t } = useLang();
-  const { content } = useContent();
+  const { content, editMode, moveItem } = useContent();
+  const [dragFrom, setDragFrom] = useState<number | null>(null);
+  const [dragOver, setDragOver] = useState<number | null>(null);
   return (
     <main className="mx-auto max-w-5xl space-y-14 px-6 pb-20">
       <ResumeSection />
@@ -36,7 +39,29 @@ function Home() {
         <SectionTitle>{t.projects}</SectionTitle>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {content.projects.map((p, i) => (
-            <div key={p.slug} className="flex flex-col gap-2">
+            <div
+              key={p.slug}
+              draggable={editMode}
+              onDragStart={() => setDragFrom(i)}
+              onDragOver={(e) => {
+                if (editMode && dragFrom !== null) {
+                  e.preventDefault();
+                  setDragOver(i);
+                }
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                if (dragFrom !== null) moveItem('projects', dragFrom, i);
+                setDragFrom(null);
+                setDragOver(null);
+              }}
+              onDragEnd={() => {
+                setDragFrom(null);
+                setDragOver(null);
+              }}
+              className={`flex flex-col gap-2 rounded-lg ${editMode ? 'cursor-grab' : ''} ${dragOver === i && dragFrom !== i ? 'ring-2 ring-signal' : ''} ${dragFrom === i ? 'opacity-50' : ''}`}
+            >
+              {editMode ? <span className="font-mono text-xs text-signal">⠿ arrastra para reordenar</span> : null}
               <ProjectCard project={p} />
               <RemoveButton path="projects" index={i} label="Eliminar proyecto" />
             </div>

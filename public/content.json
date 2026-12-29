@@ -2,60 +2,116 @@
   "profile": {
     "name": "Michael Alexander Mengual Pirpamer",
     "headline": {
-      "es": "Ingeniero de Telecomunicación (Telemática) · Backend y DevOps",
-      "en": "Telecommunications Engineer (Telematics) · Backend & DevOps"
+      "es": "Ingeniero de Telecomunicación (Telemática)",
+      "en": "Telecommunications Engineer (Telematics)"
     },
     "tagline": {
-      "es": "Backend y DevOps · Redes IP y Cloud · Orientado a Datos e IA",
-      "en": "Backend & DevOps · IP Networks & Cloud · Data & AI Oriented"
+      "es": "Redes y Comunicaciones · Software, Datos e IA",
+      "en": "Networks & Communications · Software, Data & AI"
     },
     "summary": {
-      "es": "Ingeniero en Tecnologías de Telecomunicación, especialidad en Telemática, por la Universidad de Málaga, con el TFG defendido en septiembre de 2026. Desde octubre de 2026 trabajo en Madrid en desarrollo backend, CI/CD sobre Azure e integraciones en FCC. Mi etapa previa incluye prácticas de Modern Workplace en Avanade. Cuento con una base en redes IP, comunicaciones multimedia y sistemas, y quiero evolucionar hacia ingeniería de datos y cloud networking.",
-      "en": "I hold a degree in Telecommunications Engineering, specializing in Telematics, from the University of Málaga, and defended my bachelor’s thesis in September 2026. Since October 2026, I have been working in Madrid on backend development, CI/CD on Azure and integrations at FCC. My previous experience includes Modern Workplace internships at Avanade. My background covers IP networks, multimedia communications and systems, and I aim to move toward data engineering and cloud networking."
+      "es": "Soy Alex, ingeniero de telecomunicación con alma de desarrollador. Me apasiona entender cómo viajan los datos, desde un paquete SIP hasta una celda 5G, y convertir esa base en software que funcione de verdad. Me he formado en la Universidad de Málaga y he trabajado resolviendo incidencias y automatizando procesos en Avanade. Ahora quiero seguir creciendo en software, datos e IA, en equipos que valoren aprender rápido y construir cosas útiles.",
+      "en": "I'm Alex, a telecommunications engineer with a developer's mindset. I love understanding how data travels, from a SIP packet to a 5G cell, and turning that foundation into software that actually works. I trained at the University of Málaga and have worked solving incidents and automating processes at Avanade. Now I want to keep growing in software, data and AI, on teams that value learning fast and building useful things."
     },
-    "location": { "es": "Madrid, España", "en": "Madrid, Spain" },
+    "location": {
+      "es": "Málaga, España",
+      "en": "Málaga, España"
+    },
     "email": "m.alex.mp.telecom@gmail.com",
     "linkedin": "https://www.linkedin.com/in/m-alex-m-p",
     "github": "https://github.com/m-alex-99",
     "skills": [
       {
-        "label": { "es": "Comunicaciones IP y multimedia", "en": "IP & multimedia communications" },
-        "items": ["IPv4/IPv6", "TCP/UDP", "SIP/SDP", "RTP/RTCP", "CDN", "MPEG-DASH", "QoS"]
+        "label": {
+          "es": "Comunicaciones IP y multimedia",
+          "en": "IP & multimedia communications"
+        },
+        "items": [
+          "IPv4/IPv6",
+          "TCP/UDP",
+          "SIP/SDP",
+          "RTP/RTCP",
+          "CDNs",
+          "MPEG-DASH",
+          "QoS"
+        ]
       },
       {
-        "label": { "es": "Redes móviles y radiofrecuencia", "en": "Mobile networks & RF" },
-        "items": ["LTE/5G NR", "RAN", "Handovers", "Satélite LEO/MEO/GEO", "MIMO", "OFDM/QAM"]
+        "label": {
+          "es": "Redes móviles y radiofrecuencia",
+          "en": "Mobile networks & RF"
+        },
+        "items": [
+          "LTE/5G NR",
+          "RAN",
+          "Handovers",
+          "Satélite LEO/MEO/GEO",
+          "MIMO",
+          "OFDM/QAM"
+        ]
       },
       {
-        "label": { "es": "Networking y seguridad", "en": "Networking & security" },
-        "items": ["Cisco CLI", "OSPF/BGP", "VLANs", "VPNs", "Firewalls", "Wi-Fi"]
+        "label": {
+          "es": "Networking y seguridad",
+          "en": "Networking & security"
+        },
+        "items": [
+          "Cisco CLI",
+          "OSPF/BGP",
+          "VLANs",
+          "VPNs",
+          "Firewalls",
+          "Wi-Fi"
+        ]
       },
       {
-        "label": { "es": "Cloud e infraestructura", "en": "Cloud & infrastructure" },
-        "items": ["Azure", "Kubernetes", "Docker", "Linux"]
+        "label": {
+          "es": "Cloud e infraestructura",
+          "en": "Cloud & infrastructure"
+        },
+        "items": [
+          "Azure",
+          "Kubernetes",
+          "Docker",
+          "Linux"
+        ]
       },
       {
-        "label": { "es": "Desarrollo y herramientas", "en": "Development & tools" },
-        "items": ["C", "C++", "C#", "Java", "Python", "Bash", "Wireshark", "MATLAB"]
+        "label": {
+          "es": "Desarrollo y herramientas",
+          "en": "Development & tools"
+        },
+        "items": [
+          "C",
+          "C++",
+          "C#",
+          "Java",
+          "Python",
+          "Bash",
+          "Wireshark",
+          "MATLAB"
+        ]
       }
     ],
     "experience": [
       {
         "title": {
-          "es": "Ingeniero de Telecomunicaciones / Software (Backend y DevOps)",
-          "en": "Telecommunications / Software Engineer (Backend & DevOps)"
+          "es": "Ingeniero de Telecomunicaciones / Software",
+          "en": "Telecommunications / Software Engineer"
         },
         "place": "FCC",
-        "location": { "es": "Madrid", "en": "Madrid" },
-        "period": { "es": "Octubre 2026 – Actualidad", "en": "October 2026 – Present" },
+        "period": {
+          "es": "Octubre 2026 – Actualidad",
+          "en": "October 2026 – Present"
+        },
         "bullets": [
           {
-            "es": "Desarrollo y mantenimiento backend, junto con pipelines CI/CD sobre Azure.",
-            "en": "Backend development and maintenance, together with CI/CD pipelines on Azure."
+            "es": "Integración continua (CI/CD) sobre Azure.",
+            "en": "Continuous integration and delivery (CI/CD) on Azure."
           },
           {
-            "es": "Resolución de incidencias y soporte a integraciones críticas.",
-            "en": "Incident resolution and support for critical integrations."
+            "es": "Resolución de bugs e integraciones críticas.",
+            "en": "Bug fixing and critical integrations."
           }
         ]
       },
@@ -65,20 +121,22 @@
           "en": "Engineering Intern – Modern Workplace"
         },
         "place": "Avanade",
-        "location": { "es": "Málaga", "en": "Málaga" },
-        "period": { "es": "Octubre 2025 – Abril 2026", "en": "October 2025 – April 2026" },
+        "period": {
+          "es": "Octubre 2025 – Abril 2026",
+          "en": "October 2025 – April 2026"
+        },
         "bullets": [
           {
-            "es": "Despliegue y soporte de soluciones corporativas con foco en .NET/C#, Azure y automatización de flujos.",
-            "en": "Deployment and support of corporate solutions focused on .NET/C#, Azure and workflow automation."
+            "es": "Despliegue y soporte de soluciones corporativas, automatizando procesos y optimizando flujos de trabajo diarios.",
+            "en": "Supported the deployment of enterprise solutions, driving process automation and streamlining daily workflows."
           },
           {
-            "es": "Gestión de incidencias con Agile y JIRA, alineada con los niveles de servicio acordados (SLAs).",
-            "en": "Incident management with Agile and JIRA, aligned with agreed service-level agreements (SLAs)."
+            "es": "Gestión y resolución de incidencias técnicas complejas con metodologías Agile y JIRA, asegurando SLAs.",
+            "en": "Managed and resolved complex technical incidents using Agile methodologies and JIRA, meeting target SLAs."
           },
           {
-            "es": "Documentación técnica y coordinación con el equipo.",
-            "en": "Technical documentation and team coordination."
+            "es": "Colaboración directa con el equipo para aportar soluciones y documentar procesos.",
+            "en": "Collaborated closely with the team to deliver solutions and document processes."
           }
         ]
       },
@@ -88,57 +146,74 @@
           "en": "STEM Private Tutor"
         },
         "place": "Freelance",
-        "period": { "es": "Septiembre 2021 – Junio 2025", "en": "September 2021 – June 2025" },
-        "bullets": [
-          {
-            "es": "Imparto clases particulares de matemáticas, física y tecnología a estudiantes de secundaria y bachillerato.",
-            "en": "I teach mathematics, physics and technology privately to secondary and high-school students."
-          },
-          {
-            "es": "Planifico las sesiones y sigo el progreso de cada alumno.",
-            "en": "I plan sessions and track each student’s progress."
-          }
-        ]
+        "period": {
+          "es": "Septiembre 2021 – Junio 2025",
+          "en": "September 2021 – June 2025"
+        }
       }
     ],
     "education": [
       {
-        "title": { "es": "Grado en Ingeniería Telemática", "en": "B.Sc. in Telematics Engineering" },
+        "title": {
+          "es": "Grado en Ingeniería Telemática",
+          "en": "B.Sc. in Telematics Engineering"
+        },
         "place": "Universidad de Málaga (UMA)",
-        "period": { "es": "2019 – 2026", "en": "2019 – 2026" }
+        "period": {
+          "es": "2019 – 2026",
+          "en": "2019 – 2026"
+        }
       }
     ],
     "training": [
       {
-        "title": { "es": "Curso de Programación Móvil", "en": "Mobile App Development Course" },
+        "title": {
+          "es": "Curso de Programación Móvil",
+          "en": "Mobile App Development Course"
+        },
         "place": "Universidad de Málaga (UMA)",
-        "period": { "es": "Sept – Dic 2022", "en": "Sept – Dec 2022" }
+        "period": {
+          "es": "Sept – Dic 2022",
+          "en": "Sept – Dec 2022"
+        }
       }
     ],
     "softSkills": [
       {
-        "title": { "es": "Trabajo en equipo", "en": "Teamwork" },
+        "title": {
+          "es": "Trabajo en equipo",
+          "en": "Teamwork"
+        },
         "description": {
           "es": "Colaboro de forma directa con el equipo, comparto contexto y documento lo que aprendo.",
           "en": "I work closely with the team, share context and document what I learn."
         }
       },
       {
-        "title": { "es": "Resolución de problemas", "en": "Problem solving" },
+        "title": {
+          "es": "Resolución de problemas",
+          "en": "Problem solving"
+        },
         "description": {
           "es": "Diagnostico incidencias complejas con método hasta encontrar la causa raíz.",
           "en": "I diagnose complex issues methodically until I find the root cause."
         }
       },
       {
-        "title": { "es": "Aprendizaje rápido", "en": "Fast learning" },
+        "title": {
+          "es": "Aprendizaje rápido",
+          "en": "Fast learning"
+        },
         "description": {
           "es": "Me adapto con agilidad a nuevas tecnologías y entornos de trabajo.",
           "en": "I adapt quickly to new technologies and work environments."
         }
       },
       {
-        "title": { "es": "Metodologías ágiles", "en": "Agile methodologies" },
+        "title": {
+          "es": "Metodologías ágiles",
+          "en": "Agile methodologies"
+        },
         "description": {
           "es": "Experiencia con Agile y JIRA, cumpliendo SLAs y plazos de entrega.",
           "en": "Experience with Agile and JIRA, meeting SLAs and delivery deadlines."
@@ -146,8 +221,26 @@
       }
     ],
     "languages": [
-      { "name": { "es": "Español", "en": "Spanish" }, "level": { "es": "Nativo", "en": "Native" } },
-      { "name": { "es": "Inglés", "en": "English" }, "level": { "es": "Avanzado (B2)", "en": "Advanced (B2)" } }
+      {
+        "name": {
+          "es": "Español",
+          "en": "Spanish"
+        },
+        "level": {
+          "es": "Nativo",
+          "en": "Native"
+        }
+      },
+      {
+        "name": {
+          "es": "Inglés",
+          "en": "English"
+        },
+        "level": {
+          "es": "Avanzado (B2)",
+          "en": "Advanced (B2)"
+        }
+      }
     ],
     "cv": {
       "es": "cv/cv-es.pdf"
@@ -158,12 +251,12 @@
       "slug": "portfolio",
       "title": "Portfolio",
       "summary": {
-        "es": "Portfolio web basado en datos para mostrar el perfil, generar el CV en PDF y administrar el contenido desde una interfaz dedicada.",
-        "en": "Data-driven portfolio website for presenting the profile, generating a PDF CV and managing content through a dedicated interface."
+        "es": "Esta web: un portfolio data-driven que genera mi CV en PDF y se edita desde un modo admin con asistente de IA.",
+        "en": "This site: a data-driven portfolio that generates my PDF CV and is edited from an admin mode with an AI assistant."
       },
       "description": {
-        "es": "Portfolio profesional desplegado en GitHub Pages sin backend. El perfil, la experiencia, las habilidades y los proyectos se mantienen como datos tipados y pueden administrarse desde un modo dedicado: añadir, eliminar y ordenar proyectos, además de exportar el contenido como content.json. El CV en PDF se genera en el navegador con esos mismos datos y un formato compatible con sistemas ATS. Un asistente de IA permite introducir la descripción de una oferta y proponer ajustes de habilidades coherentes con el perfil.",
-        "en": "Professional portfolio deployed on GitHub Pages without a backend. The profile, experience, skills and projects are stored as typed data and can be managed from a dedicated mode: add, remove and reorder projects, and export the content as content.json. The PDF CV is generated in the browser from the same data with an ATS-friendly format. An AI assistant accepts a job description and proposes skill adjustments consistent with the profile."
+        "es": "Mi portfolio profesional, desplegado en GitHub Pages sin backend. Todo el contenido (perfil, experiencia, habilidades y proyectos) vive en datos tipados y se puede editar desde un modo administrador: añadir, borrar y reordenar proyectos, y exportar el contenido como content.json. El CV en PDF se genera en el navegador a partir de esos mismos datos, con un formato compatible con sistemas ATS. Un asistente de IA permite pegar la descripción de un puesto y proponer habilidades técnicas o blandas coherentes con mi perfil para personalizar el CV.",
+        "en": "My professional portfolio, deployed to GitHub Pages with no backend. All content (profile, experience, skills and projects) lives in typed data and can be edited from an admin mode: add, delete and reorder projects, and export the content as content.json. The PDF CV is generated in the browser from that same data, in an ATS-friendly layout. An AI assistant lets me paste a job description and proposes technical or soft skills consistent with my profile to tailor the CV."
       },
       "objectives": [
         {
@@ -179,33 +272,40 @@
           "en": "Generate CVs tailored to each job offer with AI assistance."
         }
       ],
-      "tech": ["React", "TypeScript", "Vite", "Tailwind CSS", "GitHub Pages", "LLM Agents"],
-      "showcase": [
-        { "path": "media/portfolio-home.png", "caption": { "es": "Página principal del portfolio", "en": "Portfolio homepage" } }
-      ],
-      "architectureConnections": [
-        { "from": { "es": "Datos y borrador local", "en": "Data and local draft" }, "to": { "es": "Store de contenido", "en": "Content store" }, "label": { "es": "Contenido", "en": "Content" } },
-        { "from": { "es": "Store de contenido", "en": "Content store" }, "to": { "es": "Interfaz React", "en": "React interface" }, "label": { "es": "Perfil y proyectos", "en": "Profile and projects" } },
-        { "from": { "es": "Store de contenido", "en": "Content store" }, "to": { "es": "Generador de PDF", "en": "PDF generator" }, "label": { "es": "Datos del CV", "en": "CV data" } },
-        { "from": { "es": "GitHub Actions", "en": "GitHub Actions" }, "to": { "es": "GitHub Pages", "en": "GitHub Pages" }, "label": { "es": "Compilación y despliegue", "en": "Build and deployment" } }
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "GitHub Pages",
+        "AI Agents"
       ],
       "architecture": [
         {
-          "title": { "es": "Contenido data-driven", "en": "Data-driven content" },
+          "title": {
+            "es": "Contenido data-driven",
+            "en": "Data-driven content"
+          },
           "description": {
             "es": "Un store tipado (defaults, content.json y borrador local) alimenta todos los componentes y el generador de PDF.",
             "en": "A typed store (defaults, content.json and local draft) feeds every component and the PDF generator."
           }
         },
         {
-          "title": { "es": "Generación de CV", "en": "CV generation" },
+          "title": {
+            "es": "Generación de CV",
+            "en": "CV generation"
+          },
           "description": {
             "es": "El PDF se renderiza en el navegador con @react-pdf/renderer en una sola columna con cabeceras estándar (ATS).",
             "en": "The PDF is rendered in the browser with @react-pdf/renderer, single column with standard headings (ATS-friendly)."
           }
         },
         {
-          "title": { "es": "Despliegue", "en": "Deployment" },
+          "title": {
+            "es": "Despliegue",
+            "en": "Deployment"
+          },
           "description": {
             "es": "GitHub Actions compila y publica en GitHub Pages con HashRouter y base relativo.",
             "en": "GitHub Actions builds and publishes to GitHub Pages using HashRouter and a relative base."
@@ -214,81 +314,152 @@
       ],
       "links": {
         "code": "https://github.com/m-alex-99/portfolio",
-        "demo": "https://m-alex-99.github.io/portfolio/"
-      }
+        "demo": "https://m-alex-99.github.io/portfolio/",
+        "product": "https://m-alex-99.github.io/portfolio/"
+      },
+      "architectureConnections": [
+        {
+          "from": {
+            "es": "Datos y borrador local",
+            "en": "Data and local draft"
+          },
+          "to": {
+            "es": "Store de contenido",
+            "en": "Content store"
+          },
+          "label": {
+            "es": "Contenido",
+            "en": "Content"
+          }
+        },
+        {
+          "from": {
+            "es": "Store de contenido",
+            "en": "Content store"
+          },
+          "to": {
+            "es": "Interfaz React",
+            "en": "React interface"
+          },
+          "label": {
+            "es": "Perfil y proyectos",
+            "en": "Profile and projects"
+          }
+        },
+        {
+          "from": {
+            "es": "Store de contenido",
+            "en": "Content store"
+          },
+          "to": {
+            "es": "Generador de PDF",
+            "en": "PDF generator"
+          },
+          "label": {
+            "es": "Datos del CV",
+            "en": "CV data"
+          }
+        },
+        {
+          "from": {
+            "es": "GitHub Actions",
+            "en": "GitHub Actions"
+          },
+          "to": {
+            "es": "GitHub Pages",
+            "en": "GitHub Pages"
+          },
+          "label": {
+            "es": "Compilación y despliegue",
+            "en": "Build and deployment"
+          }
+        }
+      ],
+      "showcase": [
+        {
+          "path": "media/portfolio-home.png",
+          "caption": {
+            "es": "Página principal del portfolio",
+            "en": "Portfolio homepage"
+          }
+        }
+      ]
     },
     {
       "slug": "wecall",
-      "title": "WeCall (v0.6.0)",
+      "title": "WeCall",
+      "thumbnail": "assets/wecall.png",
       "summary": {
-        "es": "Migración de mi TFG de Java 8 a una arquitectura React 19, TypeScript y Tauri 2 para videollamadas, pizarra colaborativa y chat.",
-        "en": "Migration of my bachelor’s thesis from Java 8 to a React 19, TypeScript and Tauri 2 architecture for video calls, collaborative whiteboarding and chat."
+        "es": "Espacio virtual para colaborar por voz, vídeo y gráficamente. Nació como mi TFG y se reconstruye con vibe coding.",
+        "en": "A virtual space to collaborate by voice, video and graphics. Born as my thesis, rebuilt with vibe coding."
       },
       "description": {
-        "es": "La migración desde Java 8 adopta React 19 y TypeScript en la interfaz, Tauri 2 como aplicación de escritorio y Fastify 5 como backend. Las llamadas y conexiones multimedia usan WebRTC y LiveKit; la colaboración de la pizarra se apoya en Yjs. La seguridad incluye scrypt, tokens de sesión hasheados, SQL parametrizado y validación con zod; Vitest cubre las pruebas automatizadas. La aplicación mantiene cuentas, contactos, chat privado y llamadas directas, además de salas de grupo con audio, vídeo, pizarra, chat, apodos y gestión de miembros. Estado actual: prototipo funcional en fase de verificación de llamadas entre equipos, dispositivos A/V e instalación limpia; el instalador de Windows no está firmado.",
-        "en": "The migration from Java 8 uses React 19 and TypeScript for the interface, Tauri 2 for the desktop application and Fastify 5 as the backend. Calls and multimedia connections use WebRTC and LiveKit; collaborative whiteboarding is powered by Yjs. Security includes scrypt, hashed session tokens, parameterized SQL and zod validation; Vitest provides automated testing. The application supports accounts, contacts, private chat and direct calls, as well as group rooms with audio, video, a whiteboard, chat, nicknames and member management. Current status: functional prototype in the verification phase for calls between teams, A/V devices and clean installation; the Windows installer is unsigned."
+        "es": "WeCall nació como mi TFG, con un enfoque académico: una aplicación de videotelefonía IP con señalización SIP/SDP y audio y vídeo sobre RTP/RTCP. Al apoyarse en librerías antiguas, resultaba difícil de probar en entornos modernos por problemas de compatibilidad. Por eso planteé esta nueva versión, que sigue la filosofía del vibe coding: programo agentes, planes y skills para refactorizar WeCall hasta convertirlo en una aplicación moderna, manteniendo la idea original de crear un espacio virtual donde un grupo de usuarios pueda colaborar por voz, vídeo y de forma gráfica.",
+        "en": "WeCall started as my B.Sc. thesis project, with an academic focus: an IP videotelephony application with SIP/SDP signaling and audio/video over RTP/RTCP. Because it relied on outdated libraries, it was hard to run in modern environments due to compatibility issues. That is why I started this new version, following the modern philosophy of vibe coding: I build agents, plans and skills to refactor WeCall into a modern application, while keeping the original idea of creating a virtual space where a group of users can collaborate by voice, video and graphically."
       },
       "media": {
-        "title": { "es": "WeCall original (TFG)", "en": "Original WeCall (B.Sc. thesis)" },
+        "title": {
+          "es": "WeCall original (TFG)",
+          "en": "Original WeCall (B.Sc. thesis)"
+        },
         "video": "media/wecall-tfg-demo.mp4",
         "documents": [
           {
-            "label": { "es": "Memoria del TFG (PDF)", "en": "Thesis report (PDF, Spanish)" },
+            "label": {
+              "es": "Memoria del TFG (PDF)",
+              "en": "Thesis report (PDF, Spanish)"
+            },
             "path": "docs/wecall-tfg-memoria.pdf"
           }
         ]
       },
       "objectives": [
         {
-          "es": "Facilitar la comunicación y colaboración en grupos pequeños mediante llamadas, chat y pizarra.",
-          "en": "Enable small groups to communicate and collaborate through calls, chat and a whiteboard."
+          "es": "Crear un espacio virtual donde un grupo de usuarios colabore por voz, vídeo y de forma gráfica.",
+          "en": "Create a virtual space where a group of users can collaborate by voice, video and graphically."
         },
         {
-          "es": "Modernizar el TFG y corregir problemas del sistema original, como la deserialización insegura, los hilos ilimitados y los sockets sin cerrar.",
-          "en": "Modernize the thesis project and address legacy issues such as unsafe deserialization, unlimited threads and unclosed sockets."
+          "es": "Modernizar el TFG original, superando los problemas de compatibilidad de sus librerías antiguas.",
+          "en": "Modernize the original thesis project, overcoming the compatibility issues of its outdated libraries."
         },
         {
-          "es": "Mantener la calidad con pruebas automáticas, ESLint y Prettier.",
-          "en": "Maintain quality with automated tests, ESLint and Prettier."
+          "es": "Refactorizar con vibe coding: agentes, planes y skills.",
+          "en": "Refactor through vibe coding: agents, plans and skills."
         }
       ],
-      "tech": ["React 19", "TypeScript", "Vite", "Tauri 2", "WebRTC", "LiveKit", "Fastify 5", "zod", "Yjs", "SQLite", "Vitest", "npm workspaces"],
-      "showcase": [
-        { "path": "media/wecall-login.png", "caption": { "es": "Login · Inicio de sesión", "en": "Login · Sign-in screen" } },
-        { "path": "media/wecall-home.png", "caption": { "es": "Home · Inicio con datos de demostración", "en": "Home · Dashboard with demo data" } },
-        { "path": "media/wecall-people.png", "caption": { "es": "Personas · Contactos y chat privado con datos de demostración", "en": "People · Contacts and private chat with demo data" } },
-        { "path": "media/wecall-profile.png", "caption": { "es": "Perfil · Preferencias y dispositivos con una cuenta de demostración", "en": "Profile · Preferences and devices with a demo account" } }
-      ],
-      "architectureConnections": [
-        { "from": { "es": "Cliente React / Tauri", "en": "React / Tauri client" }, "to": { "es": "Servidor Fastify", "en": "Fastify server" }, "label": { "es": "Cuentas, chat y salas", "en": "Accounts, chat and rooms" } },
-        { "from": { "es": "Servidor Fastify", "en": "Fastify server" }, "to": { "es": "Base de datos SQLite", "en": "SQLite database" }, "label": { "es": "Persistencia", "en": "Persistence" } },
-        { "from": { "es": "Cliente React / Tauri", "en": "React / Tauri client" }, "to": { "es": "LiveKit / WebRTC", "en": "LiveKit / WebRTC" }, "label": { "es": "Audio y vídeo", "en": "Audio and video" } },
-        { "from": { "es": "Servidor Fastify", "en": "Fastify server" }, "to": { "es": "Documento Yjs", "en": "Yjs document" }, "label": { "es": "Pizarra colaborativa", "en": "Collaborative whiteboard" } }
+      "tech": [
+        "WebSockets",
+        "SIP/SDP",
+        "RTP/RTCP",
+        "AI Agents",
+        "[TODO: stack final]"
       ],
       "architecture": [
         {
-          "title": { "es": "Comunicación", "en": "Communication" },
+          "title": {
+            "es": "Señalización",
+            "en": "Signaling"
+          },
           "description": {
-            "es": "He integrado WebRTC y LiveKit para las llamadas, junto con un servidor Fastify para las cuentas, contactos y salas.",
-            "en": "I integrated WebRTC and LiveKit for calls, alongside a Fastify server for accounts, contacts and rooms."
+            "es": "[TODO: cómo se establecen las sesiones (WebSockets, SIP/SDP)]",
+            "en": "[TODO: how sessions are established (WebSockets, SIP/SDP)]"
           }
         },
         {
-          "title": { "es": "Pizarra colaborativa", "en": "Collaborative whiteboard" },
+          "title": {
+            "es": "Transporte multimedia",
+            "en": "Media transport"
+          },
           "description": {
-            "es": "La pizarra usa dos capas de canvas y un documento Yjs que solo modifica el servidor. Hay un único editor por sala; su permiso se puede solicitar, conceder, denegar o revocar.",
-            "en": "The whiteboard uses two canvas layers and a Yjs document written only by the server. Each room has one editor whose permission can be requested, granted, denied or revoked."
+            "es": "[TODO: transporte de audio y vídeo (RTP/RTCP)]",
+            "en": "[TODO: audio and video transport (RTP/RTCP)]"
           }
         },
         {
-          "title": { "es": "Seguridad", "en": "Security" },
-          "description": {
-            "es": "Protejo las contraseñas con scrypt y almaceno los tokens de sesión como hash. Uso SQL parametrizado, validación estricta con zod para cada mensaje y límites de tamaño, tasa y conexiones WebSocket.",
-            "en": "I protect passwords with scrypt and store session tokens as hashes. I use parameterized SQL, strict zod validation for every message, and size, rate and WebSocket connection limits."
-          }
-        },
-        {
-          "title": { "es": "Instalador para Windows", "en": "Windows installer" },
+          "title": {
+            "es": "Instalador para Windows",
+            "en": "Windows installer"
+          },
           "description": {
             "es": "He creado un instalador con Inno Setup que reúne la aplicación y sus componentes para simplificar la puesta en marcha. El instalador no está firmado y aún no se ha verificado en un equipo limpio.",
             "en": "I created an Inno Setup installer that bundles the application and its components for simpler setup. The installer is unsigned and has not yet been verified on a clean machine."
@@ -299,7 +470,97 @@
         "code": "https://github.com/m-alex-99/wecall",
         "demo": "https://github.com/m-alex-99/wecall#getting-started",
         "product": "https://github.com/m-alex-99/wecall/releases/download/v0.6.0/WeCall-Setup-0.6.0.exe"
-      }
+      },
+      "architectureConnections": [
+        {
+          "from": {
+            "es": "Cliente React / Tauri",
+            "en": "React / Tauri client"
+          },
+          "to": {
+            "es": "Servidor Fastify",
+            "en": "Fastify server"
+          },
+          "label": {
+            "es": "Cuentas, chat y salas",
+            "en": "Accounts, chat and rooms"
+          }
+        },
+        {
+          "from": {
+            "es": "Servidor Fastify",
+            "en": "Fastify server"
+          },
+          "to": {
+            "es": "Base de datos SQLite",
+            "en": "SQLite database"
+          },
+          "label": {
+            "es": "Persistencia",
+            "en": "Persistence"
+          }
+        },
+        {
+          "from": {
+            "es": "Cliente React / Tauri",
+            "en": "React / Tauri client"
+          },
+          "to": {
+            "es": "LiveKit / WebRTC",
+            "en": "LiveKit / WebRTC"
+          },
+          "label": {
+            "es": "Audio y vídeo",
+            "en": "Audio and video"
+          }
+        },
+        {
+          "from": {
+            "es": "Servidor Fastify",
+            "en": "Fastify server"
+          },
+          "to": {
+            "es": "Documento Yjs",
+            "en": "Yjs document"
+          },
+          "label": {
+            "es": "Pizarra colaborativa",
+            "en": "Collaborative whiteboard"
+          }
+        }
+      ],
+      "showcase": [
+        {
+          "path": "media/wecall-login.png",
+          "caption": {
+            "es": "Login · Inicio de sesión",
+            "en": "Login · Sign-in screen"
+          }
+        },
+        {
+          "path": "media/wecall-home.png",
+          "caption": {
+            "es": "Home · Inicio con datos de demostración",
+            "en": "Home · Dashboard with demo data"
+          }
+        },
+        {
+          "path": "media/wecall-people.png",
+          "caption": {
+            "es": "Personas · Contactos y chat privado con datos de demostración",
+            "en": "People · Contacts and private chat with demo data"
+          }
+        },
+        {
+          "path": "media/wecall-profile.png",
+          "caption": {
+            "es": "Perfil · Preferencias y dispositivos con una cuenta de demostración",
+            "en": "Profile · Preferences and devices with a demo account"
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "wecallLinksUpdated": true,
+  "wecallInstallerCardUpdated": true
 }

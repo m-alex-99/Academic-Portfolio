@@ -218,7 +218,7 @@ export default function AiAssistant() {
   return (
     <>
       {open ? (
-        <div className="fixed right-4 top-16 z-30 flex h-[28rem] max-h-[70vh] w-[22rem] max-w-[calc(100vw-2rem)] flex-col rounded-lg border border-signal/40 bg-ink-900 shadow-2xl">
+        <div className="fixed bottom-16 right-4 z-30 flex h-[28rem] max-h-[70vh] w-[22rem] max-w-[calc(100vw-2rem)] flex-col rounded-lg border border-signal/40 bg-ink-900 shadow-2xl">
           <div className="flex items-center justify-between border-b border-ink-700 px-3 py-2">
             <span className="font-mono text-xs text-signal">✦ Asistente de CV</span>
             <div className="flex gap-2">

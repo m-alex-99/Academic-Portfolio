@@ -64,13 +64,24 @@ export default function ArchitectureDiagram({ connections }: { connections: Arch
           <pre className="mt-2 whitespace-pre-wrap">{current.error}</pre>
         </div>
       ) : current?.svg ? (
-        <div
-          role="img"
-          aria-label={t.architecture}
-          tabIndex={0}
-          className="overflow-x-auto rounded-lg border border-ink-700 bg-ink-900/80 p-4 focus-visible:outline focus-visible:outline-signal [&_svg]:mx-auto [&_svg]:max-w-none"
-          dangerouslySetInnerHTML={{ __html: current.svg }}
-        />
+        <>
+          <div
+            role="img"
+            aria-label={t.architecture}
+            aria-describedby={`${id}-connections`}
+            tabIndex={0}
+            className="overflow-x-auto rounded-lg border border-ink-700 bg-ink-900/80 p-4 focus-visible:outline focus-visible:outline-signal [&_svg]:mx-auto [&_svg]:max-w-none"
+            dangerouslySetInnerHTML={{ __html: current.svg }}
+          />
+          <ul id={`${id}-connections`} className="sr-only">
+            {connections.filter((connection) => connection.from[lang].trim() && connection.to[lang].trim()).map((connection, index) => (
+              <li key={index}>
+                {t.connectionFrom}: {connection.from[lang]}. {t.connectionTo}: {connection.to[lang]}.
+                {connection.label[lang].trim() ? ` ${t.connectionLabel}: ${connection.label[lang]}.` : ''}
+              </li>
+            ))}
+          </ul>
+        </>
       ) : <p role="status" className="text-sm text-slate-400">{t.architectureLoading}</p>}
     </div>
   );

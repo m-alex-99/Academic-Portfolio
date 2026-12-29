@@ -59,6 +59,33 @@ export default function ProjectDetail() {
 
       <p className="leading-relaxed text-slate-300">{project.description[lang]}</p>
 
+      {project.media ? (
+        <section className="space-y-4 rounded-lg border border-ink-700 bg-ink-900/80 p-5">
+          <h3 className="font-mono text-sm text-signal">{project.media.title[lang]}</h3>
+          {project.media.video ? (
+            <video
+              controls
+              preload="metadata"
+              className="w-full rounded border border-ink-700 bg-black"
+              src={assetUrl(project.media.video)}
+            />
+          ) : null}
+          <div className="flex flex-wrap gap-3">
+            {project.media.documents?.map((d) => (
+              <a
+                key={d.path}
+                href={assetUrl(d.path)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                ↓ {d.label[lang]}
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section>
         <SectionTitle>{t.objectives}</SectionTitle>
         <ul className="space-y-2 text-slate-300">

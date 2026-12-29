@@ -9,6 +9,7 @@ import SectionTitle from './SectionTitle';
 const emptyItem: TimelineItem = {
   title: { es: 'Nuevo título', en: 'New title' },
   place: 'Lugar',
+  location: { es: 'Localidad', en: 'Location' },
   period: { es: 'Periodo', en: 'Period' },
 };
 
@@ -26,6 +27,12 @@ function Timeline({ title, path, items }: { title: string; path: string; items: 
               <Editable path={`${p}.title`} localized as="p" className="block font-semibold text-white" />
               <p className="font-mono text-xs text-slate-400">
                 <Editable path={`${p}.place`} />
+                {i.location || editMode ? (
+                  <>
+                    {editMode ? null : ' · '}
+                    <Editable path={`${p}.location`} localized />
+                  </>
+                ) : null}
                 {editMode ? null : ' · '}
                 <Editable path={`${p}.period`} localized />
               </p>

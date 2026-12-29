@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
+import { downloadGeneratedCv } from '../cv/downloadCv';
 import { useContent } from '../data/store';
+import { useLang } from '../i18n';
 import type { Localized } from '../i18n';
-import type { SkillGroup, SoftSkill } from '../data/profile';
+import type { Profile, SkillGroup, SoftSkill } from '../data/profile';
 
 const STORAGE_KEY = 'portfolio.ai.v1';
 const AI_TOGGLE_EVENT = 'portfolio:toggle-ai';
@@ -57,12 +59,14 @@ Reglas:
 - Propón SOLO habilidades técnicas o blandas que estén respaldadas por su formación, experiencia, proyectos o habilidades actuales. No inventes experiencia ni tecnologías que no domine.
 - No repitas habilidades que ya existen.
 - Si la oferta pide algo que no encaja con su perfil, dilo con honestidad en "reply".
+- Mantienes una "oferta" (descripción del puesto) que vas perfeccionando: cada mensaje del usuario puede aportar texto nuevo de la oferta o instrucciones. Devuelve en "offer" la versión mejorada y completa: concisa, estructurada, con responsabilidades y requisitos clave, integrando lo anterior sin perder datos.
+- "technical" y "soft" deben ser el conjunto COMPLETO de habilidades a añadir para esta oferta (acumulado), no solo las novedades del último mensaje.
 - Responde SIEMPRE con un único objeto JSON, sin texto fuera de él, con este formato:
-{"reply":"explicación breve en español","technical":[{"group":{"es":"...","en":"..."},"items":["..."]}],"soft":[{"title":{"es":"...","en":"..."},"description":{"es":"...","en":"..."}}]}
+{"reply":"explicación breve en español","offer":"descripción perfeccionada de la oferta","technical":[{"group":{"es":"...","en":"..."},"items":["..."]}],"soft":[{"title":{"es":"...","en":"..."},"description":{"es":"...","en":"..."}}]}
 - En "technical", usa el nombre de un grupo existente cuando encaje; si no, crea uno nuevo.
 - "technical" y "soft" pueden ser listas vacías.`;
 
-function parseReply(raw: string): { reply: string; proposal?: Proposal } {
+function parseReply(raw: string): { reply: string; offer?: string; proposal?: Proposal } {
   const start = raw.indexOf('{');
   const end = raw.lastIndexOf('}');
   if (start < 0 || end <= start) return { reply: raw };
@@ -73,6 +77,7 @@ function parseReply(raw: string): { reply: string; proposal?: Proposal } {
     const hasAny = technical.length > 0 || soft.length > 0;
     return {
       reply: String(data.reply ?? ''),
+      offer: typeof data.offer === 'string' && data.offer.trim() ? data.offer : undefined,
       proposal: hasAny ? { technical, soft } : undefined,
     };
   } catch {
@@ -82,8 +87,35 @@ function parseReply(raw: string): { reply: string; proposal?: Proposal } {
 
 const norm = (s: string) => s.trim().toLowerCase();
 
+/** Returns a copy of the profile with the proposed skills added (no duplicates). */
+function mergeProposal(profile: Profile, proposal: Proposal): Profile {
+  const skills: SkillGroup[] = profile.skills.map((g) => ({ ...g, items: [...g.items] }));
+  for (const add of proposal.technical) {
+    if (!add?.group || !Array.isArray(add.items)) continue;
+    let target = skills.find((g) => norm(g.label.es) === norm(add.group.es ?? ''));
+    if (!target) {
+      target = { label: { es: add.group.es ?? '', en: add.group.en ?? add.group.es ?? '' }, items: [] };
+      skills.push(target);
+    }
+    const known = new Set(target.items.map(norm));
+    for (const it of add.items) if (!known.has(norm(it))) target.items.push(it);
+  }
+  const softSkills = [...profile.softSkills];
+  for (const s of proposal.soft) {
+    if (!s?.title || softSkills.some((x) => norm(x.title.es) === norm(s.title.es ?? ''))) continue;
+    softSkills.push({
+      title: { es: s.title.es ?? '', en: s.title.en ?? s.title.es ?? '' },
+      description: { es: s.description?.es ?? '', en: s.description?.en ?? s.description?.es ?? '' },
+    });
+  }
+  return { ...profile, skills, softSkills };
+}
+
 export default function AiAssistant() {
   const { content, set } = useContent();
+  const { lang } = useLang();
+  const [offer, setOffer] = useState('');
+  const [generating, setGenerating] = useState(false);
   const [open, setOpen] = useState(false);
   const [showCfg, setShowCfg] = useState(false);
   const [cfg, setCfg] = useState<AiSettings>(loadSettings);
@@ -138,7 +170,7 @@ export default function AiAssistant() {
         body: JSON.stringify({
           model: cfg.model,
           messages: [
-            { role: 'system', content: `${SYSTEM}\n\nPerfil actual:\n${context}` },
+            { role: 'system', content: `${SYSTEM}\n\nOferta actual:\n${offer || '(todavía vacía)'}\n\nPerfil actual:\n${context}` },
             ...history.map((m) => ({ role: m.role, content: m.text })),
           ],
         }),
@@ -146,7 +178,8 @@ export default function AiAssistant() {
       if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
       const json = await res.json();
       const raw: string = json.choices?.[0]?.message?.content ?? '';
-      const { reply, proposal } = parseReply(raw);
+      const { reply, offer: newOffer, proposal } = parseReply(raw);
+      if (newOffer) setOffer(newOffer);
       setMsgs([...history, { role: 'assistant', text: reply || '(sin respuesta)', proposal }]);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Error al llamar a la IA');
@@ -158,28 +191,25 @@ export default function AiAssistant() {
   const apply = (index: number) => {
     const proposal = msgs[index].proposal;
     if (!proposal) return;
-    const groups: SkillGroup[] = content.profile.skills.map((g) => ({ ...g, items: [...g.items] }));
-    for (const add of proposal.technical) {
-      if (!add?.group || !Array.isArray(add.items)) continue;
-      let target = groups.find((g) => norm(g.label.es) === norm(add.group.es ?? ''));
-      if (!target) {
-        target = { label: { es: add.group.es ?? '', en: add.group.en ?? add.group.es ?? '' }, items: [] };
-        groups.push(target);
-      }
-      const known = new Set(target.items.map(norm));
-      for (const it of add.items) if (!known.has(norm(it))) target.items.push(it);
-    }
-    const soft = [...content.profile.softSkills];
-    for (const s of proposal.soft) {
-      if (!s?.title || soft.some((x) => norm(x.title.es) === norm(s.title.es ?? ''))) continue;
-      soft.push({
-        title: { es: s.title.es ?? '', en: s.title.en ?? s.title.es ?? '' },
-        description: { es: s.description?.es ?? '', en: s.description?.en ?? s.description?.es ?? '' },
-      });
-    }
-    set('profile.skills', groups);
-    set('profile.softSkills', soft);
+    const merged = mergeProposal(content.profile, proposal);
+    set('profile.skills', merged.skills);
+    set('profile.softSkills', merged.softSkills);
     setMsgs(msgs.map((m, i) => (i === index ? { ...m, applied: true } : m)));
+  };
+
+  const latestProposal = [...msgs].reverse().find((m) => m.proposal)?.proposal;
+
+  const generate = async () => {
+    setGenerating(true);
+    setError('');
+    try {
+      const profile = latestProposal ? mergeProposal(content.profile, latestProposal) : content.profile;
+      await downloadGeneratedCv({ ...content, profile }, lang, '-personalizado');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo generar el CV');
+    } finally {
+      setGenerating(false);
+    }
   };
 
   const field =
@@ -213,8 +243,18 @@ export default function AiAssistant() {
           ) : null}
 
           <div className="flex-1 space-y-3 overflow-y-auto p-3 text-sm">
+            {offer ? (
+              <div>
+                <p className="mb-1 font-mono text-[10px] uppercase text-slate-500">Oferta (perfeccionada)</p>
+                <textarea
+                  className={`${field} h-28 resize-y`}
+                  value={offer}
+                  onChange={(e) => setOffer(e.target.value)}
+                />
+              </div>
+            ) : null}
             {msgs.length === 0 ? (
-              <p className="text-slate-500">Pega la descripción de un puesto y te propondré habilidades técnicas o blandas coherentes con tu perfil.</p>
+              <p className="text-slate-500">Pega la descripción de un puesto. Cada envío la perfecciona y propone habilidades técnicas o blandas coherentes con tu perfil.</p>
             ) : null}
             {msgs.map((m, i) => (
               <div key={i} className={m.role === 'user' ? 'text-right' : ''}>
@@ -261,9 +301,20 @@ export default function AiAssistant() {
             />
             <div className="mt-1 flex items-center justify-between">
               <span className="font-mono text-[10px] text-slate-600">Ctrl+Enter para enviar</span>
-              <button type="button" disabled={busy} onClick={send} className="rounded border border-signal px-3 py-1 font-mono text-xs text-signal disabled:opacity-50">
-                Enviar
-              </button>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  disabled={generating}
+                  onClick={generate}
+                  title="Descarga un CV con las habilidades adaptadas a la oferta, sin modificar la web"
+                  className="rounded border border-ink-700 px-3 py-1 font-mono text-xs text-slate-300 hover:border-signal hover:text-signal disabled:opacity-50"
+                >
+                  {generating ? '…' : '↓ Generar CV'}
+                </button>
+                <button type="button" disabled={busy} onClick={send} className="rounded border border-signal px-3 py-1 font-mono text-xs text-signal disabled:opacity-50">
+                  Enviar
+                </button>
+              </div>
             </div>
           </div>
         </div>

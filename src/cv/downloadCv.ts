@@ -3,7 +3,7 @@ import type { Content } from '../data/store';
 import type { Lang } from '../i18n';
 
 /** Renders the CV from the live site content. The PDF library is loaded lazily on demand. */
-export async function downloadGeneratedCv(content: Content, lang: Lang): Promise<void> {
+export async function downloadGeneratedCv(content: Content, lang: Lang, suffix = ''): Promise<void> {
   const [{ pdf }, { default: CvDocument }] = await Promise.all([
     import('@react-pdf/renderer'),
     import('./CvDocument'),
@@ -12,7 +12,7 @@ export async function downloadGeneratedCv(content: Content, lang: Lang): Promise
   const blob = await pdf(doc).toBlob();
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `CV-MAlexander-${lang.toUpperCase()}.pdf`;
+  a.download = `CV-MAlexander-${lang.toUpperCase()}${suffix}.pdf`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

@@ -38,8 +38,8 @@ export const profile: Profile = {
     en: 'Telecommunications Engineer (Telematics)',
   },
   tagline: {
-    es: 'Redes y Comunicaciones · Arquitecturas Móviles · Sistemas Multimedia',
-    en: 'Data Networks · Mobile Architectures · Multimedia Systems',
+    es: 'Redes y Comunicaciones · Ingeniería de Software y Datos',
+    en: 'Networks & Communications · Software & Data Engineering',
   },
   summary: {
     es: 'Graduado en Ingeniería de Telecomunicación (especialidad en Telemática) por la Universidad de Málaga. Especializado en redes de datos, arquitecturas móviles (LTE/5G) y sistemas multimedia. Con experiencia en diseño y configuración de redes, y un sólido dominio de la pila TCP/IP, redes de acceso radio (RAN) y arquitecturas IMS/SIP. Busco incorporarme a un entorno técnico o de desarrollo de software donde aportar capacidad analítica y proactividad.',

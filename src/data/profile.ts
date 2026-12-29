@@ -42,8 +42,8 @@ export const profile: Profile = {
     en: 'Networks & Communications · Software, Data & AI',
   },
   summary: {
-    es: 'Graduado en Ingeniería de Telecomunicación (especialidad en Telemática) por la Universidad de Málaga. Especializado en redes de datos, arquitecturas móviles (LTE/5G) y sistemas multimedia. Con experiencia en diseño y configuración de redes, y un sólido dominio de la pila TCP/IP, redes de acceso radio (RAN) y arquitecturas IMS/SIP. Busco incorporarme a un entorno técnico o de desarrollo de software donde aportar capacidad analítica y proactividad.',
-    en: 'Telecommunications Engineering graduate (Telematics) from the University of Málaga. Specialized in data networks, LTE/5G mobile architectures and multimedia systems. Solid background in network design and configuration, with deep knowledge of the TCP/IP stack, Radio Access Networks (RAN) and IMS/SIP architectures. Seeking a technical or software development role where I can apply my analytical skills and proactive drive.',
+    es: 'Soy Alex, ingeniero de telecomunicación con alma de desarrollador. Me apasiona entender cómo viajan los datos, desde un paquete SIP hasta una celda 5G, y convertir esa base en software que funcione de verdad. Me he formado en la Universidad de Málaga y he trabajado resolviendo incidencias y automatizando procesos en Avanade. Ahora quiero seguir creciendo en software, datos e IA, en equipos que valoren aprender rápido y construir cosas útiles.',
+    en: "I'm Alex, a telecommunications engineer with a developer's mindset. I love understanding how data travels, from a SIP packet to a 5G cell, and turning that foundation into software that actually works. I trained at the University of Málaga and have worked solving incidents and automating processes at Avanade. Now I want to keep growing in software, data and AI, on teams that value learning fast and building useful things.",
   },
   location: 'Málaga, España',
   email: 'm.alex.mp.telecom@gmail.com',

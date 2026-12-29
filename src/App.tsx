@@ -118,24 +118,16 @@ function SiteHeader() {
   const nav = [
     { id: 'profile', label: 'navProfile' },
     { id: 'experience', label: 'navExperience' },
-    { id: 'education', label: 'navEducation' },
     { id: 'projects', label: 'navProjects' },
     { id: 'skills', label: 'navSkills' },
   ] as const;
   return (
     <header className="sticky top-0 z-10 border-b border-ink-700 bg-ink-950/80 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="font-mono text-sm text-slate-200">
-            <span className="text-signal">~/</span>portfolio<span className="animate-pulse text-signal">_</span>
-          </Link>
-          <div className="flex items-center">
-            <AiToggle />
-            <EditToggle />
-            <LanguageToggle />
-          </div>
-        </div>
-        <nav aria-label={t.navigation} className="flex min-w-0 gap-4 overflow-x-auto font-mono text-xs sm:order-2 sm:ml-auto sm:gap-3 sm:text-sm">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3 sm:flex-nowrap sm:px-6">
+        <Link to="/" className="shrink-0 font-mono text-sm text-slate-200">
+          <span className="text-signal">~/</span>portfolio<span className="animate-pulse text-signal">_</span>
+        </Link>
+        <nav aria-label={t.navigation} className="order-3 flex w-full min-w-0 gap-4 overflow-x-auto font-mono text-xs sm:order-none sm:w-auto sm:flex-1 sm:gap-3 sm:text-sm">
           {nav.filter(({ id }) => id !== 'skills' || editMode).map(({ id, label }) => (
             <Link
               key={id}
@@ -146,6 +138,11 @@ function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <div className="ml-auto flex shrink-0 items-center">
+          <AiToggle />
+          <EditToggle />
+          <LanguageToggle />
+        </div>
       </div>
     </header>
   );

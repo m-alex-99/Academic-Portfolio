@@ -104,8 +104,8 @@ export default function ResumeSection() {
         </div>
       </section>
 
-      <div className="grid gap-12 md:grid-cols-2">
-        <Timeline id="experience" title={t.experience} path="profile.experience" items={profile.experience} />
+      <div id="experience" className="grid scroll-mt-28 gap-12 md:grid-cols-2">
+        <Timeline title={t.experience} path="profile.experience" items={profile.experience} />
         <div className="space-y-12">
           <Timeline id="education" title={t.education} path="profile.education" items={profile.education} />
           <Timeline title={t.training} path="profile.training" items={profile.training} />

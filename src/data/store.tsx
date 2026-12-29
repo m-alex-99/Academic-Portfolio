@@ -70,6 +70,10 @@ const isProject = (p: unknown): boolean =>
   isStr(p.slug) && isStr(p.title) && isLoc(p.summary) && isLoc(p.description) &&
   isArr(p.objectives, isLoc) && isStrArr(p.tech) &&
   isArr(p.architecture, (b) => isObj(b) && isLoc(b.title) && isLoc(b.description)) &&
+  (p.architectureConnections === undefined || isArr(p.architectureConnections, (c) =>
+    isObj(c) && isLoc(c.from) && isLoc(c.to) && isLoc(c.label))) &&
+  (p.showcase === undefined || isArr(p.showcase, (image) =>
+    isObj(image) && isStr(image.path) && isLoc(image.caption))) &&
   isObj(p.links) && isStr(p.links.code) && isStr(p.links.demo) &&
   (p.links.product === undefined || isStr(p.links.product));
 

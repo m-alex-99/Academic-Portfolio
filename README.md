@@ -16,7 +16,7 @@ The demo requires Node.js on the user's computer; it does not require npm or an 
 ## Features / Funcionalidades
 
 - **About & CV:** profile, experience, education, languages, technical and soft skills. ES/EN toggle.
-- **Project cards:** equal-height cards with technology badges; each one opens its own page (`#/projects/<slug>`) with description, objectives, architecture blocks and three buttons: **Full Code**, **Quick Demo / Test** and **Product / Installer**.
+- **Project cards:** equal-height cards with technology badges; each one opens its own page (`#/projects/<slug>`) with description, objectives, architecture connections and blocks, a screenshot showcase and three buttons: **Full Code**, **Quick Demo / Test** and **Product / Installer**.
 - **CV generated from the site data** in the browser (`@react-pdf/renderer`): single column, real text, standard headings, ATS-friendly. Falls back to the static PDF in `public/cv/`.
 - **Admin tools (owner only):** edit mode (inline editing, add/delete/reorder projects, export/import `content.json`) and an AI assistant that refines a job offer, recommends skills backed by the profile and generates a tailored CV. Sign in at `#/admin` with the configured GitHub account; GitHub OAuth or a personal access token can be used (see below).
 
@@ -53,6 +53,7 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 
 - **Add a project:** append an entry to `src/data/projects.ts`; no component changes needed. Use `[TODO: URL]` where a public link is still missing (the button shows as unavailable).
 - **Edit visually:** sign in at `#/admin`, press the ✎ button, edit, then **Export** to download `content.json`. Put it in `public/content.json` and commit to publish it.
+- **Architecture and showcase:** add localized connections and screenshots in project edit mode. Place image files under `public/` and enter their relative paths (for example `media/screen.png`); provide a caption in both languages. These optional fields also work in `src/data/projects.ts` and `content.json`; older drafts remain compatible. The sample dataset excludes `public/`, so it needs separately included assets to display screenshots.
 - Edits live in the browser (`localStorage`) until published this way; use **Restore** to discard a local draft.
 - Older personal drafts automatically receive the published WeCall links where they still contain the original `[TODO: URL]` placeholders. Other draft content and customized links are preserved.
 

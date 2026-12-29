@@ -72,13 +72,13 @@ export default function ProjectDetail() {
       <div className="leading-relaxed text-slate-300"><Editable path={`${base}.description`} localized multiline /></div>
 
       {project.media ? (
-        <section className="space-y-4 rounded-lg border border-ink-700 bg-ink-900/80 p-5">
+        <section className="space-y-4 rounded-lg border border-ink-700 bg-ink-900/80 p-3 sm:p-5 lg:-mx-12 xl:-mx-20">
           <h3 className="font-mono text-sm text-signal">{project.media.title[lang]}</h3>
           {project.media.video ? (
             <video
               controls
               preload="metadata"
-              className="w-full rounded border border-ink-700 bg-black"
+              className="aspect-video w-full rounded border border-ink-700 bg-black"
               src={assetUrl(project.media.video)}
             />
           ) : null}
@@ -114,6 +114,40 @@ export default function ProjectDetail() {
 
       <section>
         <SectionTitle>{t.architecture}</SectionTitle>
+        {(project.architectureConnections ?? []).length === 0 && !editMode ? (
+          <p className="mb-5 text-sm text-slate-400">{t.architectureEmpty}</p>
+        ) : null}
+        <div className="mb-5 space-y-3">
+          {(project.architectureConnections ?? []).map((connection, ci) => (
+            <div key={ci} className="rounded-lg border border-ink-700 bg-ink-900/80 p-4">
+              {editMode ? (
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {(['from', 'label', 'to'] as const).map((field) => (
+                    <label key={field} className="space-y-1 text-xs text-slate-400">
+                      <span>{field === 'from' ? t.connectionFrom : field === 'to' ? t.connectionTo : t.connectionLabel}</span>
+                      <Editable path={`${base}.architectureConnections.${ci}.${field}`} localized />
+                    </label>
+                  ))}
+                  <RemoveButton path={`${base}.architectureConnections`} index={ci} label={t.remove} />
+                </div>
+              ) : (
+                <div className="flex flex-col items-center gap-2 text-center sm:flex-row">
+                  <span className="flex-1 rounded border border-signal/40 bg-ink-800 px-3 py-2 text-sm text-white">{connection.from[lang]}</span>
+                  <span className="flex flex-col items-center font-mono text-xs text-slate-400">
+                    <span>{connection.label[lang]}</span>
+                    <span className="text-lg text-signal" aria-hidden="true"><span className="sm:hidden">↓</span><span className="hidden sm:inline">→</span></span>
+                  </span>
+                  <span className="flex-1 rounded border border-signal/40 bg-ink-800 px-3 py-2 text-sm text-white">{connection.to[lang]}</span>
+                </div>
+              )}
+            </div>
+          ))}
+          <AddButton
+            path={`${base}.architectureConnections`}
+            item={{ from: { es: '', en: '' }, to: { es: '', en: '' }, label: { es: '', en: '' } }}
+            label={t.addConnection}
+          />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {project.architecture.map((b, bi) => (
             <div key={bi} className="space-y-2 rounded-lg border border-ink-700 bg-ink-900/80 p-5">
@@ -135,6 +169,42 @@ export default function ProjectDetail() {
             }}
             label="bloque"
           />
+        </div>
+      </section>
+
+      <section>
+        <SectionTitle>{t.showcase}</SectionTitle>
+        {(project.showcase ?? []).length === 0 && !editMode ? (
+          <p className="text-sm text-slate-400">{t.showcaseEmpty}</p>
+        ) : null}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {(project.showcase ?? []).map((image, si) => (
+            <figure key={si} className="space-y-3 rounded-lg border border-ink-700 bg-ink-900/80 p-4">
+              {image.path.trim() ? (
+                <a href={assetUrl(image.path)} target="_blank" rel="noopener noreferrer">
+                  <img src={assetUrl(image.path)} alt={image.caption[lang]} loading="lazy" className="w-full rounded border border-ink-700" />
+                </a>
+              ) : null}
+              {editMode ? (
+                <>
+                  <label className="block space-y-1 text-xs text-slate-400">
+                    <span>{t.imagePath}</span>
+                    <Editable path={`${base}.showcase.${si}.path`} />
+                  </label>
+                  <label className="block space-y-1 text-xs text-slate-400">
+                    <span>{t.imageCaption}</span>
+                    <Editable path={`${base}.showcase.${si}.caption`} localized />
+                  </label>
+                  <RemoveButton path={`${base}.showcase`} index={si} label={t.remove} />
+                </>
+              ) : (
+                <figcaption className="text-sm text-slate-300">{image.caption[lang]}</figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+        <div className="mt-3">
+          <AddButton path={`${base}.showcase`} item={{ path: '', caption: { es: '', en: '' } }} label={t.addImage} />
         </div>
       </section>
     </main>

@@ -56,8 +56,10 @@ public/              CV PDFs, project assets (thumbnails, TFG video and report)
 ## Admin access and the AI assistant
 
 - GitHub Pages builds automatically use the repository owner as `VITE_OWNER_LOGIN`; a `VITE_OWNER_LOGIN` Actions variable can override it (useful for organization-owned repositories). For local builds, set `VITE_OWNER_LOGIN` to your GitHub login. Create a GitHub personal access token with no extra permissions and paste it at `#/admin`. It is stored in the browser and re-verified on each load.
+- Optional **Continue with GitHub** login requires an OAuth app and a separately deployed Cloudflare Worker. Follow [OAuth setup](docs/QUICKSTART.md#oauth--github-login-optional--opcional). Until configured, the existing manual-token login remains available. The Worker exchanges the short-lived authorization code and keeps the OAuth client secret off the static website.
 - The AI assistant uses any OpenAI-compatible endpoint. Endpoint, model and API key (⚙) are stored only in your browser's `localStorage`; they are never committed or published.
 - This is a static site: the admin gate hides the tools but is not server-side security. Visitors cannot change the published site; only commits to `main` do.
+- OAuth validates the GitHub identity but does not make this client-side gate a security boundary. Its access token is stored in browser localStorage and checked with GitHub on reload; an expired token requires signing in again.
 
 `VITE_DATASET=sample` selects fictional data, excludes the entire `public/` folder from the build and uses separate draft, admin and AI storage keys. It neither loads `content.json` nor falls back to a static CV. The default (`personal`) preserves this repository's current deployment. Sample edits remain local: to publish custom content, replace the sample files or use your own personal dataset and `public/content.json`.
 

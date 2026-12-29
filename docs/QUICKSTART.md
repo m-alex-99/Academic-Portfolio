@@ -27,3 +27,21 @@ La plantilla copia también los datos y archivos originales del repositorio en s
 The admin gate only hides UI controls: **it is not real security**. Edits are saved in the browser, not published automatically. Never share tokens or keys. Sample mode does not load `public/content.json`: replace the data in `src/data/sample/` to customize it.
 
 The template also copies the original repository's data and assets into its source, although the sample build excludes them. Remove or replace them in your copy before sharing it; the demo ZIP does not include them.
+
+## OAuth / GitHub login (optional / opcional)
+
+**ES:** Para mostrar «Continuar con GitHub» necesitas una cuenta de Cloudflare Workers y registrar una OAuth App propia en [GitHub Developer Settings](https://github.com/settings/developers). El plan gratuito de Workers tiene límites y sus condiciones pueden cambiar. La app solicita autorización explícita y no pide permisos adicionales. No subas secretos al repositorio ni los pegues en el chat.
+
+1. Registra una OAuth App. Configura su **Homepage URL** y **Authorization callback URL** con la URL base exacta del portfolio, por ejemplo `https://usuario.github.io/repositorio/` (sin `#/admin`). Copia el Client ID y crea un Client Secret.
+2. Despliega `oauth-worker/worker.mjs` como Worker en Cloudflare, por ejemplo desde el panel **Workers & Pages**. Configura las variables `CALLBACK_URL` con la URL base exacta y `GITHUB_CLIENT_ID` con el Client ID. Añade `GITHUB_CLIENT_SECRET` como **secret** del Worker, no como variable pública. Despliega de nuevo y anota su URL HTTPS.
+3. En GitHub, en **Settings > Secrets and variables > Actions > Variables**, configura `VITE_GITHUB_CLIENT_ID` con el Client ID y `VITE_OAUTH_EXCHANGE_URL` con la URL HTTPS del Worker. Ejecuta de nuevo el workflow de Pages. En `#/admin`, pulsa **Continuar con GitHub**, autoriza la app y vuelve al portfolio. La cuenta autorizada debe coincidir con `VITE_OWNER_LOGIN` o con el propietario del repositorio.
+
+La configuración del Worker solo acepta solicitudes desde el origen de `CALLBACK_URL`. Para pruebas locales necesitas una OAuth App y un Worker configurados para el origen y callback locales; no reutilices una URL de producción. Cada copia debe configurar su propia app y servicio. Las credenciales OAuth son distintas del token de IA. La sesión puede caducar; vuelve a autorizarla. Sin configurar OAuth sigue disponible el acceso manual.
+
+**EN:** To show **Continue with GitHub**, register your own OAuth app in [GitHub Developer Settings](https://github.com/settings/developers) and deploy `oauth-worker/worker.mjs` to Cloudflare Workers. Free-plan limits and terms can change. Never commit or share the client secret.
+
+1. Set the OAuth app's homepage and callback URL to the exact portfolio base URL, e.g. `https://user.github.io/repository/` (without `#/admin`). Create a client secret.
+2. Configure the Worker with `CALLBACK_URL` (the same exact base URL), `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` as a Worker **secret**. Deploy it and copy its HTTPS URL.
+3. Set GitHub Actions variables `VITE_GITHUB_CLIENT_ID` and `VITE_OAUTH_EXCHANGE_URL` to the client ID and Worker URL, then rerun the Pages workflow. The authorized account must match the configured owner. Each copy needs its own app and Worker.
+
+The Worker accepts only requests from the callback origin. Local testing requires a separate app and Worker configured for the local origin and callback. OAuth tokens can expire; sign in again. Manual token login remains available if OAuth is not configured.

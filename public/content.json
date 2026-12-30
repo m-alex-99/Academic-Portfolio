@@ -374,6 +374,7 @@
           }
         }
       ],
+      "thumbnail": "media/portfolio-home.png",
       "showcase": [
         {
           "path": "media/portfolio-home.png",
@@ -387,7 +388,7 @@
     {
       "slug": "wecall",
       "title": "weCall",
-      "thumbnail": "media/wecall-home.png",
+      "thumbnail": "media/wecall-login.png",
       "summary": {
         "es": "Espacio virtual para colaborar por voz, vídeo y gráficamente. Nació como mi TFG y se reconstruye con vibe coding.",
         "en": "A virtual space to collaborate by voice, video and graphics. Born as my thesis, rebuilt with vibe coding."
@@ -449,7 +450,64 @@
         "demo": "https://github.com/m-alex-99/wecall#getting-started",
         "product": "https://github.com/m-alex-99/wecall/releases/download/v0.6.0/WeCall-Setup-0.6.0.exe"
       },
-      "architectureConnections": [],
+      "architectureConnections": [
+        {
+          "from": {
+            "es": "Cliente React / Tauri",
+            "en": "React / Tauri client"
+          },
+          "to": {
+            "es": "Servidor Fastify",
+            "en": "Fastify server"
+          },
+          "label": {
+            "es": "Cuentas, chat y salas",
+            "en": "Accounts, chat and rooms"
+          }
+        },
+        {
+          "from": {
+            "es": "Servidor Fastify",
+            "en": "Fastify server"
+          },
+          "to": {
+            "es": "Base de datos SQLite",
+            "en": "SQLite database"
+          },
+          "label": {
+            "es": "Persistencia",
+            "en": "Persistence"
+          }
+        },
+        {
+          "from": {
+            "es": "Cliente React / Tauri",
+            "en": "React / Tauri client"
+          },
+          "to": {
+            "es": "LiveKit / WebRTC",
+            "en": "LiveKit / WebRTC"
+          },
+          "label": {
+            "es": "Audio y vídeo",
+            "en": "Audio and video"
+          }
+        },
+        {
+          "from": {
+            "es": "Servidor Fastify",
+            "en": "Fastify server"
+          },
+          "to": {
+            "es": "Documento Yjs",
+            "en": "Yjs document"
+          },
+          "label": {
+            "es": "Pizarra colaborativa",
+            "en": "Collaborative whiteboard"
+          }
+        }
+      ],
       "showcase": [
         {
           "path": "media/wecall-login.png",

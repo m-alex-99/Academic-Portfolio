@@ -5,3 +5,7 @@ release
 .env*
 .dev.vars*
 .wrangler
+.vs/
+*.mdf
+*.ldf
+*.sdf

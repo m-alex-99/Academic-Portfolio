@@ -1,9 +1,11 @@
 # Portfolio · Michael Alexander Mengual Pirpamer
 
 Personal portfolio of a Telecommunications (Telematics) engineer, published on GitHub Pages:
-**https://m-alex-99.github.io/portfolio/**
+**https://m-alex-99.github.io/myPortfolio/**
 
 Portafolio personal de ingeniero de telecomunicación (Telemática), publicado en GitHub Pages.
+
+**Version / Versión: 0.6.0**
 
 ## Probar / Try it
 
@@ -63,9 +65,9 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 
 ## Acceso de administrador / Admin access
 
-**ES:** Entra en [administración](https://m-alex-99.github.io/portfolio/#/admin), pulsa **Continuar con GitHub** y autoriza la aplicación con la cuenta propietaria. Al volver al portfolio, aparecerán ✎ (editar) y ✦ (IA) en la cabecera. La sesión de github.com por sí sola no inicia sesión en el portfolio; si la sesión caduca, vuelve a autorizarla. También puedes iniciar sesión con un token personal de GitHub sin permisos adicionales.
+**ES:** Entra en [administración](https://m-alex-99.github.io/myPortfolio/#/admin), pulsa **Continuar con GitHub** y autoriza la aplicación con la cuenta propietaria. Al volver al portfolio, aparecerán ✎ (editar) y ✦ (IA) en la cabecera. La sesión de github.com por sí sola no inicia sesión en el portfolio; si la sesión caduca, vuelve a autorizarla. También puedes iniciar sesión con un token personal de GitHub sin permisos adicionales.
 
-**EN:** Open [admin](https://m-alex-99.github.io/portfolio/#/admin), select **Continuar con GitHub** and authorize the app with the owner account. Back on the portfolio, ✎ (edit) and ✦ (AI) appear in the header. Being signed in to github.com alone does not sign you in here; authorize again if the session expires. A personal GitHub token without extra permissions is also supported.
+**EN:** Open [admin](https://m-alex-99.github.io/myPortfolio/#/admin), select **Continuar con GitHub** and authorize the app with the owner account. Back on the portfolio, ✎ (edit) and ✦ (AI) appear in the header. Being signed in to github.com alone does not sign you in here; authorize again if the session expires. A personal GitHub token without extra permissions is also supported.
 
 - For a copy of the project, GitHub Pages builds automatically use the repository owner as `VITE_OWNER_LOGIN`; an Actions variable can override it (useful for organization-owned repositories). For local builds, set `VITE_OWNER_LOGIN` to your GitHub login.
 - **Continuar con GitHub** requires an OAuth app and a separately deployed Cloudflare Worker for each copy. Follow [OAuth setup](docs/QUICKSTART.md#oauth--github-login-optional--opcional). Until configured, the manual-token login remains available. The Worker exchanges the short-lived authorization code and keeps the OAuth client secret off the static website.

@@ -5,7 +5,7 @@
 - Updated React Router and Mermaid to resolve production advisories, and Vite to resolve the critical development-server advisory.
 - Kept diagram labels rendered as SVG text with Mermaid 13; the removed `htmlLabels` option is no longer supported.
 - Focused review found no additional optimization, documentation, DRY or SOLID changes justified in this release.
-- Production dependencies pass `npm audit`; three moderate advisories remain in the development-only Archiver dependency tree.
+- Deferred three moderate advisories in the development-only Archiver chain: Archiver 8 uses readdir-glob 3, which requires minimatch `^10.2.2`; patched minimatch starts at 11.0.1/11.0.8, and readdir-glob 4 is outside Archiver 8's declared range. No incompatible override was applied; production dependencies pass `npm audit`.
 
 ## 0.6.0 — 2026-12-30
 

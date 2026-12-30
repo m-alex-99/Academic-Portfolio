@@ -36,7 +36,7 @@ export default function ArchitectureDiagram({ connections }: { connections: Arch
             edgeLabelBackground: color('--ink-900'),
             fontFamily: 'ui-monospace, monospace',
           },
-          flowchart: { htmlLabels: false, useMaxWidth: false, curve: 'basis' },
+          flowchart: { useMaxWidth: false, curve: 'basis' },
         });
         container = document.createElement('div');
         container.style.position = 'absolute';

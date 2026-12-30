@@ -16,6 +16,8 @@ En el modo de edición puedes editar la localidad del perfil por separado en esp
 
 Los borradores antiguos se migran al cargarse: se elimina el proyecto LTE retirado, se completan las conexiones y capturas que falten con los datos publicados y se actualizan los enlaces antiguos de weCall y su tarjeta de instalador. Se conservan el perfil, los textos, enlaces y secciones personalizados existentes. Para las capturas, guarda los archivos bajo `public/`, introduce rutas relativas y añade pies localizados en ambos idiomas.
 
+En el showcase de un proyecto, pulsa **Usar en la tarjeta** para elegir su imagen de resumen. Pulsa de nuevo para quitarla; los cambios se guardan en el borrador y se publican junto con el contenido.
+
 **Pruebas y publicación:** ejecuta las pruebas, el build y el empaquetado de demo antes de publicar:
 
 ```bash
@@ -45,6 +47,8 @@ The admin gate only hides UI controls: **it is not real security**. Edits are sa
 In edit mode, you can edit the profile location separately in Spanish and English, maintain technical and soft skills, add optional localized (ES/EN) locations to experience, education and training entries, and manage each project's architecture blocks, connections and screenshots. Locations appear in the generated CV when set. Older data retains its original profile location in both languages until edited. The **Skills** section is shown only in edit mode.
 
 Older drafts are migrated when loaded: the retired LTE project is removed, missing architecture connections and screenshots are filled from published content, and legacy weCall links and its installer card are updated. Existing custom profile data, text, links and sections are preserved. For screenshots, put image files under `public/`, enter relative paths and add captions in both languages.
+
+In a project's showcase, select **Use on project card** to choose its summary image. Select it again to clear it; changes are saved in the draft and published with the content.
 
 **Tests and publishing:** run the tests, build and demo packaging before publishing:
 

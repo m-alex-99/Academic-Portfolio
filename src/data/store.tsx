@@ -244,7 +244,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         if (SAMPLE) throw new Error('La demo solo permite exportar los cambios; no publica contenido.');
         if (!isAdmin || !token) throw new Error('Inicia sesión en administración antes de publicar.');
         const repository = import.meta.env.VITE_GITHUB_REPOSITORY?.trim() ||
-          (OWNER_LOGIN === 'm-alex-99' ? 'm-alex-99/portfolio' : '');
+          (OWNER_LOGIN === 'm-alex-99' ? 'm-alex-99/myPortfolio' : '');
         return publishContent(contentRef.current, token, repository);
       },
       reset: () => {

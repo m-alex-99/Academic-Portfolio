@@ -111,8 +111,8 @@ export const projects: Project[] = [
       },
     ],
     links: {
-      code: 'https://github.com/m-alex-99/portfolio',
-      demo: 'https://m-alex-99.github.io/portfolio/',
+      code: 'https://github.com/m-alex-99/myPortfolio',
+      demo: 'https://m-alex-99.github.io/myPortfolio/',
     },
   },
   {

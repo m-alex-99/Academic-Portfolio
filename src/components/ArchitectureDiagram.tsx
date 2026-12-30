@@ -32,7 +32,7 @@ export default function ArchitectureDiagram({ connections }: { connections: Arch
             edgeLabelBackground: '#0b1018',
             fontFamily: 'ui-monospace, monospace',
           },
-          flowchart: { htmlLabels: false, useMaxWidth: false, curve: 'basis' },
+          flowchart: { useMaxWidth: false, curve: 'basis' },
         });
         container = document.createElement('div');
         container.style.position = 'absolute';

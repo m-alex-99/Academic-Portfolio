@@ -4,7 +4,7 @@ import { useLang } from '../i18n';
 import TechBadge from './TechBadge';
 
 const field =
-  'w-full rounded border border-signal/40 bg-ink-800 px-2 py-1 text-inherit outline-none focus:border-signal';
+  'w-full rounded border border-signal/40 bg-ink-800 px-2 py-1 text-inherit focus:border-signal';
 
 interface EditableProps {
   path: string;

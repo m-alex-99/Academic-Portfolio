@@ -62,6 +62,14 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
     if (!published) return project;
 
     let next = project;
+    if (!upgraded.additionalProjectsAdded && ['mylauncher', 'mycipherwallet'].includes(project.slug) && !project.prominence) {
+      next = { ...next, prominence: 'minor' };
+      changed = true;
+    }
+    if (project.slug === 'wecall' && ['WeCall', 'WeCall (v0.6.0)', 'weCall (v0.6.0)'].includes(project.title)) {
+      next = { ...next, title: 'weCall' };
+      changed = true;
+    }
     if (project.architectureConnections === undefined && published.architectureConnections !== undefined) {
       next = { ...next, architectureConnections: published.architectureConnections };
       changed = true;
@@ -73,5 +81,14 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
     return next;
   });
 
+  if (!upgraded.additionalProjectsAdded) {
+    const newSlugs = ['mymusic', 'mylauncher', 'mycipherwallet'];
+    const additions = publishedProjects.filter((project) =>
+      newSlugs.includes(project.slug) && !projects.some((existing) => existing.slug === project.slug),
+    );
+    if (newSlugs.every((slug) => publishedProjects.some((project) => project.slug === slug))) {
+      return { ...upgraded, projects: [...projects, ...additions], additionalProjectsAdded: true };
+    }
+  }
   return changed ? { ...upgraded, projects } : upgraded;
 }

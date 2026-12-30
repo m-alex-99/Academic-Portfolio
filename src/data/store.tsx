@@ -23,6 +23,7 @@ export interface Content {
   projects: Project[];
   wecallLinksUpdated?: boolean;
   wecallInstallerCardUpdated?: boolean;
+  additionalProjectsAdded?: boolean;
 }
 
 type StoredContent = Omit<Content, 'profile'> & {
@@ -34,7 +35,7 @@ const DRAFT_KEY = SAMPLE ? 'portfolio.sample.draft.v1' : 'portfolio.draft.v1';
 
 const defaults: Content = SAMPLE
   ? { profile: sampleProfile, projects: sampleProjects }
-  : { profile: defaultProfile, projects: defaultProjects };
+  : { profile: defaultProfile, projects: defaultProjects, additionalProjectsAdded: true };
 
 export const getIn = (root: unknown, path: string): unknown =>
   path.split('.').reduce<unknown>((acc, key) => (acc == null ? acc : (acc as Record<string, unknown>)[key]), root);
@@ -73,7 +74,7 @@ const isProfile = (p: unknown): boolean =>
 
 const isProject = (p: unknown): boolean =>
   isObj(p) &&
-  isStr(p.slug) && isStr(p.title) && isLoc(p.summary) && isLoc(p.description) &&
+  isStr(p.slug) && isStr(p.title) && (p.prominence === undefined || p.prominence === 'minor') && isLoc(p.summary) && isLoc(p.description) &&
   isArr(p.objectives, isLoc) && isStrArr(p.tech) &&
   isArr(p.architecture, (b) => isObj(b) && isLoc(b.title) && isLoc(b.description)) &&
   (p.architectureConnections === undefined || isArr(p.architectureConnections, (c) =>

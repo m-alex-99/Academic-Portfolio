@@ -15,7 +15,7 @@
     },
     "location": {
       "es": "Málaga, España",
-      "en": "Málaga, Spain"
+      "en": "Málaga, España"
     },
     "email": "m.alex.mp.telecom@gmail.com",
     "linkedin": "https://www.linkedin.com/in/m-alex-m-p",
@@ -313,8 +313,9 @@
         }
       ],
       "links": {
-        "code": "https://github.com/m-alex-99/myPortfolio",
-        "demo": "https://m-alex-99.github.io/myPortfolio/"
+        "code": "https://github.com/m-alex-99/portfolio",
+        "demo": "https://m-alex-99.github.io/portfolio/",
+        "product": "https://m-alex-99.github.io/portfolio/"
       },
       "architectureConnections": [
         {
@@ -383,7 +384,8 @@
             "en": "Portfolio homepage"
           }
         }
-      ]
+      ],
+      "thumbnail": "media/portfolio-home.png"
     },
     {
       "slug": "wecall",
@@ -431,9 +433,30 @@
         "WebSockets",
         "SIP/SDP",
         "RTP/RTCP",
-        "AI Agents"
+        "AI Agents",
+        "[TODO: stack final]"
       ],
       "architecture": [
+        {
+          "title": {
+            "es": "Señalización",
+            "en": "Signaling"
+          },
+          "description": {
+            "es": "[TODO: cómo se establecen las sesiones (WebSockets, SIP/SDP)]",
+            "en": "[TODO: how sessions are established (WebSockets, SIP/SDP)]"
+          }
+        },
+        {
+          "title": {
+            "es": "Transporte multimedia",
+            "en": "Media transport"
+          },
+          "description": {
+            "es": "[TODO: transporte de audio y vídeo (RTP/RTCP)]",
+            "en": "[TODO: audio and video transport (RTP/RTCP)]"
+          }
+        },
         {
           "title": {
             "es": "Instalador para Windows",

@@ -5,7 +5,7 @@ Personal portfolio of a Telecommunications (Telematics) engineer, published on G
 
 Portafolio personal de ingeniero de telecomunicación (Telemática), publicado en GitHub Pages.
 
-**Version / Versión: 0.6.0**
+**Version / Versión: 0.65.0**
 
 ## Probar / Try it
 

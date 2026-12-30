@@ -9,9 +9,9 @@ Portafolio personal de ingeniero de telecomunicación (Telemática), publicado e
 
 ## Probar / Try it
 
-**ES:** Descarga `portfolio-demo.zip` desde [Releases](../../releases), descomprímelo e instala Node.js 20 o posterior. Abre `start.bat` (Windows) o ejecuta `./start.sh` (macOS/Linux): se abrirá `http://localhost:4173`. El ZIP contiene únicamente datos ficticios. Para crear tu propia copia, pulsa **Use this template**, y sigue [QUICKSTART](docs/QUICKSTART.md).
+**ES:** Descarga `portfolio-demo.zip` desde [Releases](https://github.com/m-alex-99/myPortfolio/releases), descomprímelo e instala Node.js 20 o posterior. Abre `start.bat` (Windows) o ejecuta `./start.sh` (macOS/Linux): se abrirá `http://localhost:4173`. El ZIP contiene únicamente datos ficticios. Para crear tu propia copia, pulsa **Use this template**, y sigue [QUICKSTART](docs/QUICKSTART.md).
 
-**EN:** Download `portfolio-demo.zip` from [Releases](../../releases), extract it and install Node.js 20 or later. Open `start.bat` (Windows) or run `./start.sh` (macOS/Linux): it opens `http://localhost:4173`. The ZIP contains fictional data only. To create your own copy, click **Use this template** and follow [QUICKSTART](docs/QUICKSTART.md).
+**EN:** Download `portfolio-demo.zip` from [Releases](https://github.com/m-alex-99/myPortfolio/releases), extract it and install Node.js 20 or later. Open `start.bat` (Windows) or run `./start.sh` (macOS/Linux): it opens `http://localhost:4173`. The ZIP contains fictional data only. To create your own copy, click **Use this template** and follow [QUICKSTART](docs/QUICKSTART.md).
 
 The demo requires Node.js on the user's computer; it does not require npm or an internet connection to serve the site. Fonts and GitHub login require internet.
 
@@ -26,7 +26,7 @@ The demo requires Node.js on the user's computer; it does not require npm or an 
 
 Vite · React 18 · TypeScript · Tailwind CSS 3 · `HashRouter` with a relative `base` on GitHub Pages. The website is static; optional GitHub OAuth uses a separate Cloudflare Worker.
 
-The theme selector offers **Clasic** (the default), Oscuro, Medianoche and Light, with complementary blue and violet accents. The choice is saved locally in the browser.
+The theme selector offers **Classic** (the default), Oscuro, Medianoche and Light
 
 ## Run locally / Ejecutar en local
 
@@ -68,9 +68,9 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 
 ## Acceso de administrador / Admin access
 
-**ES:** Entra en [administración](https://m-alex-99.github.io/myPortfolio/#/admin), pulsa **Continuar con GitHub** y autoriza la aplicación con la cuenta propietaria. Al volver al portfolio, aparecerán ✎ (editar) y ✦ (IA) en la cabecera. La sesión de github.com por sí sola no inicia sesión en el portfolio; si la sesión caduca, vuelve a autorizarla. También puedes iniciar sesión con un token personal de GitHub sin permisos adicionales.
+**ES:** Entra en [administración](https://m-alex-99.github.io/myPortfolio/#/admin), pulsa **Continuar con GitHub** y autoriza la aplicación con la cuenta propietaria. Al volver al portfolio, aparecerán ✎ (editar) y ✦ (IA) en la cabecera. La sesión de github.com por sí sola no inicia sesión en el portfolio; si la sesión caduca, vuelve a autorizarla. También puedes iniciar sesión con un token personal de GitHub (sin permisos adicionales para edición local; con Contents y Pull requests en lectura/escritura si quieres publicar cambios).
 
-**EN:** Open [admin](https://m-alex-99.github.io/myPortfolio/#/admin), select **Continuar con GitHub** and authorize the app with the owner account. Back on the portfolio, ✎ (edit) and ✦ (AI) appear in the header. Being signed in to github.com alone does not sign you in here; authorize again if the session expires. A personal GitHub token without extra permissions is also supported.
+**EN:** Open [admin](https://m-alex-99.github.io/myPortfolio/#/admin), select **Continuar con GitHub** and authorize the app with the owner account. Back on the portfolio, ✎ (edit) and ✦ (AI) appear in the header. Being signed in to github.com alone does not sign you in here; authorize again if the session expires. A personal GitHub token is also supported (no extra permissions for local editing; Contents and Pull requests read/write to publish changes).
 
 - For a copy of the project, GitHub Pages builds automatically use the repository owner as `VITE_OWNER_LOGIN`; an Actions variable can override it (useful for organization-owned repositories). For local builds, set `VITE_OWNER_LOGIN` to your GitHub login.
 - **Continuar con GitHub** requires an OAuth app and a separately deployed Cloudflare Worker for each copy. Follow [OAuth setup](docs/QUICKSTART.md#oauth--github-login-optional--opcional). Until configured, the manual-token login remains available. The Worker exchanges the short-lived authorization code and keeps the OAuth client secret off the static website.

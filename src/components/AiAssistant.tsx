@@ -288,7 +288,7 @@ function AiPanel() {
   };
 
   const field =
-    'w-full rounded border border-ink-700 bg-ink-950 px-2 py-1 font-mono text-xs text-slate-200 outline-none focus:border-signal';
+    'w-full rounded border border-ink-700 bg-ink-950 px-2 py-1 font-mono text-xs text-slate-200 focus:border-signal';
 
   return (
     <>

@@ -1,5 +1,6 @@
 const CLIENT_ID = import.meta.env.VITE_GITHUB_CLIENT_ID?.trim();
 const EXCHANGE_URL = import.meta.env.VITE_OAUTH_EXCHANGE_URL?.trim();
+const CONFIGURED_CALLBACK_URL = import.meta.env.VITE_OAUTH_CALLBACK_URL?.trim();
 const TRANSACTION_KEY = 'portfolio.github.oauth.transaction.v1';
 
 export const oauthConfigured = Boolean(CLIENT_ID && EXCHANGE_URL);
@@ -9,8 +10,24 @@ function randomString(): string {
   return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-function callbackUrl(): string {
-  return `${window.location.origin}${window.location.pathname}`;
+export function callbackUrl(): string {
+  if (CONFIGURED_CALLBACK_URL) {
+    const configured = new URL(CONFIGURED_CALLBACK_URL);
+    if (configured.search || configured.hash ||
+        (configured.protocol !== 'https:' && configured.hostname !== 'localhost')) {
+      throw new Error('La URL de callback OAuth no es válida.');
+    }
+    return configured.href;
+  }
+
+  const current = new URL(window.location.href);
+  if (/\/(?:index\.html)?$/.test(current.pathname) || current.pathname.endsWith('/')) {
+    current.pathname = current.pathname.replace(/(?:index\.html)?$/, '');
+  }
+  if (!current.pathname.endsWith('/')) current.pathname += '/';
+  current.search = '';
+  current.hash = '';
+  return current.href;
 }
 
 export async function beginGitHubOAuth(): Promise<void> {

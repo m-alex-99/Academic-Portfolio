@@ -14,7 +14,7 @@ El filtro de admin solo oculta controles en la interfaz: **no es seguridad real*
 
 En el modo de edición puedes editar la localidad del perfil por separado en español e inglés, mantener las habilidades técnicas y blandas, añadir localidades opcionales (ES/EN) a las entradas de experiencia, educación y formación, y gestionar los bloques de arquitectura, sus conexiones y las capturas de cada proyecto. Las localidades aparecen en el CV generado cuando están definidas. Los datos antiguos conservan su localidad original en ambos idiomas hasta que se editen. La sección **Habilidades** solo se muestra en el modo de edición.
 
-Los borradores antiguos se migran al cargarse: se elimina el proyecto LTE retirado, se completan las conexiones y capturas que falten con los datos publicados y se actualizan los enlaces antiguos de WeCall y su tarjeta de instalador. Se conservan el perfil, los textos, enlaces y secciones personalizados existentes. Para las capturas, guarda los archivos bajo `public/`, introduce rutas relativas y añade pies localizados en ambos idiomas.
+Los borradores antiguos se migran al cargarse: se elimina el proyecto LTE retirado, se completan las conexiones y capturas que falten con los datos publicados y se actualizan los enlaces antiguos de weCall y su tarjeta de instalador. Se conservan el perfil, los textos, enlaces y secciones personalizados existentes. Para las capturas, guarda los archivos bajo `public/`, introduce rutas relativas y añade pies localizados en ambos idiomas.
 
 En el showcase de un proyecto, pulsa **Usar en la tarjeta** para elegir su imagen de resumen. Pulsa de nuevo para quitarla; los cambios se guardan en el borrador y se publican junto con el contenido.
 
@@ -46,7 +46,7 @@ The admin gate only hides UI controls: **it is not real security**. Edits are sa
 
 In edit mode, you can edit the profile location separately in Spanish and English, maintain technical and soft skills, add optional localized (ES/EN) locations to experience, education and training entries, and manage each project's architecture blocks, connections and screenshots. Locations appear in the generated CV when set. Older data retains its original profile location in both languages until edited. The **Skills** section is shown only in edit mode.
 
-Older drafts are migrated when loaded: the retired LTE project is removed, missing architecture connections and screenshots are filled from published content, and legacy WeCall links and its installer card are updated. Existing custom profile data, text, links and sections are preserved. For screenshots, put image files under `public/`, enter relative paths and add captions in both languages.
+Older drafts are migrated when loaded: the retired LTE project is removed, missing architecture connections and screenshots are filled from published content, and legacy weCall links and its installer card are updated. Existing custom profile data, text, links and sections are preserved. For screenshots, put image files under `public/`, enter relative paths and add captions in both languages.
 
 In a project's showcase, select **Use on project card** to choose its summary image. Select it again to clear it; changes are saved in the draft and published with the content.
 
@@ -70,7 +70,7 @@ The template also copies the original repository's data and assets into its sour
 
 1. Registra una OAuth App. Configura su **Homepage URL** y **Authorization callback URL** con la URL base exacta del portfolio, por ejemplo `https://usuario.github.io/repositorio/` (sin `#/admin`). Copia el Client ID y crea un Client Secret.
 2. Despliega `oauth-worker/worker.mjs` como Worker en Cloudflare, por ejemplo desde el panel **Workers & Pages**. Configura las variables `CALLBACK_URL` con la URL base exacta y `GITHUB_CLIENT_ID` con el Client ID. Añade `GITHUB_CLIENT_SECRET` como **secret** del Worker, no como variable pública. Despliega de nuevo y anota su URL HTTPS.
-3. En GitHub, en **Settings > Secrets and variables > Actions > Variables**, configura `VITE_GITHUB_CLIENT_ID` con el Client ID y `VITE_OAUTH_EXCHANGE_URL` con la URL HTTPS del Worker. Ejecuta de nuevo el workflow de Pages. En `#/admin`, pulsa **Continuar con GitHub**, autoriza la app y vuelve al portfolio. La cuenta autorizada debe coincidir con `VITE_OWNER_LOGIN` o con el propietario del repositorio.
+3. En GitHub, en **Settings > Secrets and variables > Actions > Variables**, configura `VITE_GITHUB_CLIENT_ID` con el Client ID, `VITE_OAUTH_EXCHANGE_URL` con la URL HTTPS del Worker y `VITE_OAUTH_CALLBACK_URL` con la misma URL exacta usada en la OAuth App y en `CALLBACK_URL`. Ejecuta de nuevo el workflow de Pages. En `#/admin`, pulsa **Continuar con GitHub**, autoriza la app y vuelve al portfolio. La cuenta autorizada debe coincidir con `VITE_OWNER_LOGIN` o con el propietario del repositorio.
 
 La configuración del Worker solo acepta solicitudes desde el origen de `CALLBACK_URL`. Para pruebas locales necesitas una OAuth App y un Worker configurados para el origen y callback locales; no reutilices una URL de producción. Cada copia debe configurar su propia app y servicio. Las credenciales OAuth son distintas del token de IA. La sesión puede caducar; vuelve a autorizarla. Sin configurar OAuth sigue disponible el acceso manual.
 
@@ -78,6 +78,6 @@ La configuración del Worker solo acepta solicitudes desde el origen de `CALLBAC
 
 1. Set the OAuth app's homepage and callback URL to the exact portfolio base URL, e.g. `https://user.github.io/repository/` (without `#/admin`). Create a client secret.
 2. Configure the Worker with `CALLBACK_URL` (the same exact base URL), `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` as a Worker **secret**. Deploy it and copy its HTTPS URL.
-3. Set GitHub Actions variables `VITE_GITHUB_CLIENT_ID` and `VITE_OAUTH_EXCHANGE_URL` to the client ID and Worker URL, then rerun the Pages workflow. The authorized account must match the configured owner. Each copy needs its own app and Worker.
+3. Set GitHub Actions variables `VITE_GITHUB_CLIENT_ID`, `VITE_OAUTH_EXCHANGE_URL`, and `VITE_OAUTH_CALLBACK_URL` to the client ID, Worker URL, and the exact callback URL used by the OAuth app and Worker, then rerun the Pages workflow. The authorized account must match the configured owner. Each copy needs its own app and Worker.
 
 The Worker accepts only requests from the callback origin. Local testing requires a separate app and Worker configured for the local origin and callback. OAuth tokens can expire; sign in again. Manual token login remains available if OAuth is not configured.

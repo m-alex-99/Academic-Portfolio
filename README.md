@@ -26,6 +26,8 @@ The demo requires Node.js on the user's computer; it does not require npm or an 
 
 Vite · React 18 · TypeScript · Tailwind CSS 3 · `HashRouter` with a relative `base` on GitHub Pages. The website is static; optional GitHub OAuth uses a separate Cloudflare Worker.
 
+The theme selector offers **Clasic** (the default), Oscuro, Medianoche and Light, with complementary blue and violet accents. The choice is saved locally in the browser.
+
 ## Run locally / Ejecutar en local
 
 ```bash
@@ -54,13 +56,14 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 ## Adding or editing content
 
 - **Add a project:** append an entry to `src/data/projects.ts`; no component changes needed. Use `[TODO: URL]` where a public link is still missing (the button shows as unavailable).
+- **Smaller project cards:** set `prominence` to `minor` on a project to place its compact card below the main projects; the project retains its full detail page. Reordering works within each group.
 - **Edit visually:** sign in at `#/admin`, press the ✎ button, edit, then **Export** to download `content.json`. Put it in `public/content.json` and commit to publish it.
 - **Publish from the editor (admin only):** **Publicar cambios** creates a branch and pull request containing the current `public/content.json`; it never writes directly to the default branch or merges automatically. Review and merge the PR, then wait for GitHub Pages to deploy before sharing the updated site. The local draft remains available, including edits made while publication is running. New image files must be committed separately. Use a fine-grained GitHub token restricted to this repository with **Contents: read and write** and **Pull requests: read and write**. A login-only OAuth token or a token without these permissions still supports local editing, but cannot publish. Pages builds set `VITE_GITHUB_REPOSITORY` automatically; set it to `owner/repo` for local builds or template copies. The sample demo has no Publish button.
 - **Profile location:** edit the locality separately in Spanish and English. Older drafts and imported files retain their original location in both languages until edited.
 - **Timeline locations:** experience, education and training entries can have an optional ES/EN locality. Set it in edit mode; it is shown in the portfolio and generated CV only when present.
 - **Architecture and showcase:** add localized connections and screenshots in project edit mode. Mermaid renders all connections as a single diagram with shared components; use the same component name across connections to join them. The diagram updates with the active language and supports horizontal scrolling on small screens. Place image files under `public/` and enter their relative paths (for example `media/screen.png`); provide a caption in both languages. These optional fields also work in `src/data/projects.ts` and `content.json`; older drafts remain compatible. The sample dataset excludes `public/`, so it needs separately included assets to display screenshots.
 - Edits live in the browser (`localStorage`) until published this way; use **Restore** to discard a local draft.
-- **Draft migration:** when loading an older personal draft, the app removes the retired LTE project, fills in missing architecture connections and showcases from published content, and upgrades legacy WeCall link placeholders and its installer card. Existing customized profile, project details, links, connections and screenshots are preserved.
+- **Draft migration:** when loading an older personal draft, the app removes the retired LTE project, fills in missing architecture connections and showcases from published content, and upgrades known legacy weCall titles, link placeholders and its installer card. Existing customized profile, project details, links, connections and screenshots are preserved.
 - **Test and publish:** run `node --test oauth-worker/worker.test.mjs scripts/draft-migration.test.mjs`, `npm run build` and `npm run package:demo`. Export `content.json`, place it in `public/` with any new assets, and open a pull request to `main`. CI runs the tests, build and demo packaging; merging the reviewed pull request to `main` triggers the GitHub Pages deployment.
 
 ## Acceso de administrador / Admin access
@@ -77,7 +80,9 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 
 `VITE_DATASET=sample` selects fictional data, excludes the entire `public/` folder from the build and uses separate draft, admin and AI storage keys. It neither loads `content.json` nor falls back to a static CV. The default (`personal`) preserves this repository's current deployment. Sample edits remain local: to publish custom content, replace the sample files or use your own personal dataset and `public/content.json`.
 
-Run `npm run package:demo` to create `release/portfolio-demo.zip` with a relative-base build and local Node server. Pushing a `v*` tag runs the release workflow and publishes the ZIP and its SHA-256 checksum.
+The favicon and Apple touch icon are bundled from `src/assets/` for both datasets; they do not enable PWA installation.
+
+Run `npm run package:demo` to create `release/portfolio-demo.zip` with a relative-base build, the package version in `VERSION` and a local Node server. Pushing a `v*` tag runs the release workflow and publishes the ZIP and its SHA-256 checksum.
 
 ## Deployment
 

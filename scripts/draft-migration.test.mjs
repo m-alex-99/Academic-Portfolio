@@ -78,6 +78,24 @@ test('upgrades only old WeCall placeholders and preserves customized content', (
   assert.equal(upgraded.wecallLinksUpdated, true);
 });
 
+test('renames known legacy weCall titles without changing custom drafts or links', () => {
+  const original = {
+    profile: { name: 'Custom' },
+    projects: [
+      { slug: 'wecall', title: 'WeCall (v0.6.0)', links: published.links },
+      { slug: 'other', title: 'WeCall', links: published.links },
+    ],
+  };
+  const updated = upgradeProjectDrafts(original, [{ slug: 'wecall', ...published }]);
+  assert.equal(updated.projects[0].title, 'weCall');
+  assert.equal(updated.projects[0].links.product, published.links.product);
+  assert.equal(updated.projects[1], original.projects[1]);
+  assert.equal(original.projects[0].title, 'WeCall (v0.6.0)');
+  assert.equal(upgradeProjectDrafts(updated, [{ slug: 'wecall', ...published }]), updated);
+  const custom = { ...original, projects: [{ ...original.projects[0], title: 'My custom title' }] };
+  assert.equal(upgradeProjectDrafts(custom, [{ slug: 'wecall', ...published }]), custom);
+});
+
 test('does not repeat migration or add a deleted project', () => {
   const migrated = { wecallLinksUpdated: true, projects: [{ slug: 'wecall', links: { product: '[TODO: URL]' } }] };
   assert.equal(upgradeWeCallDraft(migrated, published), migrated);
@@ -129,6 +147,49 @@ test('adds new optional project sections to old drafts without replacing custom 
   };
   assert.equal(upgradeProjectDrafts(custom, published), custom);
 });
+
+test('adds the requested projects once while preserving custom entries and later deletions', () => {
+  const added = ['mymusic', 'mylauncher', 'mycipherwallet'].map((slug) => ({
+    slug, title: slug, links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
+  }));
+  const existing = { slug: 'mymusic', title: 'Custom music', links: added[0].links };
+  const draft = { profile: { name: 'Custom' }, projects: [existing] };
+  const upgraded = upgradeProjectDrafts(draft, added);
+  assert.deepEqual(upgraded.projects.map((project) => project.slug), ['mymusic', 'mylauncher', 'mycipherwallet']);
+  assert.equal(upgraded.projects[0], existing);
+  assert.equal(upgraded.additionalProjectsAdded, true);
+  assert.equal(draft.projects.length, 1);
+  const deleted = { ...upgraded, projects: upgraded.projects.slice(0, 1) };
+  assert.equal(upgradeProjectDrafts(deleted, added), deleted);
+  const customLauncher = { slug: 'mylauncher', title: 'Custom launcher', links: added[1].links };
+  const customized = upgradeProjectDrafts({ projects: [customLauncher] }, added);
+  assert.equal(customized.projects[0].title, 'Custom launcher');
+  assert.equal(customized.projects[0].prominence, 'minor');
+  assert.equal(customLauncher.prominence, undefined);
+});
+
+test('published additions match the fallback project definitions', async () => {
+  const source = await readFile(new URL('../src/data/additionalProjects.ts', import.meta.url), 'utf8');
+  const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
+  const { additionalProjects } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+  const content = JSON.parse(await readFile(new URL('../public/content.json', import.meta.url), 'utf8'));
+  assert.deepEqual(content.projects.filter((project) => additionalProjects.some((item) => item.slug === project.slug)), additionalProjects);
+});
+
+test('groups compact cards after main cards without losing original edit indices', async () => {
+  const source = await readFile(new URL('../src/data/projectGroups.ts', import.meta.url), 'utf8');
+  const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
+  const { groupProjects } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+  const projects = [
+    { slug: 'main-a' }, { slug: 'minor-a', prominence: 'minor' },
+    { slug: 'main-b' }, { slug: 'minor-b', prominence: 'minor' },
+  ];
+  const groups = groupProjects(projects);
+  assert.deepEqual(groups.map((group) => group.map(({ index }) => index)), [[0, 2], [1, 3]]);
+  assert.deepEqual(groups.map((group) => group.map(({ project }) => project.slug)), [['main-a', 'main-b'], ['minor-a', 'minor-b']]);
+  assert.deepEqual(groupProjects([]), [[], []]);
+});
+
 test('removes the retired LTE project from old drafts', () => {
   const published = [{ slug: 'portfolio', links: { code: 'https://example.com', demo: 'https://example.com' } }];
   const draft = {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2026-12-30
+
+- Added the portfolio icon and selectable color themes.
+- Added myMusic, myLauncher and myCipherWallet, with compact cards below the main projects.
+- Limited card technology badges while retaining the complete list on project pages.
+
 ## 0.65.0 — 2026-12-30
 
 - Updated React Router and Mermaid to resolve production advisories, and Vite to resolve the critical development-server advisory.

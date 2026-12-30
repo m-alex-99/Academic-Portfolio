@@ -70,7 +70,7 @@ The template also copies the original repository's data and assets into its sour
 
 1. Registra una OAuth App. Configura su **Homepage URL** y **Authorization callback URL** con la URL base exacta del portfolio, por ejemplo `https://usuario.github.io/repositorio/` (sin `#/admin`). Copia el Client ID y crea un Client Secret.
 2. Despliega `oauth-worker/worker.mjs` como Worker en Cloudflare, por ejemplo desde el panel **Workers & Pages**. Configura las variables `CALLBACK_URL` con la URL base exacta y `GITHUB_CLIENT_ID` con el Client ID. Añade `GITHUB_CLIENT_SECRET` como **secret** del Worker, no como variable pública. Despliega de nuevo y anota su URL HTTPS.
-3. En GitHub, en **Settings > Secrets and variables > Actions > Variables**, configura `VITE_GITHUB_CLIENT_ID` con el Client ID y `VITE_OAUTH_EXCHANGE_URL` con la URL HTTPS del Worker. Ejecuta de nuevo el workflow de Pages. En `#/admin`, pulsa **Continuar con GitHub**, autoriza la app y vuelve al portfolio. La cuenta autorizada debe coincidir con `VITE_OWNER_LOGIN` o con el propietario del repositorio.
+3. En GitHub, en **Settings > Secrets and variables > Actions > Variables**, configura `VITE_GITHUB_CLIENT_ID` con el Client ID, `VITE_OAUTH_EXCHANGE_URL` con la URL HTTPS del Worker y `VITE_OAUTH_CALLBACK_URL` con la misma URL exacta usada en la OAuth App y en `CALLBACK_URL`. Ejecuta de nuevo el workflow de Pages. En `#/admin`, pulsa **Continuar con GitHub**, autoriza la app y vuelve al portfolio. La cuenta autorizada debe coincidir con `VITE_OWNER_LOGIN` o con el propietario del repositorio.
 
 La configuración del Worker solo acepta solicitudes desde el origen de `CALLBACK_URL`. Para pruebas locales necesitas una OAuth App y un Worker configurados para el origen y callback locales; no reutilices una URL de producción. Cada copia debe configurar su propia app y servicio. Las credenciales OAuth son distintas del token de IA. La sesión puede caducar; vuelve a autorizarla. Sin configurar OAuth sigue disponible el acceso manual.
 
@@ -78,6 +78,6 @@ La configuración del Worker solo acepta solicitudes desde el origen de `CALLBAC
 
 1. Set the OAuth app's homepage and callback URL to the exact portfolio base URL, e.g. `https://user.github.io/repository/` (without `#/admin`). Create a client secret.
 2. Configure the Worker with `CALLBACK_URL` (the same exact base URL), `GITHUB_CLIENT_ID`, and `GITHUB_CLIENT_SECRET` as a Worker **secret**. Deploy it and copy its HTTPS URL.
-3. Set GitHub Actions variables `VITE_GITHUB_CLIENT_ID` and `VITE_OAUTH_EXCHANGE_URL` to the client ID and Worker URL, then rerun the Pages workflow. The authorized account must match the configured owner. Each copy needs its own app and Worker.
+3. Set GitHub Actions variables `VITE_GITHUB_CLIENT_ID`, `VITE_OAUTH_EXCHANGE_URL`, and `VITE_OAUTH_CALLBACK_URL` to the client ID, Worker URL, and the exact callback URL used by the OAuth app and Worker, then rerun the Pages workflow. The authorized account must match the configured owner. Each copy needs its own app and Worker.
 
 The Worker accepts only requests from the callback origin. Local testing requires a separate app and Worker configured for the local origin and callback. OAuth tokens can expire; sign in again. Manual token login remains available if OAuth is not configured.

@@ -12,6 +12,7 @@ import EditToolbar, { EditToggle } from './components/EditToolbar';
 import { AddButton, RemoveButton } from './components/Editable';
 import type { Project } from './data/projects';
 import { DataProvider, useContent } from './data/store';
+import { groupProjects } from './data/projectGroups';
 import { LangProvider, useLang } from './i18n';
 import { isTheme, ThemeProvider, useTheme } from './theme';
 import { version } from '../package.json';
@@ -41,57 +42,61 @@ function Home() {
       <ResumeSection />
       <section id="projects" className="scroll-mt-28">
         <SectionTitle>{t.projects}</SectionTitle>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {content.projects.map((p, i) => (
-            <div
-              key={p.slug}
-              draggable={editMode}
-              onDragStart={() => setDragFrom(i)}
-              onDragOver={(e) => {
-                if (editMode && dragFrom !== null) {
-                  e.preventDefault();
-                  setDragOver(i);
-                }
-              }}
-              onDrop={(e) => {
-                e.preventDefault();
-                if (dragFrom !== null) moveItem('projects', dragFrom, i);
-                setDragFrom(null);
-                setDragOver(null);
-              }}
-              onDragEnd={() => {
-                setDragFrom(null);
-                setDragOver(null);
-              }}
-              className={`flex flex-col gap-2 rounded-lg ${editMode ? 'cursor-grab' : ''} ${dragOver === i && dragFrom !== i ? 'ring-2 ring-signal' : ''} ${dragFrom === i ? 'opacity-50' : ''}`}
-            >
-              {editMode ? (
-                <div className="flex items-center gap-2 font-mono text-xs text-signal">
-                  <span>⠿ arrastra para reordenar</span>
-                  <button
-                    type="button"
-                    disabled={i === 0}
-                    onClick={() => moveItem('projects', i, i - 1)}
-                    aria-label={`Mover ${p.title} hacia arriba`}
-                    className="rounded border border-signal/40 px-2 py-0.5 disabled:opacity-40"
-                  >
-                    ↑
-                  </button>
-                  <button
-                    type="button"
-                    disabled={i === content.projects.length - 1}
-                    onClick={() => moveItem('projects', i, i + 1)}
-                    aria-label={`Mover ${p.title} hacia abajo`}
-                    className="rounded border border-signal/40 px-2 py-0.5 disabled:opacity-40"
-                  >
-                    ↓
-                  </button>
+        <div className="space-y-6">
+          {groupProjects(content.projects).map((group, groupIndex) => group.length ? (
+            <div key={groupIndex} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {group.map(({ project: p, index: i }, position) => (
+                <div
+                  key={p.slug}
+                  draggable={editMode}
+                  onDragStart={() => setDragFrom(i)}
+                  onDragOver={(e) => {
+                    if (editMode && dragFrom !== null && group.some(({ index }) => index === dragFrom)) {
+                      e.preventDefault();
+                      setDragOver(i);
+                    }
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    if (dragFrom !== null && group.some(({ index }) => index === dragFrom)) moveItem('projects', dragFrom, i);
+                    setDragFrom(null);
+                    setDragOver(null);
+                  }}
+                  onDragEnd={() => {
+                    setDragFrom(null);
+                    setDragOver(null);
+                  }}
+                  className={`flex flex-col gap-2 rounded-lg ${p.prominence === 'minor' ? 'self-start' : ''} ${editMode ? 'cursor-grab' : ''} ${dragOver === i && dragFrom !== i ? 'ring-2 ring-signal' : ''} ${dragFrom === i ? 'opacity-50' : ''}`}
+                >
+                  {editMode ? (
+                    <div className="flex items-center gap-2 font-mono text-xs text-signal">
+                      <span>⠿ arrastra para reordenar</span>
+                      <button
+                        type="button"
+                        disabled={position === 0}
+                        onClick={() => moveItem('projects', i, group[position - 1].index)}
+                        aria-label={`Mover ${p.title} hacia arriba`}
+                        className="rounded border border-signal/40 px-2 py-0.5 disabled:opacity-40"
+                      >
+                        ↑
+                      </button>
+                      <button
+                        type="button"
+                        disabled={position === group.length - 1}
+                        onClick={() => moveItem('projects', i, group[position + 1].index)}
+                        aria-label={`Mover ${p.title} hacia abajo`}
+                        className="rounded border border-signal/40 px-2 py-0.5 disabled:opacity-40"
+                      >
+                        ↓
+                      </button>
+                    </div>
+                  ) : null}
+                  <ProjectCard project={p} />
+                  <RemoveButton path="projects" index={i} label="Eliminar proyecto" />
                 </div>
-              ) : null}
-              <ProjectCard project={p} />
-              <RemoveButton path="projects" index={i} label="Eliminar proyecto" />
+              ))}
             </div>
-          ))}
+          ) : null)}
         </div>
         <div className="mt-4">
           <AddButton path="projects" item={newProject()} label="proyecto" />
@@ -173,7 +178,6 @@ function SiteHeader({ publication }: { publication: Publication }) {
               <option value="clasic">Clasic</option>
               <option value="dark">{t.themeDark}</option>
               <option value="midnight">Medianoche</option>
-              <option value="violet">Violeta</option>
               <option value="light">Light</option>
             </select>
           </label>

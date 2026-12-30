@@ -1,6 +1,6 @@
 import { createContext, useContext, useLayoutEffect, useState, type ReactNode } from 'react';
 
-export const themes = ['clasic', 'dark', 'midnight', 'violet', 'light'] as const;
+export const themes = ['clasic', 'dark', 'midnight', 'light'] as const;
 export type Theme = (typeof themes)[number];
 const storageKey = 'portfolio.theme.v1';
 

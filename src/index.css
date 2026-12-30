@@ -41,16 +41,6 @@
     --glow: 99 102 241;
     --glow-accent: 168 85 247;
   }
-  :root[data-theme='violet'] {
-    --ink-950: 20 11 34;
-    --ink-900: 35 19 54;
-    --ink-800: 50 30 74;
-    --ink-700: 82 56 109;
-    --signal: 216 180 254;
-    --accent: 147 197 253;
-    --glow: 168 85 247;
-    --glow-accent: 83 145 235;
-  }
   :root[data-theme='light'] {
     --ink-950: 245 248 252;
     --ink-900: 255 255 255;

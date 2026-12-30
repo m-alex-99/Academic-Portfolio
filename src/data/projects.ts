@@ -1,4 +1,5 @@
 import type { Localized } from '../i18n';
+import { additionalProjects } from './additionalProjects';
 
 export interface ArchitectureBlock {
   title: Localized;
@@ -37,6 +38,7 @@ export interface ProjectMedia {
 export interface Project {
   slug: string;
   title: string;
+  prominence?: 'minor';
   /** Path under public/ */
   thumbnail?: string;
   summary: Localized;
@@ -199,4 +201,5 @@ export const projects: Project[] = [
       product: 'https://github.com/m-alex-99/wecall/releases/download/v0.6.0/WeCall-Setup-0.6.0.exe',
     },
   },
+  ...additionalProjects,
 ];

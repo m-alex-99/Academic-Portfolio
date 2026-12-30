@@ -24,7 +24,7 @@ The demo requires Node.js on the user's computer; it does not require npm or an 
 
 Vite · React 18 · TypeScript · Tailwind CSS 3 · `HashRouter` with a relative `base` on GitHub Pages. The website is static; optional GitHub OAuth uses a separate Cloudflare Worker.
 
-The theme selector offers **Clasic** (the default), Oscuro, Medianoche, Violeta and Light, with complementary blue and violet accents. The choice is saved locally in the browser.
+The theme selector offers **Clasic** (the default), Oscuro, Medianoche and Light, with complementary blue and violet accents. The choice is saved locally in the browser.
 
 ## Run locally / Ejecutar en local
 
@@ -54,6 +54,7 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 ## Adding or editing content
 
 - **Add a project:** append an entry to `src/data/projects.ts`; no component changes needed. Use `[TODO: URL]` where a public link is still missing (the button shows as unavailable).
+- **Smaller project cards:** set `prominence` to `minor` on a project to place its compact card below the main projects; the project retains its full detail page. Reordering works within each group.
 - **Edit visually:** sign in at `#/admin`, press the ✎ button, edit, then **Export** to download `content.json`. Put it in `public/content.json` and commit to publish it.
 - **Publish from the editor (admin only):** **Publicar cambios** creates a branch and pull request containing the current `public/content.json`; it never writes directly to the default branch or merges automatically. Review and merge the PR, then wait for GitHub Pages to deploy before sharing the updated site. The local draft remains available, including edits made while publication is running. New image files must be committed separately. Use a fine-grained GitHub token restricted to this repository with **Contents: read and write** and **Pull requests: read and write**. A login-only OAuth token or a token without these permissions still supports local editing, but cannot publish. Pages builds set `VITE_GITHUB_REPOSITORY` automatically; set it to `owner/repo` for local builds or template copies. The sample demo has no Publish button.
 - **Profile location:** edit the locality separately in Spanish and English. Older drafts and imported files retain their original location in both languages until edited.

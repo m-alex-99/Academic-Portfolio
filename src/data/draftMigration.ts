@@ -62,6 +62,10 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
     if (!published) return project;
 
     let next = project;
+    if (project.slug === 'wecall' && ['WeCall', 'WeCall (v0.6.0)', 'weCall (v0.6.0)'].includes(project.title)) {
+      next = { ...next, title: 'weCall' };
+      changed = true;
+    }
     if (project.architectureConnections === undefined && published.architectureConnections !== undefined) {
       next = { ...next, architectureConnections: published.architectureConnections };
       changed = true;

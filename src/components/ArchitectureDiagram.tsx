@@ -1,13 +1,15 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import type { ArchitectureConnection } from '../data/projects';
 import { useLang } from '../i18n';
+import { useTheme } from '../theme';
 import { architectureGraph } from './architectureGraph';
 
 export default function ArchitectureDiagram({ connections }: { connections: ArchitectureConnection[] }) {
   const { lang, t } = useLang();
+  const { theme } = useTheme();
   const id = `architecture-${useId().replace(/:/g, '')}`;
   const graph = useMemo(() => architectureGraph(connections, lang), [connections, lang]);
-  const [result, setResult] = useState<{ graph: string; svg?: string; error?: string } | null>(null);
+  const [result, setResult] = useState<{ graph: string; theme: string; svg?: string; error?: string } | null>(null);
   const incomplete = connections.some((connection) => !connection.from[lang].trim() || !connection.to[lang].trim());
 
   useEffect(() => {
@@ -19,17 +21,19 @@ export default function ArchitectureDiagram({ connections }: { connections: Arch
       try {
         const { default: mermaid } = await import('mermaid');
         if (cancelled) return;
+        const colors = getComputedStyle(document.documentElement);
+        const color = (name: string) => `rgb(${colors.getPropertyValue(name).trim().replace(/\s+/g, ', ')})`;
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'strict',
           theme: 'base',
           themeVariables: {
-            background: '#0b1018',
-            primaryColor: '#15202e',
-            primaryTextColor: '#e2e8f0',
-            primaryBorderColor: '#22d3ee',
-            lineColor: '#22d3ee',
-            edgeLabelBackground: '#0b1018',
+            background: color('--ink-900'),
+            primaryColor: color('--ink-800'),
+            primaryTextColor: color('--text-200'),
+            primaryBorderColor: color('--signal'),
+            lineColor: color('--signal'),
+            edgeLabelBackground: color('--ink-900'),
             fontFamily: 'ui-monospace, monospace',
           },
           flowchart: { htmlLabels: false, useMaxWidth: false, curve: 'basis' },
@@ -40,11 +44,11 @@ export default function ArchitectureDiagram({ connections }: { connections: Arch
         container.setAttribute('aria-hidden', 'true');
         document.body.append(container);
         const { svg } = await mermaid.render(id, source, container);
-        if (!cancelled) setResult({ graph: source, svg });
+        if (!cancelled) setResult({ graph: source, theme, svg });
       } catch (error) {
         if (!cancelled) {
           console.error('Architecture diagram rendering failed', error);
-          setResult({ graph: source, error: error instanceof Error ? error.message : String(error) });
+          setResult({ graph: source, theme, error: error instanceof Error ? error.message : String(error) });
         }
       } finally {
         container?.remove();
@@ -52,9 +56,9 @@ export default function ArchitectureDiagram({ connections }: { connections: Arch
     }
     void render();
     return () => { cancelled = true; };
-  }, [graph, id]);
+  }, [graph, id, theme]);
 
-  const current = result?.graph === graph ? result : null;
+  const current = result?.graph === graph && result.theme === theme ? result : null;
   return (
     <div className="mb-5 space-y-3">
       {incomplete ? <p role="status" className="text-sm text-slate-400">{t.architectureIncomplete}</p> : null}

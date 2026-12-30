@@ -13,6 +13,8 @@ import { AddButton, RemoveButton } from './components/Editable';
 import type { Project } from './data/projects';
 import { DataProvider, useContent } from './data/store';
 import { LangProvider, useLang } from './i18n';
+import { isTheme, ThemeProvider, useTheme } from './theme';
+import { version } from '../package.json';
 
 const newProject = (): Project => {
   const n = Date.now().toString(36);
@@ -122,6 +124,7 @@ interface Publication {
 
 function SiteHeader({ publication }: { publication: Publication }) {
   const { t } = useLang();
+  const { theme, setTheme } = useTheme();
   const { editMode } = useContent();
   const { isAdmin } = useAdmin();
   const canPublish = isAdmin && import.meta.env.VITE_DATASET !== 'sample';
@@ -135,14 +138,15 @@ function SiteHeader({ publication }: { publication: Publication }) {
     <header className="sticky top-0 z-10 border-b border-ink-700 bg-ink-950/80 backdrop-blur">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3 sm:flex-nowrap sm:px-6">
         <Link to="/" className="shrink-0 font-mono text-sm text-slate-200">
-          <span className="text-signal">~/</span>portfolio<span className="animate-pulse text-signal">_</span>
+          <span className="text-accent">~/</span>portfolio<span className="animate-pulse text-signal">_</span>
+          <span className="ml-1 text-xs text-slate-400">v{version.replace(/\.0$/, '')}</span>
         </Link>
         <nav aria-label={t.navigation} className="order-3 flex w-full min-w-0 gap-4 overflow-x-auto font-mono text-xs sm:order-none sm:w-auto sm:flex-1 sm:gap-3 sm:text-sm">
           {nav.filter(({ id }) => id !== 'skills' || editMode).map(({ id, label }) => (
             <Link
               key={id}
               to={{ pathname: '/', hash: `#${id}` }}
-              className="shrink-0 rounded px-1 py-1 text-slate-400 transition hover:text-signal focus-visible:outline focus-visible:outline-1 focus-visible:outline-signal"
+              className="shrink-0 rounded px-1 py-1 text-slate-400 transition hover:text-signal"
             >
               <span className="text-signal">/</span>{t[label]}
             </Link>
@@ -156,6 +160,23 @@ function SiteHeader({ publication }: { publication: Publication }) {
             </button>
           ) : null}
           <EditToggle />
+          <label className="mr-3 flex items-center gap-1 font-mono text-xs text-slate-400">
+            <span className="sr-only">{t.theme}</span>
+            <select
+              aria-label={t.theme}
+              value={theme}
+              onChange={(event) => {
+                if (isTheme(event.target.value)) setTheme(event.target.value);
+              }}
+              className="max-w-28 rounded-md border border-ink-700 bg-ink-900 px-1 py-1 text-slate-200"
+            >
+              <option value="clasic">Clasic</option>
+              <option value="dark">{t.themeDark}</option>
+              <option value="midnight">Medianoche</option>
+              <option value="violet">Violeta</option>
+              <option value="light">Light</option>
+            </select>
+          </label>
           <LanguageToggle />
         </div>
       </div>
@@ -214,11 +235,13 @@ function AppContent() {
 export default function App() {
   return (
     <LangProvider>
+      <ThemeProvider>
       <AdminProvider>
       <DataProvider>
       <AppContent />
       </DataProvider>
       </AdminProvider>
+      </ThemeProvider>
     </LangProvider>
   );
 }

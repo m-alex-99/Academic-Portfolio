@@ -9,7 +9,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       to={`/projects/${project.slug}`}
-      className="group flex flex-1 flex-col overflow-hidden rounded-lg border border-ink-700 bg-ink-900/80 transition hover:-translate-y-0.5 hover:border-signal/60"
+      className="group flex flex-1 flex-col overflow-hidden rounded-lg border border-ink-700 bg-ink-900/80 transition hover:-translate-y-0.5 hover:border-accent/70"
     >
       <div className="relative flex h-40 items-center justify-center overflow-hidden bg-ink-800">
         <span className="font-mono text-sm text-slate-400">&lt;{project.slug} /&gt;</span>

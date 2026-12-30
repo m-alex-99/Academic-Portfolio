@@ -23,7 +23,7 @@ function Timeline({ id, title, path, items }: { id?: string; title: string; path
           const p = `${path}.${idx}`;
           return (
             <li key={idx} className="relative space-y-2 border-l border-ink-700 pl-5">
-              <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-signal shadow-[0_0_10px_#22d3ee]" />
+              <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-signal shadow-[0_0_10px_rgb(var(--signal))]" />
               <Editable path={`${p}.title`} localized as="p" className="block font-semibold text-white" />
               <p className="font-mono text-xs text-slate-400">
                 <Editable path={`${p}.place`} />

@@ -14,7 +14,7 @@ El filtro de admin solo oculta controles en la interfaz: **no es seguridad real*
 
 En el modo de edición puedes editar la localidad del perfil por separado en español e inglés, mantener las habilidades técnicas y blandas, añadir localidades opcionales (ES/EN) a las entradas de experiencia, educación y formación, y gestionar los bloques de arquitectura, sus conexiones y las capturas de cada proyecto. Las localidades aparecen en el CV generado cuando están definidas. Los datos antiguos conservan su localidad original en ambos idiomas hasta que se editen. La sección **Habilidades** solo se muestra en el modo de edición.
 
-Los borradores antiguos se migran al cargarse: se elimina el proyecto LTE retirado, se completan las conexiones y capturas que falten con los datos publicados y se actualizan los enlaces antiguos de WeCall y su tarjeta de instalador. Se conservan el perfil, los textos, enlaces y secciones personalizados existentes. Para las capturas, guarda los archivos bajo `public/`, introduce rutas relativas y añade pies localizados en ambos idiomas.
+Los borradores antiguos se migran al cargarse: se elimina el proyecto LTE retirado, se completan las conexiones y capturas que falten con los datos publicados y se actualizan los enlaces antiguos de weCall y su tarjeta de instalador. Se conservan el perfil, los textos, enlaces y secciones personalizados existentes. Para las capturas, guarda los archivos bajo `public/`, introduce rutas relativas y añade pies localizados en ambos idiomas.
 
 **Pruebas y publicación:** ejecuta las pruebas, el build y el empaquetado de demo antes de publicar:
 
@@ -44,7 +44,7 @@ The admin gate only hides UI controls: **it is not real security**. Edits are sa
 
 In edit mode, you can edit the profile location separately in Spanish and English, maintain technical and soft skills, add optional localized (ES/EN) locations to experience, education and training entries, and manage each project's architecture blocks, connections and screenshots. Locations appear in the generated CV when set. Older data retains its original profile location in both languages until edited. The **Skills** section is shown only in edit mode.
 
-Older drafts are migrated when loaded: the retired LTE project is removed, missing architecture connections and screenshots are filled from published content, and legacy WeCall links and its installer card are updated. Existing custom profile data, text, links and sections are preserved. For screenshots, put image files under `public/`, enter relative paths and add captions in both languages.
+Older drafts are migrated when loaded: the retired LTE project is removed, missing architecture connections and screenshots are filled from published content, and legacy weCall links and its installer card are updated. Existing custom profile data, text, links and sections are preserved. For screenshots, put image files under `public/`, enter relative paths and add captions in both languages.
 
 **Tests and publishing:** run the tests, build and demo packaging before publishing:
 

@@ -9,6 +9,8 @@ export interface Localized {
 
 const ui = {
   es: {
+    theme: 'Tema',
+    themeDark: 'Oscuro',
     navigation: 'Acceso rápido a secciones',
     navProfile: 'perfil',
     navExperience: 'experiencia & formación',
@@ -48,6 +50,8 @@ const ui = {
     viewProject: 'Ver proyecto',
   },
   en: {
+    theme: 'Theme',
+    themeDark: 'Dark',
     navigation: 'Section shortcuts',
     navProfile: 'profile',
     navExperience: 'experience & education',

@@ -78,6 +78,24 @@ test('upgrades only old WeCall placeholders and preserves customized content', (
   assert.equal(upgraded.wecallLinksUpdated, true);
 });
 
+test('renames known legacy weCall titles without changing custom drafts or links', () => {
+  const original = {
+    profile: { name: 'Custom' },
+    projects: [
+      { slug: 'wecall', title: 'WeCall (v0.6.0)', links: published.links },
+      { slug: 'other', title: 'WeCall', links: published.links },
+    ],
+  };
+  const updated = upgradeProjectDrafts(original, [{ slug: 'wecall', ...published }]);
+  assert.equal(updated.projects[0].title, 'weCall');
+  assert.equal(updated.projects[0].links.product, published.links.product);
+  assert.equal(updated.projects[1], original.projects[1]);
+  assert.equal(original.projects[0].title, 'WeCall (v0.6.0)');
+  assert.equal(upgradeProjectDrafts(updated, [{ slug: 'wecall', ...published }]), updated);
+  const custom = { ...original, projects: [{ ...original.projects[0], title: 'My custom title' }] };
+  assert.equal(upgradeProjectDrafts(custom, [{ slug: 'wecall', ...published }]), custom);
+});
+
 test('does not repeat migration or add a deleted project', () => {
   const migrated = { wecallLinksUpdated: true, projects: [{ slug: 'wecall', links: { product: '[TODO: URL]' } }] };
   assert.equal(upgradeWeCallDraft(migrated, published), migrated);

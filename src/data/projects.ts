@@ -117,7 +117,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'wecall',
-    title: 'WeCall (v0.6.0)',
+    title: 'weCall',
     summary: {
       es: 'Migración de mi TFG de Java 8 a una arquitectura React 19, TypeScript y Tauri 2 para videollamadas, pizarra colaborativa y chat.',
       en: 'Migration of my bachelor’s thesis from Java 8 to a React 19, TypeScript and Tauri 2 architecture for video calls, collaborative whiteboarding and chat.',
@@ -127,7 +127,7 @@ export const projects: Project[] = [
       en: 'The migration from Java 8 uses React 19 and TypeScript for the interface, Tauri 2 for the desktop application and Fastify 5 as the backend. Calls and multimedia connections use WebRTC and LiveKit; collaborative whiteboarding is powered by Yjs. Security includes scrypt, hashed session tokens, parameterized SQL and zod validation; Vitest provides automated testing. The application supports accounts, contacts, private chat and direct calls, as well as group rooms with audio, video, a whiteboard, chat, nicknames and member management. Current status: functional prototype in the verification phase for calls between teams, A/V devices and clean installation; the Windows installer is unsigned.',
     },
     media: {
-      title: { es: 'WeCall original (TFG)', en: 'Original WeCall (B.Sc. thesis)' },
+      title: { es: 'weCall original (TFG)', en: 'Original weCall (B.Sc. thesis)' },
       video: 'media/wecall-tfg-demo.mp4',
       documents: [
         {

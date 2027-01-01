@@ -19,7 +19,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             key={project.thumbnail}
             src={assetUrl(project.thumbnail)}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain"
             onError={(e) => (e.currentTarget.style.display = 'none')}
           />
         ) : null}

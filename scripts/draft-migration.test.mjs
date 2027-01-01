@@ -210,11 +210,12 @@ test('removes retired projects from old drafts without changing custom entries',
   assert.deepEqual(draft.projects.map((project) => project.slug), ['lte-analysis', 'portfolio', 'mylauncher', 'custom-project']);
 });
 
-test('publishes exactly the five requested apps with installers pending and migrates legacy downloads once', async () => {
+test('publishes five apps and migrates the legacy weCall download once', async () => {
   const content = JSON.parse(await readFile(new URL('../public/content.json', import.meta.url), 'utf8'));
   assert.deepEqual(content.projects.map(({ title }) => title), ['weCall', 'myMusic', 'weParty', 'myCipherWallet', 'myFTP']);
   assert.deepEqual(content.projects.map(({ category }) => category), ['leisure', 'leisure', 'leisure', 'utilities', 'utilities']);
-  assert.ok(content.projects.every((project) => !project.links.product));
+  assert.ok(content.projects[0].links.product.includes('/releases/tag/v1.0.0'));
+  assert.ok(content.projects.slice(1).every((project) => !project.links.product));
   const legacyInstaller = {
     title: { es: 'Instalador para Windows', en: 'Windows installer' },
     description: {
@@ -228,10 +229,14 @@ test('publishes exactly the five requested apps with installers pending and migr
     links: { ...weCall.links, product: 'https://github.com/m-alex-99/wecall/releases/download/v0.6.0/WeCall-Setup-0.6.0.exe' },
   }] };
   const upgraded = upgradeProjectDrafts(draft, content.projects);
-  assert.equal(upgraded.projects[0].links.product, undefined);
+  assert.equal(upgraded.projects[0].links.product, weCall.links.product);
   assert.deepEqual(upgraded.projects[0].architecture, weCall.architecture);
   assert.equal(upgraded.projects[0].category, 'leisure');
   assert.equal(upgradeProjectDrafts(upgraded, content.projects), upgraded);
+  const noRelease = content.projects.map((project) => project.slug === 'wecall'
+    ? { ...project, links: { ...project.links, product: undefined } }
+    : project);
+  assert.equal(upgradeProjectDrafts(draft, noRelease).projects[0].links.product, undefined);
   const later = { ...upgraded, projects: [upgraded.projects[4], upgraded.projects[1]] };
   assert.equal(upgradeProjectDrafts(later, content.projects), later);
   const custom = { ...draft, projects: [{

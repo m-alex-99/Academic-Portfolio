@@ -253,12 +253,12 @@
       "category": "leisure",
       "thumbnail": "media/wecall-login.png",
       "summary": {
-        "es": "Espacio virtual para colaborar por voz, vídeo y gráficamente. Nació como mi TFG y se reconstruye con vibe coding.",
-        "en": "A virtual space to collaborate by voice, video and graphics. Born as my thesis, rebuilt with vibe coding."
+        "es": "Aplicación para Windows y Android de llamadas, chat y pizarra colaborativa, nacida de mi TFG.",
+        "en": "A Windows and Android application for calls, chat and collaborative whiteboarding, based on my thesis."
       },
       "description": {
-        "es": "weCall nació como mi TFG, con un enfoque académico: una aplicación de videotelefonía IP con señalización SIP/SDP y audio y vídeo sobre RTP/RTCP. Al apoyarse en librerías antiguas, resultaba difícil de probar en entornos modernos por problemas de compatibilidad. Por eso planteé esta nueva versión, que sigue la filosofía del vibe coding: programo agentes, planes y skills para refactorizar weCall hasta convertirlo en una aplicación moderna, manteniendo la idea original de crear un espacio virtual donde un grupo de usuarios pueda colaborar por voz, vídeo y de forma gráfica.",
-        "en": "weCall started as my B.Sc. thesis project, with an academic focus: an IP videotelephony application with SIP/SDP signaling and audio/video over RTP/RTCP. Because it relied on outdated libraries, it was hard to run in modern environments due to compatibility issues. That is why I started this new version, following the modern philosophy of vibe coding: I build agents, plans and skills to refactor weCall into a modern application, while keeping the original idea of creating a virtual space where a group of users can collaborate by voice, video and graphically."
+        "es": "weCall moderniza mi TFG de videotelefonía con React, TypeScript, Tauri y Fastify. Incluye cuentas, contactos, chat y llamadas privadas, además de salas de grupo con audio, vídeo, pizarra compartida y gestión de miembros. La versión 1.0.0 dispone de instalador para Windows y APK para Android; el repositorio y las descargas son privados y requieren acceso autorizado. El instalador de Windows no está firmado. Android necesita un servidor HTTPS de weCall. Siguen pendientes las pruebas de instalación limpia, llamadas reales entre varios participantes y acceso real con Google.",
+        "en": "weCall modernizes my video-telephony thesis with React, TypeScript, Tauri and Fastify. It includes accounts, contacts, private chat and calls, plus group rooms with audio, video, a shared whiteboard and member management. Version 1.0.0 has a Windows installer and Android APK; the repository and downloads are private and require authorized access. The Windows installer is unsigned. Android requires an HTTPS weCall host. Clean-machine installation, real multi-participant calls and real Google sign-in remain untested."
       },
       "media": {
         "title": {
@@ -291,26 +291,34 @@
         }
       ],
       "tech": [
-        "WebSockets",
-        "SIP/SDP",
-        "RTP/RTCP",
-        "AI Agents"
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tauri 2",
+        "WebRTC",
+        "LiveKit",
+        "Fastify 5",
+        "zod",
+        "Yjs",
+        "SQLite",
+        "Vitest"
       ],
       "architecture": [
         {
           "title": {
-            "es": "Distribución prevista",
-            "en": "Planned distribution"
+            "es": "Distribución 1.0",
+            "en": "Version 1.0 distribution"
           },
           "description": {
-            "es": "El instalador y las instrucciones de instalación se añadirán cuando se complete la v1.0.",
-            "en": "The installer and installation instructions will be added once v1.0 is complete."
+            "es": "Descarga la versión 1.0.0 desde GitHub y ejecuta el instalador en Windows; no está firmado. En Android, instala el APK y conecta con un servidor HTTPS de weCall. Las descargas y la guía completa requieren acceso al repositorio privado.",
+            "en": "Download version 1.0.0 from GitHub and run the Windows installer; it is unsigned. On Android, install the APK and connect to an HTTPS weCall host. Downloads and the full guide require access to the private repository."
           }
         }
       ],
       "links": {
         "code": "https://github.com/m-alex-99/wecall",
-        "demo": "https://github.com/m-alex-99/wecall#getting-started"
+        "demo": "https://github.com/m-alex-99/wecall#getting-started",
+        "product": "https://github.com/m-alex-99/weCall/releases/tag/v1.0.0"
       },
       "architectureConnections": [
         {
@@ -374,8 +382,8 @@
         {
           "path": "media/wecall-login.png",
           "caption": {
-            "es": "Login · Inicio de sesión",
-            "en": "Login · Sign-in screen"
+            "es": "Inicio de sesión · cliente Windows 1.0.0",
+            "en": "Sign-in screen · Windows 1.0.0 client"
           }
         },
         {
@@ -405,13 +413,14 @@
       "slug": "mymusic",
       "title": "myMusic",
       "category": "leisure",
+      "thumbnail": "media/mymusic-login.png",
       "summary": {
         "es": "Reproductor de música local para Android y Windows, diseñado para funcionar sin conexión.",
         "en": "An offline-first local music player for Android and Windows."
       },
       "description": {
-        "es": "Aplicación para explorar y reproducir una biblioteca musical local, con álbumes personalizados, búsqueda y perfiles locales. Disponible para Android y Windows.",
-        "en": "An application for browsing and playing a local music library, with custom albums, search and local profiles. Available for Android and Windows."
+        "es": "Reproductor offline-first para Android y Windows con perfiles locales, búsqueda, historial, álbumes personalizados y reproducción de archivos locales. Las funciones de búsqueda y descarga de Internet Archive requieren conexión; Windows también consulta MusicBrainz. El acceso con Google requiere configuración adicional. Las cuentas separan preferencias, pero no cifran la música ni constituyen una barrera de seguridad. Las versiones publicadas son 0.7 para Windows y 0.65.1 para Android; el código Android incluye cambios posteriores. El repositorio es privado y requiere acceso autorizado.",
+        "en": "An offline-first player for Android and Windows with local profiles, search, history, custom albums and local file playback. Internet Archive search and downloads require a connection; Windows also queries MusicBrainz. Google sign-in requires additional configuration. Accounts separate preferences but do not encrypt music or provide a security boundary. Published versions are 0.7 for Windows and 0.65.1 for Android; the Android source includes later changes. The repository is private and requires authorized access."
       },
       "objectives": [
         { "es": "Organizar y reproducir música local sin depender de una conexión.", "en": "Organize and play local music without relying on a connection." },
@@ -419,7 +428,10 @@
       ],
       "tech": ["Kotlin", "Jetpack Compose", "Media3", ".NET", "WPF"],
       "architecture": [],
-      "links": { "code": "[TODO: URL]", "demo": "[TODO: URL]" }
+      "showcase": [
+        { "path": "media/mymusic-login.png", "caption": { "es": "Inicio de sesión · Windows 0.7", "en": "Sign-in screen · Windows 0.7" } }
+      ],
+      "links": { "code": "https://github.com/m-alex-99/myMusic", "demo": "[TODO: URL]" }
     },
     {
       "slug": "weparty",
@@ -449,15 +461,15 @@
         "en": "A personal wallet for encrypted documents and cards on Android."
       },
       "description": {
-        "es": "Aplicación Android offline-first para guardar tarjetas y documentos personales en una cartera cifrada, con acceso protegido y copias de seguridad. Nombre provisional: myCipherWallet; alternativa: myWallet.",
-        "en": "An offline-first Android application for storing personal cards and documents in an encrypted wallet, with protected access and backups. Provisional name: myCipherWallet; alternative: myWallet."
+        "es": "Cartera Android offline-first para tarjetas y documentos PDF, con bóveda cifrada, acceso mediante bloqueo del dispositivo o biometría fuerte y copias cifradas de recuperación. El código disponible corresponde a la versión 0.7; existe un APK de prueba 0.8 cuyo código no está incluido en el repositorio. La aplicación no cuenta con auditoría independiente. La protección de pantalla impide capturas. El repositorio es privado. Nombre provisional: myCipherWallet; alternativa: myWallet.",
+        "en": "An offline-first Android wallet for cards and PDF documents, with an encrypted vault, device-lock or strong biometric authentication and encrypted recovery backups. The available source is version 0.7; a test 0.8 APK exists but its source is not in the repository. The application has not had an independent audit. Screen protection prevents screenshots. The repository is private. Provisional name: myCipherWallet; alternative: myWallet."
       },
       "objectives": [
         { "es": "Mantener documentos personales accesibles sin conexión.", "en": "Keep personal documents accessible offline." }
       ],
       "tech": ["Android", "Kotlin"],
       "architecture": [],
-      "links": { "code": "https://github.com/m-alex-99/myCipherWallet", "demo": "[TODO: URL]" }
+      "links": { "code": "https://github.com/m-alex-99/myWallet", "demo": "[TODO: URL]" }
     },
     {
       "slug": "myftp",

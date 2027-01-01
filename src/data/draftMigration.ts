@@ -75,10 +75,13 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
     if (!upgraded.projectCatalogUpdated && project.slug === 'wecall') {
       if (next.links.product === 'https://github.com/m-alex-99/wecall/releases/download/v0.6.0/WeCall-Setup-0.6.0.exe') {
         const { product: _product, ...links } = next.links;
-        next = { ...next, links };
+        const replacement = published.links.product;
+        next = { ...next, links: replacement && replacement !== '[TODO: URL]' ? { ...links, product: replacement } : links };
         changed = true;
       }
-      const distribution = published.architecture?.find((block) => block.title.en === 'Planned distribution');
+      const distribution = published.architecture?.find((block) =>
+        block.title.en === 'Planned distribution' || block.title.en === 'Version 1.0 distribution',
+      );
       const isLegacyInstaller = (block: ArchitectureBlock) =>
         block.title.en === 'Windows installer' &&
         block.title.es === 'Instalador para Windows' &&

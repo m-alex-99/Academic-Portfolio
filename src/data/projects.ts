@@ -59,13 +59,14 @@ export const projects: Project[] = [
     slug: 'wecall',
     title: 'weCall',
     category: 'leisure',
+    thumbnail: 'media/wecall-login.png',
     summary: {
-      es: 'Migración de mi TFG de Java 8 a una arquitectura React 19, TypeScript y Tauri 2 para videollamadas, pizarra colaborativa y chat.',
-      en: 'Migration of my bachelor’s thesis from Java 8 to a React 19, TypeScript and Tauri 2 architecture for video calls, collaborative whiteboarding and chat.',
+      es: 'Aplicación para Windows y Android de llamadas, chat y pizarra colaborativa, nacida de mi TFG.',
+      en: 'A Windows and Android application for calls, chat and collaborative whiteboarding, based on my thesis.',
     },
     description: {
-      es: 'La migración desde Java 8 adopta React 19 y TypeScript en la interfaz, Tauri 2 como aplicación de escritorio y Fastify 5 como backend. Las llamadas y conexiones multimedia usan WebRTC y LiveKit; la colaboración de la pizarra se apoya en Yjs. La seguridad incluye scrypt, tokens de sesión hasheados, SQL parametrizado y validación con zod; Vitest cubre las pruebas automatizadas. La aplicación mantiene cuentas, contactos, chat privado y llamadas directas, además de salas de grupo con audio, vídeo, pizarra, chat, apodos y gestión de miembros. Estado actual: prototipo funcional en fase de verificación de llamadas entre equipos, dispositivos A/V e instalación limpia. El instalador se añadirá cuando se complete la v1.0.',
-      en: 'The migration from Java 8 uses React 19 and TypeScript for the interface, Tauri 2 for the desktop application and Fastify 5 as the backend. Calls and multimedia connections use WebRTC and LiveKit; collaborative whiteboarding is powered by Yjs. Security includes scrypt, hashed session tokens, parameterized SQL and zod validation; Vitest provides automated testing. The application supports accounts, contacts, private chat and direct calls, as well as group rooms with audio, video, a whiteboard, chat, nicknames and member management. Current status: functional prototype in the verification phase for calls between teams, A/V devices and clean installation. The installer will be added once v1.0 is complete.',
+      es: 'weCall moderniza mi TFG de videotelefonía con React, TypeScript, Tauri y Fastify. Incluye cuentas, contactos, chat y llamadas privadas, además de salas de grupo con audio, vídeo, pizarra compartida y gestión de miembros. La versión 1.0.0 dispone de instalador para Windows y APK para Android; el repositorio y las descargas son privados y requieren acceso autorizado. El instalador de Windows no está firmado. Android necesita un servidor HTTPS de weCall. Siguen pendientes las pruebas de instalación limpia, llamadas reales entre varios participantes y acceso real con Google.',
+      en: 'weCall modernizes my video-telephony thesis with React, TypeScript, Tauri and Fastify. It includes accounts, contacts, private chat and calls, plus group rooms with audio, video, a shared whiteboard and member management. Version 1.0.0 has a Windows installer and Android APK; the repository and downloads are private and require authorized access. The Windows installer is unsigned. Android requires an HTTPS weCall host. Clean-machine installation, real multi-participant calls and real Google sign-in remain untested.',
     },
     media: {
       title: { es: 'weCall original (TFG)', en: 'Original weCall (B.Sc. thesis)' },
@@ -93,7 +94,7 @@ export const projects: Project[] = [
     ],
     tech: ['React 19', 'TypeScript', 'Vite', 'Tauri 2', 'WebRTC', 'LiveKit', 'Fastify 5', 'zod', 'Yjs', 'SQLite', 'Vitest', 'npm workspaces'],
     showcase: [
-      { path: 'media/wecall-login.png', caption: { es: 'Login · Inicio de sesión', en: 'Login · Sign-in screen' } },
+      { path: 'media/wecall-login.png', caption: { es: 'Inicio de sesión · cliente Windows 1.0.0', en: 'Sign-in screen · Windows 1.0.0 client' } },
       { path: 'media/wecall-home.png', caption: { es: 'Home · Inicio con datos de demostración', en: 'Home · Dashboard with demo data' } },
       { path: 'media/wecall-people.png', caption: { es: 'Personas · Contactos y chat privado con datos de demostración', en: 'People · Contacts and private chat with demo data' } },
       { path: 'media/wecall-profile.png', caption: { es: 'Perfil · Preferencias y dispositivos con una cuenta de demostración', en: 'Profile · Preferences and devices with a demo account' } },
@@ -127,16 +128,17 @@ export const projects: Project[] = [
         },
       },
       {
-        title: { es: 'Distribución prevista', en: 'Planned distribution' },
+        title: { es: 'Distribución 1.0', en: 'Version 1.0 distribution' },
         description: {
-          es: 'El instalador y las instrucciones de instalación se añadirán cuando se complete la v1.0.',
-          en: 'The installer and installation instructions will be added once v1.0 is complete.',
+          es: 'Descarga la versión 1.0.0 desde GitHub y ejecuta el instalador en Windows; no está firmado. En Android, instala el APK y conecta con un servidor HTTPS de weCall. Las descargas y la guía completa requieren acceso al repositorio privado.',
+          en: 'Download version 1.0.0 from GitHub and run the Windows installer; it is unsigned. On Android, install the APK and connect to an HTTPS weCall host. Downloads and the full guide require access to the private repository.',
         },
       },
     ],
     links: {
       code: 'https://github.com/m-alex-99/wecall',
       demo: 'https://github.com/m-alex-99/wecall#getting-started',
+      product: 'https://github.com/m-alex-99/weCall/releases/tag/v1.0.0',
     },
   },
   ...additionalProjects,

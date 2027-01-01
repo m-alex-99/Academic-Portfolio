@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Updated weCall, myMusic and myCipherWallet descriptions against their current source documentation; linked the private weCall 1.0.0 release and documented access and testing limitations.
+- Updated the weCall and myMusic cover images to their Windows sign-in interfaces and fit screenshots within project cards.
 - Replaced the showcased Portfolio/myLauncher entries with the five-app catalog: weCall, myMusic, weParty, myCipherWallet (provisional name) and myFTP, grouped by leisure/community and utilities.
 - Deferred installers until each app completes v1.0, including migration of the known older weCall download.
 - Added a visible admin entry and explicit login errors without deleting saved sessions on transient failures.

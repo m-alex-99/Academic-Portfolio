@@ -120,6 +120,7 @@ test('renders the selected thumbnail on the summary card', async () => {
   const preview = tree.props.children[0].props.children[1];
   assert.equal(preview.props.src, 'assets/one.png');
   assert.equal(preview.key, 'one.png');
+  assert.match(preview.props.className, /\bobject-contain\b/);
   project.thumbnail = '';
   assert.equal(exports.default({ project }).props.children[0].props.children[1], null);
 });

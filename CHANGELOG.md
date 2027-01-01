@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Updated the myMusic Windows sign-in screenshot and made project covers fill their cards.
 - Added the Windows sign-in screen of weParty 0.1.0 in development and the main screen of the myFTP Windows debug prototype; documented their current limitations.
 - Updated weCall, myMusic and myCipherWallet descriptions against their current source documentation; linked the private weCall 1.0.0 release and documented access and testing limitations.
 - Updated the weCall and myMusic cover images to their Windows sign-in interfaces and fit screenshots within project cards.

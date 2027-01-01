@@ -35,8 +35,8 @@ export const additionalProjects: Project[] = [
       en: 'A leisure, community and entertainment project.',
     },
     description: {
-      es: 'Aplicación orientada al ocio y la comunidad. La versión 0.1.0 para Windows está en desarrollo y permite entrar como invitado; el inicio de sesión compartido con usuario o Google todavía no está disponible. Los demás detalles están pendientes de documentar; el instalador se añadirá cuando se complete la v1.0.',
-      en: 'An application focused on leisure and community. Windows version 0.1.0 is in development and supports guest access; shared username and Google sign-in are not yet available. Other details are yet to be documented; the installer will be added once v1.0 is complete.',
+      es: 'Aplicación orientada al ocio y la comunidad. La versión 0.5.0 de prueba para Windows permite entrar como invitado o crear una cuenta local, válida solo en ese dispositivo y sin recuperación de contraseña. Google todavía no está disponible. Los demás detalles están pendientes de documentar; el instalador se añadirá al portfolio cuando se complete la v1.0.',
+      en: 'An application focused on leisure and community. Windows test version 0.5.0 supports guest access or creating a local account, valid only on that device and without password recovery. Google sign-in is not yet available. Other details are yet to be documented; the installer will be added to the portfolio once v1.0 is complete.',
     },
     objectives: [
       { es: 'Crear una experiencia de ocio y entretenimiento en comunidad.', en: 'Create a community leisure and entertainment experience.' },
@@ -44,7 +44,7 @@ export const additionalProjects: Project[] = [
     tech: [],
     architecture: [],
     showcase: [
-      { path: 'media/weparty-login.png', caption: { es: 'Pantalla de acceso · Windows 0.1.0 · cambios locales en desarrollo', en: 'Sign-in screen · Windows 0.1.0 · local development changes' } },
+      { path: 'media/weparty-login.png', caption: { es: 'Pantalla de acceso · Windows 0.5.0 · versión de prueba', en: 'Sign-in screen · Windows 0.5.0 · test release' } },
     ],
     links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
   },

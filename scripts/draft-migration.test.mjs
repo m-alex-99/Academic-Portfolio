@@ -215,7 +215,7 @@ test('publishes five apps and migrates the legacy weCall download once', async (
   assert.deepEqual(content.projects.map(({ title }) => title), ['weCall', 'myMusic', 'weParty', 'myCipherWallet', 'myFTP']);
   assert.deepEqual(content.projects.map(({ category }) => category), ['leisure', 'leisure', 'leisure', 'utilities', 'utilities']);
   assert.ok(content.projects[0].links.product.includes('/releases/tag/v1.0.0'));
-  assert.ok(content.projects.slice(1).every((project) => !project.links.product));
+  assert.deepEqual(content.projects.filter(({ links }) => links.product).map(({ title }) => title), ['weCall', 'myFTP']);
   const legacyInstaller = {
     title: { es: 'Instalador para Windows', en: 'Windows installer' },
     description: {

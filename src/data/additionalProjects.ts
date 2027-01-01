@@ -71,21 +71,36 @@ export const additionalProjects: Project[] = [
     slug: 'myftp',
     title: 'myFTP',
     category: 'utilities',
-    thumbnail: 'media/myftp-main.png',
+    thumbnail: 'media/myftp-1.0.png',
     summary: {
-      es: 'Herramienta experimental para enviar y recibir archivos.',
-      en: 'An experimental tool for sending and receiving files.',
+      es: 'Envío de archivos y carpetas entre Windows y Android por la red local, sin nube ni cuentas.',
+      en: 'Send files and folders between Windows and Android over the local network, with no cloud or accounts.',
     },
     description: {
-      es: 'Prototipo de utilidad para transferencias manuales de archivos, con una interfaz Windows desarrollada en .NET MAUI. La pantalla corresponde a una compilación de depuración y la transferencia es experimental; no es una versión de producción. El instalador se añadirá cuando se complete la v1.0.',
-      en: 'A utility prototype for manual file transfers, with a Windows interface built in .NET MAUI. The screen is from a debug build and transfers are experimental; it is not a production release. The installer will be added once v1.0 is complete.',
+      es: 'myFTP 1.0.0 envía fotos, vídeos, música, documentos y carpetas completas entre Windows y Android por la red local, cifrados con TLS y verificados con SHA-256. Encuentra los equipos automáticamente, por QR o por dirección, y pide desbloquear el dispositivo antes de guardar lo recibido. No usa el protocolo FTP clásico. No hay emparejamiento ni autenticación del otro equipo, así que está pensada para redes de confianza. Las copias de seguridad son experimentales, los envíos cortados no se reanudan y la conexión por cable USB no se ha probado con un cable real.',
+      en: 'myFTP 1.0.0 sends photos, videos, music, documents and whole folders between Windows and Android over the local network, encrypted with TLS and verified with SHA-256. It finds devices automatically, by QR code or by address, and asks to unlock the device before saving what arrives. It does not use the classic FTP protocol. There is no pairing or authentication of the other device, so it is meant for trusted networks. Backups are experimental, interrupted transfers do not resume and the USB cable path has not been tested with a real cable.',
     },
-    objectives: [],
-    tech: ['.NET MAUI'],
-    architecture: [],
-    showcase: [
-      { path: 'media/myftp-main.png', caption: { es: 'Pantalla principal · prototipo Windows', en: 'Main screen · Windows prototype' } },
+    objectives: [
+      { es: 'Pasar archivos entre el PC y el móvil sin nube, cuentas ni anuncios.', en: 'Move files between PC and phone with no cloud, accounts or ads.' },
+      { es: 'Entregar cada envío completo y verificado, sin sobrescribir archivos.', en: 'Deliver each transfer complete and verified, without overwriting files.' },
     ],
-    links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
+    tech: ['C#', '.NET MAUI', 'TLS', 'Inno Setup'],
+    architecture: [
+      {
+        title: { es: 'Distribución 1.0', en: 'Version 1.0 distribution' },
+        description: {
+          es: 'Instala la versión 1.0.0 en los dos equipos desde GitHub. Windows 10 (1809) o posterior de 64 bits: ejecuta el instalador; no está firmado y no requiere permisos de administrador. Android 7.0 o posterior: instala el APK.',
+          en: 'Install version 1.0.0 on both devices from GitHub. Windows 10 (1809) or later, 64-bit: run the installer; it is unsigned and needs no administrator rights. Android 7.0 or later: install the APK.',
+        },
+      },
+    ],
+    showcase: [
+      { path: 'media/myftp-1.0.png', caption: { es: 'Pantalla principal · Windows 1.0.0', en: 'Main screen · Windows 1.0.0' } },
+    ],
+    links: {
+      code: 'https://github.com/m-alex-99/myFTP-app',
+      demo: '[TODO: URL]',
+      product: 'https://github.com/m-alex-99/myFTP-app/releases/tag/v1.0.0',
+    },
   },
 ];

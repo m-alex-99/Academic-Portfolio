@@ -98,6 +98,10 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
       next = { ...next, title: 'weCall' };
       changed = true;
     }
+    if (project.slug === 'mycipherwallet' && project.title === 'myCipherWallet' && published.title === 'myWallet') {
+      next = { ...next, title: 'myWallet' };
+      changed = true;
+    }
     if (project.architectureConnections === undefined && published.architectureConnections !== undefined) {
       next = { ...next, architectureConnections: published.architectureConnections };
       changed = true;

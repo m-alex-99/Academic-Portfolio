@@ -55,6 +55,11 @@ test('AI requests use a 60-second deadline and prevent duplicate jobs before the
   const result = render(async (_, options) => {
     calls += 1;
     assert.equal(options.signal, result.deadline.signal);
+    const systemMessage = JSON.parse(options.body).messages[0];
+    assert.equal(systemMessage.role, 'system');
+    assert.match(systemMessage.content, /brief explanation in Spanish/);
+    assert.match(systemMessage.content, /"technical".*"soft"/s);
+    assert.match(systemMessage.content, /Current offer:\n\(still empty\)/);
     return { ok: true, json: () => body };
   });
   const first = result.send();

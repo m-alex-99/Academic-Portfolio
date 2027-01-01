@@ -61,10 +61,10 @@ export async function publishContent(content: Content, token: string, repository
       branch,
     });
     const pr = object(await request(`${root}/pulls`, token, 'POST', {
-      title: 'Actualizar contenido del portfolio',
+      title: 'Update portfolio content',
       head: branch,
       base,
-      body: 'Contenido enviado desde el editor del portfolio. Revisar los cambios de `public/content.json` antes de fusionar. La web pública se actualizará cuando termine el despliegue tras la fusión.',
+      body: 'Content submitted from the portfolio editor. Review the changes to `public/content.json` before merging. The public website will update after the post-merge deployment completes.',
     }));
     const url = text(pr.html_url);
     if (!new RegExp(`^https://github\\.com/${repository.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/pull/\\d+$`, 'i').test(url)) {

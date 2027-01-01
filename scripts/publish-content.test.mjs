@@ -38,6 +38,8 @@ test('creates a branch, commits UTF-8 content and opens a PR without changing ma
   assert.deepEqual(JSON.parse(Buffer.from(calls[4].body.content, 'base64').toString('utf8')), content);
   assert.equal(calls[5].body.base, 'main');
   assert.equal(calls[5].body.head, calls[4].body.branch);
+  assert.equal(calls[5].body.title, 'Update portfolio content');
+  assert.match(calls[5].body.body, /Review the changes to `public\/content\.json` before merging/);
   assert.ok(calls.every((call) => call.headers.Authorization === 'Bearer test-token'));
   assert.equal(calls.length, 6);
 });

@@ -73,19 +73,19 @@ const loadSettings = (): AiSettings => {
   }
 };
 
-const SYSTEM = `Eres un asistente que personaliza el CV de una persona para una oferta de empleo.
-Recibirás su perfil en JSON y, en el chat, descripciones de puestos.
-Reglas:
-- Propón SOLO habilidades técnicas o blandas que estén respaldadas por su formación, experiencia, proyectos o habilidades actuales. No inventes experiencia ni tecnologías que no domine.
-- No repitas habilidades que ya existen.
-- Primero identifica las habilidades que pide la oferta y clasifícalas: (a) ya las tiene → no las añadas; (b) no las tiene pero hay evidencia clara en su formación, experiencia o proyectos que justifica añadirlas → ponlas en "technical"/"soft"; (c) no están respaldadas por su perfil → NO las añadas y lístalas en "unsupported". Rechaza también cualquier habilidad absurda o ajena al ámbito profesional.
-- Si la oferta pide algo que no encaja con su perfil, dilo con honestidad en "reply".
-- Mantienes una "oferta" (descripción del puesto) que vas perfeccionando: cada mensaje del usuario puede aportar texto nuevo de la oferta o instrucciones. Devuelve en "offer" la versión mejorada y completa: concisa, estructurada, con responsabilidades y requisitos clave, integrando lo anterior sin perder datos.
-- "technical" y "soft" deben ser el conjunto COMPLETO de habilidades a añadir para esta oferta (acumulado), no solo las novedades del último mensaje.
-- Responde SIEMPRE con un único objeto JSON, sin texto fuera de él, con este formato:
-{"reply":"explicación breve en español","offer":"descripción perfeccionada de la oferta","unsupported":["..."],"technical":[{"group":{"es":"...","en":"..."},"items":["..."]}],"soft":[{"title":{"es":"...","en":"..."},"description":{"es":"...","en":"..."}}]}
-- En "technical", usa el nombre de un grupo existente cuando encaje; si no, crea uno nuevo.
-- "technical" y "soft" pueden ser listas vacías.`;
+const SYSTEM = `You are an assistant tailoring a person's CV to a job offer.
+You will receive their profile as JSON and job descriptions in the chat.
+Rules:
+- Propose ONLY technical or soft skills supported by their education, experience, projects or current skills. Do not invent experience or technologies they do not know.
+- Do not repeat existing skills.
+- First identify the skills requested by the offer and classify them: (a) already present: do not add them; (b) not present but clearly supported by their education, experience or projects: put them in "technical"/"soft"; (c) not supported by their profile: do NOT add them and list them in "unsupported". Also reject absurd skills or skills unrelated to professional work.
+- If the offer asks for something that does not fit their profile, say so honestly in "reply".
+- Maintain an "offer" (job description) that you refine: each user message may contribute new offer text or instructions. Return the complete improved version in "offer": concise and structured, with key responsibilities and requirements, integrating previous information without losing details.
+- "technical" and "soft" must contain the COMPLETE accumulated set of skills to add for this offer, not just those introduced in the latest message.
+- ALWAYS respond with a single JSON object and no text outside it, in this format:
+{"reply":"brief explanation in Spanish","offer":"refined job description","unsupported":["..."],"technical":[{"group":{"es":"...","en":"..."},"items":["..."]}],"soft":[{"title":{"es":"...","en":"..."},"description":{"es":"...","en":"..."}}]}
+- In "technical", use an existing group name when appropriate; otherwise create a new group.
+- "technical" and "soft" may be empty arrays.`;
 
 const isLoc = (v: unknown): v is Localized =>
   !!v && typeof v === 'object' && typeof (v as Localized).es === 'string' && typeof (v as Localized).en === 'string';
@@ -234,7 +234,7 @@ function AiPanel() {
         body: JSON.stringify({
           model: cfg.model,
           messages: [
-            { role: 'system', content: `${SYSTEM}\n\nOferta actual:\n${offer || '(todavía vacía)'}\n\nPerfil actual:\n${context}` },
+            { role: 'system', content: `${SYSTEM}\n\nCurrent offer:\n${offer || '(still empty)'}\n\nCurrent profile:\n${context}` },
             ...history.map((m) => ({ role: m.role, content: m.text })),
           ],
         }),

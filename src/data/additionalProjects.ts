@@ -44,7 +44,7 @@ export const additionalProjects: Project[] = [
     tech: [],
     architecture: [],
     showcase: [
-      { path: 'media/weparty-login.png', caption: { es: 'Pantalla de acceso · Windows 0.1.0 en desarrollo', en: 'Sign-in screen · Windows 0.1.0 in development' } },
+      { path: 'media/weparty-login.png', caption: { es: 'Pantalla de acceso · Windows 0.1.0 · cambios locales en desarrollo', en: 'Sign-in screen · Windows 0.1.0 · local development changes' } },
     ],
     links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
   },

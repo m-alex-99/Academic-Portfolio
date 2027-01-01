@@ -95,7 +95,7 @@ export const additionalProjects: Project[] = [
       },
     ],
     showcase: [
-      { path: 'media/myftp-1.0.png', caption: { es: 'Pantalla principal · Windows 1.0.0', en: 'Main screen · Windows 1.0.0' } },
+      { path: 'media/myftp-1.0.png', caption: { es: 'Transferir · Enviar · Windows 1.0.0', en: 'Transfer · Send · Windows 1.0.0' } },
     ],
     links: {
       code: 'https://github.com/m-alex-99/myFTP-app',

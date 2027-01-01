@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "node --test",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "package:demo": "node scripts/package-demo.mjs"
@@ -20,11 +21,11 @@
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
-    "archiver": "^8.0.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.41",
     "tailwindcss": "^3.4.10",
     "typescript": "^5.5.4",
-    "vite": "^6.4.6"
+    "vite": "^6.4.6",
+    "yazl": "^3.3.1"
   }
 }

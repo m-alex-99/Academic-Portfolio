@@ -21,7 +21,7 @@ En el showcase de un proyecto, pulsa **Usar en la tarjeta** para elegir su image
 **Pruebas y publicación:** ejecuta las pruebas, el build y el empaquetado de demo antes de publicar:
 
 ```bash
-node --test oauth-worker/worker.test.mjs scripts/draft-migration.test.mjs
+npm test
 npm run build
 npm run package:demo
 ```
@@ -81,3 +81,11 @@ La configuración del Worker solo acepta solicitudes desde el origen de `CALLBAC
 3. Set GitHub Actions variables `VITE_GITHUB_CLIENT_ID`, `VITE_OAUTH_EXCHANGE_URL`, and `VITE_OAUTH_CALLBACK_URL` to the client ID, Worker URL, and the exact callback URL used by the OAuth app and Worker, then rerun the Pages workflow. The authorized account must match the configured owner. Each copy needs its own app and Worker.
 
 The Worker accepts only requests from the callback origin. Local testing requires a separate app and Worker configured for the local origin and callback. OAuth tokens can expire; sign in again. Manual token login remains available if OAuth is not configured.
+
+### Invalid Redirect URI
+
+**ES:** «The redirect_uri is not associated with this application» indica una ruta de retorno incorrecta, no un token caducado. Comprueba que el Client ID de la OAuth App coincide con `VITE_GITHUB_CLIENT_ID` y que su **Authorization callback URL**, `VITE_OAUTH_CALLBACK_URL` (si se configura) y el `CALLBACK_URL` del Worker usan la misma URL base exacta, sin `#/admin`. En este repositorio es `https://m-alex-99.github.io/myPortfolio/`, no la antigua ruta `/portfolio/`. Actualiza también la Homepage URL de la OAuth App. No compartas el Client Secret ni los tokens.
+
+Si cambias variables del frontend, vuelve a desplegar Pages. Si cambias el código o variables del Worker, vuelve a desplegarlo en Cloudflare por separado. Después inicia un intento nuevo desde `/admin`; no reutilices un código de autorización ya consumido. Un token caducado se rechaza en la verificación de cuenta y requiere autorizar de nuevo.
+
+**EN:** “Invalid Redirect URI” is a callback mismatch, not an expired-token diagnosis. Match the OAuth app's client ID and exact callback with the frontend and Worker's configuration. This repository uses `https://m-alex-99.github.io/myPortfolio/`, without `#/admin`, not the old `/portfolio/` path. Frontend and Worker changes require their respective deployments; then start a fresh login attempt.

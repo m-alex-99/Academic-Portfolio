@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { downloadGeneratedCv } from '../cv/downloadCv';
 import { useContent } from '../data/store';
 import { useAdmin } from '../admin';
@@ -183,6 +183,7 @@ function AiPanel() {
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const inFlight = useRef(false);
 
   useEffect(() => {
     const toggle = () => setOpen((o) => !o);
@@ -212,21 +213,24 @@ function AiPanel() {
 
   const send = async () => {
     const text = input.trim();
-    if (!text || busy) return;
+    if (!text || busy || inFlight.current) return;
     if (!cfg.apiKey) {
       setShowCfg(true);
       setError('Configura primero tu API key.');
       return;
     }
+    inFlight.current = true;
     const history: Msg[] = [...msgs, { role: 'user', text }];
     setMsgs(history);
     setInput('');
     setBusy(true);
     setError('');
+    const signal = AbortSignal.timeout(60_000);
     try {
       const res = await fetch(cfg.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.apiKey}` },
+        signal,
         body: JSON.stringify({
           model: cfg.model,
           messages: [
@@ -236,14 +240,23 @@ function AiPanel() {
         }),
       });
       if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
-      const json = await res.json();
-      const raw: string = json.choices?.[0]?.message?.content ?? '';
+      const json: unknown = await res.json();
+      if (!json || typeof json !== 'object' || !('choices' in json) || !Array.isArray(json.choices)) {
+        throw new Error('La IA devolvió una respuesta no válida.');
+      }
+      const choice: unknown = json.choices[0];
+      const message: unknown = choice && typeof choice === 'object' && 'message' in choice ? choice.message : null;
+      const raw: unknown = message && typeof message === 'object' && 'content' in message ? message.content : null;
+      if (typeof raw !== 'string' || !raw.trim()) throw new Error('La IA no devolvió contenido de respuesta.');
       const { reply, offer: newOffer, proposal, unsupported } = parseReply(raw);
       if (newOffer) setOffer(newOffer);
       setMsgs([...history, { role: 'assistant', text: reply || '(sin respuesta)', proposal, unsupported }]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Error al llamar a la IA');
+      setError(signal.aborted
+        ? 'La IA no respondió en 60 segundos. Vuelve a intentarlo.'
+        : e instanceof Error ? e.message : 'Error al llamar a la IA');
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   };

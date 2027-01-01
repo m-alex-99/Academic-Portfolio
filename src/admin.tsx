@@ -18,17 +18,21 @@ interface AdminCtx {
 const Ctx = createContext<AdminCtx | null>(null);
 
 async function isOwner(token: string): Promise<boolean> {
+  const signal = AbortSignal.timeout(30_000);
   let r: Response;
+  let u: unknown;
   try {
     r = await fetch('https://api.github.com/user', {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+      signal,
     });
+    if (r.ok) u = await r.json();
   } catch {
+    if (signal.aborted) throw new Error('GitHub no respondió en 30 segundos. Vuelve a intentarlo.');
     throw new Error('No se pudo conectar con GitHub. Comprueba la conexión y vuelve a intentarlo.');
   }
   if (r.status === 401) return false;
   if (!r.ok) throw new Error(`GitHub no pudo verificar la cuenta (HTTP ${r.status}). Vuelve a intentarlo más tarde.`);
-  const u: unknown = await r.json();
   if (!u || typeof u !== 'object' || !('login' in u) || typeof u.login !== 'string' || !u.login.trim()) {
     throw new Error('GitHub devolvió una respuesta de cuenta no válida.');
   }

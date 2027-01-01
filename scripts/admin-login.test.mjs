@@ -18,8 +18,11 @@ function load({ fetch, storedToken, admin, configured = true, inputToken = '' })
   const effects = [];
   const storage = new Map(storedToken ? [[tokenKey, storedToken]] : []);
   const exports = {};
+  const deadline = new AbortController();
+  const timeouts = [];
   runInNewContext(js, {
     exports, fetch, env: {}, URLSearchParams, Error,
+    AbortSignal: { timeout: (ms) => { timeouts.push(ms); return deadline.signal; } },
     window: { location: { search: '' } },
     localStorage: {
       getItem: (key) => storage.get(key) ?? null,
@@ -48,7 +51,7 @@ function load({ fetch, storedToken, admin, configured = true, inputToken = '' })
       return require(id);
     },
   });
-  return { exports, states, effects, storage };
+  return { exports, states, effects, storage, deadline, timeouts };
 }
 
 test('only the configured owner can sign in and rejected credentials clear a stale token', async () => {
@@ -94,12 +97,34 @@ test('manual login shows service errors and always releases the form', async () 
     },
     inputToken: 'test-token',
   });
+
   const tree = result.exports.AdminLogin();
   const form = tree.props.children.find((node) => node?.type === 'form');
   await form.props.onSubmit({ preventDefault() {} });
   assert.equal(result.states[0], '');
   assert.equal(result.states[1], 'GitHub unavailable');
   assert.equal(result.states[2], false);
+});
+
+test('admin verification aborts after its 30-second deadline, including a stalled response body', async () => {
+  const result = load({
+    storedToken: 'saved-token',
+    fetch: async (_, { signal }) => ({
+      ok: true, status: 200,
+      json: () => new Promise((_, reject) => {
+        signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
+      }),
+    }),
+  });
+  result.exports.AdminProvider({ children: null });
+  result.effects[0]();
+  await new Promise(setImmediate);
+  assert.deepEqual(result.timeouts, [30_000]);
+  result.deadline.abort();
+  await new Promise(setImmediate);
+  assert.equal(result.states[2], false);
+  assert.match(result.states[3], /30 segundos/);
+  assert.equal(result.storage.get(tokenKey), 'saved-token');
 });
 
 test('unconfigured OAuth explains token fallback instead of hiding the reason', () => {

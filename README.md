@@ -5,7 +5,7 @@ Personal portfolio of a Telecommunications (Telematics) engineer, published on G
 
 Portafolio personal de ingeniero de telecomunicación (Telemática), publicado en GitHub Pages.
 
-**Version / Versión: 0.65.0**
+**Version / Versión: 0.7.0**
 
 ## Probar / Try it
 
@@ -42,7 +42,8 @@ npm run preview  # serve the production build
 ```
 src/
   data/profile.ts    profile, experience, skills (typed defaults)
-  data/projects.ts   all projects, one typed file
+  data/projects.ts   project types and main project defaults
+  data/additionalProjects.ts  remaining project defaults
   data/store.tsx     content store: local draft > public/content.json > defaults
   admin.tsx          GitHub account verification for admin tools
   githubOAuth.ts     optional GitHub OAuth sign-in
@@ -66,7 +67,7 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 - **Architecture and showcase:** add localized connections and screenshots in project edit mode. Mermaid renders all connections as a single diagram with shared components; use the same component name across connections to join them. The diagram updates with the active language and supports horizontal scrolling on small screens. Place image files under `public/` and enter their relative paths (for example `media/screen.png`); provide a caption in both languages. These optional fields also work in `src/data/projects.ts` and `content.json`; older drafts remain compatible. The sample dataset excludes `public/`, so it needs separately included assets to display screenshots.
 - Edits live in the browser (`localStorage`) until published this way; use **Restore** to discard a local draft.
 - **Draft migration:** older personal drafts remove LTE, Portfolio and myLauncher, add the five-app catalog once, apply its categories and remove the known pre-v1.0 weCall installer link/card. Customized profile, project details, other links, connections and screenshots are preserved. Later deletions and reordering are respected.
-- **Test and publish:** run `node --test oauth-worker/worker.test.mjs scripts/draft-migration.test.mjs`, `npm run build` and `npm run package:demo`. Export `content.json`, place it in `public/` with any new assets, and open a pull request to `main`. CI runs the tests, build and demo packaging; merging the reviewed pull request to `main` triggers the GitHub Pages deployment.
+- **Test and publish:** run `npm test`, `npm run build` and `npm run package:demo`. `npm test` discovers all `*.test.mjs` suites, including admin, browser OAuth, Worker, AI, CV, content publishing and project rendering. Export `content.json`, place it in `public/` with any new assets, and open a pull request to `main`. CI uses the same command; merging the reviewed pull request to `main` triggers the GitHub Pages deployment.
 
 ## Acceso de administrador / Admin access
 
@@ -88,9 +89,29 @@ Run `npm run package:demo` to create `release/portfolio-demo.zip` with a relativ
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml` and publishes to GitHub Pages. `main` is protected: changes go through a pull request with the `build` check.
+Every push to `main` runs `.github/workflows/deploy.yml` and publishes to GitHub Pages. Use a pull request and require the `build` check before merging. Branch protection must be configured separately in GitHub; CI alone does not enforce it.
 
 For a template copy, under **Settings > Pages** select **GitHub Actions**. The deploy workflow automatically sets the allowed GitHub login to the repository owner, so each copy uses its own owner; no `VITE_OWNER_LOGIN` variable is needed for a user-owned repository. For an organization-owned repository, set that Actions variable to your personal GitHub login. To use fictional content, also set `VITE_DATASET` to `sample`, then run the deployment workflow again. These are public build settings, not secrets. Without `VITE_DATASET=sample`, the build uses the personal dataset.
+
+## Quality, QoS and security / Calidad, QoS y seguridad
+
+**ES:** No existe un SLA contractual ni una disponibilidad o latencia acreditadas por monitorización. GitHub Pages, GitHub OAuth, Cloudflare y el proveedor de IA son servicios externos. Los siguientes plazos son políticas de cancelación de solicitudes, no garantías de tiempo total de interfaz, renderizado o despliegue.
+
+| Operación / Operation | Política / Policy |
+|---|---|
+| Verificación de admin / Admin verification | Abortado programado a los 30 s, incluido el cuerpo de respuesta; los fallos transitorios conservan el token guardado. |
+| Intercambio OAuth / OAuth exchange | 30 s en navegador y 30 s en la petición del Worker a GitHub. Un código consumido no se reintenta automáticamente. |
+| Publicación / Publishing | 30 s por petición; la secuencia completa no tiene un plazo global. Ante un resultado incierto se conserva el borrador y se pide revisar la rama/PR antes de reintentar. |
+| IA / AI | 60 s por petición; las respuestas vacías o malformadas se rechazan explícitamente. Se evita el envío duplicado antes del siguiente renderizado. |
+| CV / PDF | Sin plazo de renderizado garantizado. Se evita generar dos PDFs simultáneos desde el botón; si falla, el PDF estático se ofrece con un aviso de posible desactualización o idioma distinto. |
+
+**EN:** There is no contractual SLA or monitored availability/latency claim. These are request-abort policies, not end-to-end timing guarantees. UI scheduling, browser timer throttling, PDF rendering and external deployment remain outside those bounds.
+
+- **DRY/SOLID:** keep UI, content persistence/migrations, authentication, PDF rendering and release packaging separate. Reuse native `AbortSignal.timeout` and the single `npm test` entry point; do not add class hierarchies solely to claim SOLID compliance. Typed defaults and customizable `public/content.json` intentionally remain distinct.
+- **Dependency audit:** run `npm audit` for the complete dependency tree. The ZIP packager uses Yazl rather than Archiver's affected glob/minimatch chain, streams output and propagates file/stream errors. This does not make future audits unnecessary.
+- **Security scope:** the reviewed project/admin diff had no confirmed exploitable code vulnerabilities. The dependency advisories were addressed separately. This is not a full penetration test, a security certification or proof of absence of vulnerabilities.
+- **Trust boundaries:** admin controls are a client-side convenience, not server-side access control. GitHub enforces publication permissions. Tokens/API keys stored in `localStorage` remain readable to JavaScript on this origin; use least-privilege tokens, trusted AI endpoints and a private browser profile. Nothing here protects against a compromised origin or browser extension.
+- **Operations:** verify `npm test`, personal and sample builds, demo ZIP contents and `npm audit` before release. Redeploy the Cloudflare Worker separately to apply Worker code/configuration changes; pushing this repository does not update that service. Availability and Core Web Vitals need external monitoring before setting or claiming SLOs.
 
 ## Privacy
 

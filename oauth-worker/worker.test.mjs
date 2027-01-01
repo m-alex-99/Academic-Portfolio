@@ -39,3 +39,18 @@ test('reports rejected codes and network failures', async () => {
   globalThis.fetch = async () => { throw new Error('offline'); };
   assert.equal((await worker.fetch(request('https://example.com', input), env)).status, 502);
 });
+
+test('bounds the GitHub exchange to 30 seconds and reports an upstream timeout as 502', async (t) => {
+  const signal = AbortSignal.abort();
+  t.mock.method(AbortSignal, 'timeout', (ms) => {
+    assert.equal(ms, 30_000);
+    return signal;
+  });
+  globalThis.fetch = async (_, options) => {
+    assert.equal(options.signal, signal);
+    throw new DOMException('Timed out', 'TimeoutError');
+  };
+  const response = await worker.fetch(request('https://example.com', { code: 'code', verifier: 'a'.repeat(43) }), env);
+  assert.equal(response.status, 502);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+});

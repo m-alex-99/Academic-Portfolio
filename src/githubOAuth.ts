@@ -74,17 +74,24 @@ async function completeGitHubOAuth(): Promise<string | null> {
   }
   if (error || !code) throw new Error('GitHub no autorizó el inicio de sesión.');
   if (!EXCHANGE_URL) throw new Error('El servicio OAuth no está configurado.');
-  const response = await fetch(EXCHANGE_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ code, verifier: transaction.verifier }),
-  });
-  if (!response.ok) throw new Error('No se pudo completar la autorización de GitHub.');
-  const data: unknown = await response.json();
-  if (!data || typeof data !== 'object' || !('access_token' in data) || typeof data.access_token !== 'string') {
-    throw new Error('Respuesta OAuth no válida.');
+  const signal = AbortSignal.timeout(30_000);
+  try {
+    const response = await fetch(EXCHANGE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code, verifier: transaction.verifier }),
+      signal,
+    });
+    if (!response.ok) throw new Error('No se pudo completar la autorización de GitHub.');
+    const data: unknown = await response.json();
+    if (!data || typeof data !== 'object' || !('access_token' in data) || typeof data.access_token !== 'string' || !data.access_token.trim()) {
+      throw new Error('Respuesta OAuth no válida.');
+    }
+    return data.access_token;
+  } catch (error) {
+    if (signal.aborted) throw new Error('El servicio OAuth no respondió en 30 segundos. Inicia sesión de nuevo.');
+    throw error;
   }
-  return data.access_token;
 }
 
 // React StrictMode can run effects twice; the single-use authorization code must be exchanged once.

@@ -52,19 +52,23 @@ export const additionalProjects: Project[] = [
     slug: 'mycipherwallet',
     title: 'myCipherWallet',
     category: 'utilities',
+    thumbnail: 'media/mycipherwallet-windows-locked.png',
     summary: {
       es: 'Cartera personal para documentos y tarjetas cifradas en Android.',
       en: 'A personal wallet for encrypted documents and cards on Android.',
     },
     description: {
-      es: 'Cartera Android offline-first para tarjetas y documentos PDF, con bóveda cifrada, acceso mediante bloqueo del dispositivo o biometría fuerte y copias cifradas de recuperación. El código disponible corresponde a la versión 0.7; existe un APK de prueba 0.8 cuyo código no está incluido en el repositorio. La aplicación no cuenta con auditoría independiente. La protección de pantalla impide capturas. El repositorio es privado. Nombre provisional: myCipherWallet; alternativa: myWallet.',
-      en: 'An offline-first Android wallet for cards and PDF documents, with an encrypted vault, device-lock or strong biometric authentication and encrypted recovery backups. The available source is version 0.7; a test 0.8 APK exists but its source is not in the repository. The application has not had an independent audit. Screen protection prevents screenshots. The repository is private. Provisional name: myCipherWallet; alternative: myWallet.',
+      es: 'Cartera Android offline-first para tarjetas y documentos PDF, con bóveda cifrada, acceso mediante bloqueo del dispositivo o biometría fuerte y copias cifradas de recuperación. El código Android disponible corresponde a la versión 0.7; existe un APK de prueba 0.8 cuyo código no está incluido en el repositorio. La aplicación no cuenta con auditoría independiente. La protección de pantalla en Android impide capturas. La portada muestra el cliente Windows en desarrollo, bloqueado mientras verifica Windows Hello; no es una release 1.0.0. El repositorio es privado. Nombre provisional: myCipherWallet; alternativa: myWallet.',
+      en: 'An offline-first Android wallet for cards and PDF documents, with an encrypted vault, device-lock or strong biometric authentication and encrypted recovery backups. The available Android source is version 0.7; a test 0.8 APK exists but its source is not in the repository. The application has not had an independent audit. Android screen protection prevents screenshots. The cover shows the Windows client in development, locked while verifying Windows Hello; it is not a 1.0.0 release. The repository is private. Provisional name: myCipherWallet; alternative: myWallet.',
     },
     objectives: [
       { es: 'Mantener documentos personales accesibles sin conexión.', en: 'Keep personal documents accessible offline.' },
     ],
     tech: ['Android', 'Kotlin'],
     architecture: [],
+    showcase: [
+      { path: 'media/mycipherwallet-windows-locked.png', caption: { es: 'Pantalla bloqueada · Windows · versión de desarrollo', en: 'Locked screen · Windows · development build' } },
+    ],
     links: { code: 'https://github.com/m-alex-99/myWallet', demo: '[TODO: URL]' },
   },
   {

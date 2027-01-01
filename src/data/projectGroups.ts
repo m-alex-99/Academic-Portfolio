@@ -1,9 +1,10 @@
 import type { Project } from './projects';
 
 export function groupProjects(projects: Project[]) {
-  const groups: { project: Project; index: number }[][] = [[], []];
+  const groups: { project: Project; index: number }[][] = [[], [], []];
   projects.forEach((project, index) => {
-    groups[project.prominence === 'minor' ? 1 : 0].push({ project, index });
+    const group = project.category === 'leisure' ? 0 : project.category === 'utilities' ? 1 : 2;
+    groups[group].push({ project, index });
   });
   return groups;
 }

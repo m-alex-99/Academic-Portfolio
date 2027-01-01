@@ -126,13 +126,13 @@ test('adds the installer card once without replacing a customized draft', () => 
 test('adds new optional project sections to old drafts without replacing custom sections', () => {
   const published = [
     {
-      slug: 'portfolio',
+      slug: 'custom-project',
       links: { code: 'https://example.com/portfolio', demo: 'https://example.com/demo' },
       architectureConnections: [{ from: { es: 'A', en: 'A' }, to: { es: 'B', en: 'B' }, label: { es: 'C', en: 'C' } }],
       showcase: [{ path: 'media/portfolio.png', caption: { es: 'Portfolio', en: 'Portfolio' } }],
     },
   ];
-  const draft = { profile: { name: 'Custom' }, projects: [{ slug: 'portfolio', links: published[0].links }] };
+  const draft = { profile: { name: 'Custom' }, projects: [{ slug: 'custom-project', links: published[0].links }] };
   const upgraded = upgradeProjectDrafts(draft, published);
   assert.deepEqual(upgraded.projects[0].architectureConnections, published[0].architectureConnections);
   assert.deepEqual(upgraded.projects[0].showcase, published[0].showcase);
@@ -149,23 +149,27 @@ test('adds new optional project sections to old drafts without replacing custom 
 });
 
 test('adds the requested projects once while preserving custom entries and later deletions', () => {
-  const added = ['mymusic', 'mylauncher', 'mycipherwallet'].map((slug) => ({
-    slug, title: slug, links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
+  const added = ['wecall', 'mymusic', 'weparty', 'mycipherwallet', 'myftp'].map((slug) => ({
+    slug, title: slug, category: ['mycipherwallet', 'myftp'].includes(slug) ? 'utilities' : 'leisure',
+    links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
   }));
-  const existing = { slug: 'mymusic', title: 'Custom music', links: added[0].links };
+  const existing = { slug: 'mymusic', title: 'Custom music', category: 'leisure', links: added[1].links };
   const draft = { profile: { name: 'Custom' }, projects: [existing] };
   const upgraded = upgradeProjectDrafts(draft, added);
-  assert.deepEqual(upgraded.projects.map((project) => project.slug), ['mymusic', 'mylauncher', 'mycipherwallet']);
-  assert.equal(upgraded.projects[0], existing);
+  assert.deepEqual(upgraded.projects.map((project) => project.slug), ['wecall', 'mymusic', 'weparty', 'mycipherwallet', 'myftp']);
+  assert.equal(upgraded.projects[1].title, existing.title);
+  assert.equal(upgraded.projects[1].links, existing.links);
   assert.equal(upgraded.additionalProjectsAdded, true);
+  assert.equal(upgraded.projectCatalogUpdated, true);
   assert.equal(draft.projects.length, 1);
   const deleted = { ...upgraded, projects: upgraded.projects.slice(0, 1) };
   assert.equal(upgradeProjectDrafts(deleted, added), deleted);
-  const customLauncher = { slug: 'mylauncher', title: 'Custom launcher', links: added[1].links };
-  const customized = upgradeProjectDrafts({ projects: [customLauncher] }, added);
-  assert.equal(customized.projects[0].title, 'Custom launcher');
-  assert.equal(customized.projects[0].prominence, 'minor');
-  assert.equal(customLauncher.prominence, undefined);
+  const customWallet = { slug: 'mycipherwallet', title: 'Custom wallet', prominence: 'minor', links: added[3].links };
+  const customized = upgradeProjectDrafts({ projects: [customWallet], additionalProjectsAdded: true }, added);
+  assert.equal(customized.projects[3].title, 'Custom wallet');
+  assert.equal(customized.projects[3].category, 'utilities');
+  assert.equal(customized.projects[3].prominence, undefined);
+  assert.equal(customWallet.prominence, 'minor');
 });
 
 test('published additions match the fallback project definitions', async () => {
@@ -176,30 +180,71 @@ test('published additions match the fallback project definitions', async () => {
   assert.deepEqual(content.projects.filter((project) => additionalProjects.some((item) => item.slug === project.slug)), additionalProjects);
 });
 
-test('groups compact cards after main cards without losing original edit indices', async () => {
+test('groups categories without losing original edit indices or uncategorized projects', async () => {
   const source = await readFile(new URL('../src/data/projectGroups.ts', import.meta.url), 'utf8');
   const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
   const { groupProjects } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
   const projects = [
-    { slug: 'main-a' }, { slug: 'minor-a', prominence: 'minor' },
-    { slug: 'main-b' }, { slug: 'minor-b', prominence: 'minor' },
+    { slug: 'leisure-a', category: 'leisure' }, { slug: 'utility-a', category: 'utilities' },
+    { slug: 'leisure-b', category: 'leisure', prominence: 'minor' }, { slug: 'other' },
   ];
   const groups = groupProjects(projects);
-  assert.deepEqual(groups.map((group) => group.map(({ index }) => index)), [[0, 2], [1, 3]]);
-  assert.deepEqual(groups.map((group) => group.map(({ project }) => project.slug)), [['main-a', 'main-b'], ['minor-a', 'minor-b']]);
-  assert.deepEqual(groupProjects([]), [[], []]);
+  assert.deepEqual(groups.map((group) => group.map(({ index }) => index)), [[0, 2], [1], [3]]);
+  assert.deepEqual(groups.map((group) => group.map(({ project }) => project.slug)), [['leisure-a', 'leisure-b'], ['utility-a'], ['other']]);
+  assert.deepEqual(groupProjects([]), [[], [], []]);
 });
 
-test('removes the retired LTE project from old drafts', () => {
-  const published = [{ slug: 'portfolio', links: { code: 'https://example.com', demo: 'https://example.com' } }];
+test('removes retired projects from old drafts without changing custom entries', () => {
+  const published = [{ slug: 'custom-project', links: { code: 'https://example.com', demo: 'https://example.com' } }];
   const draft = {
     profile: { name: 'Custom' },
     projects: [
       { slug: 'lte-analysis', title: 'LTE Performance Analysis', links: published[0].links },
       { slug: 'portfolio', title: 'Portfolio', links: published[0].links },
+      { slug: 'mylauncher', title: 'myLauncher', links: published[0].links },
+      { slug: 'custom-project', title: 'Custom', links: published[0].links },
     ],
   };
   const upgraded = upgradeProjectDrafts(draft, published);
-  assert.deepEqual(upgraded.projects.map((project) => project.slug), ['portfolio']);
-  assert.deepEqual(draft.projects.map((project) => project.slug), ['lte-analysis', 'portfolio']);
+  assert.deepEqual(upgraded.projects.map((project) => project.slug), ['custom-project']);
+  assert.deepEqual(draft.projects.map((project) => project.slug), ['lte-analysis', 'portfolio', 'mylauncher', 'custom-project']);
+});
+
+test('publishes exactly the five requested apps with installers pending and migrates legacy downloads once', async () => {
+  const content = JSON.parse(await readFile(new URL('../public/content.json', import.meta.url), 'utf8'));
+  assert.deepEqual(content.projects.map(({ title }) => title), ['weCall', 'myMusic', 'weParty', 'myCipherWallet', 'myFTP']);
+  assert.deepEqual(content.projects.map(({ category }) => category), ['leisure', 'leisure', 'leisure', 'utilities', 'utilities']);
+  assert.ok(content.projects.every((project) => !project.links.product));
+  const legacyInstaller = {
+    title: { es: 'Instalador para Windows', en: 'Windows installer' },
+    description: {
+      es: 'He creado un instalador con Inno Setup que reúne la aplicación y sus componentes para simplificar la puesta en marcha. El instalador no está firmado y aún no se ha verificado en un equipo limpio.',
+      en: 'I created an Inno Setup installer that bundles the application and its components for simpler setup. The installer is unsigned and has not yet been verified on a clean machine.',
+    },
+  };
+  const weCall = content.projects[0];
+  const draft = { additionalProjectsAdded: true, projects: [{
+    ...weCall, category: undefined, architecture: [legacyInstaller],
+    links: { ...weCall.links, product: 'https://github.com/m-alex-99/wecall/releases/download/v0.6.0/WeCall-Setup-0.6.0.exe' },
+  }] };
+  const upgraded = upgradeProjectDrafts(draft, content.projects);
+  assert.equal(upgraded.projects[0].links.product, undefined);
+  assert.deepEqual(upgraded.projects[0].architecture, weCall.architecture);
+  assert.equal(upgraded.projects[0].category, 'leisure');
+  assert.equal(upgradeProjectDrafts(upgraded, content.projects), upgraded);
+  const later = { ...upgraded, projects: [upgraded.projects[4], upgraded.projects[1]] };
+  assert.equal(upgradeProjectDrafts(later, content.projects), later);
+  const custom = { ...draft, projects: [{
+    ...draft.projects[0], links: { ...weCall.links, product: 'https://example.com/custom' },
+    architecture: [{ ...legacyInstaller, description: { es: 'Personalizada', en: 'Custom' } }],
+  }] };
+  const preserved = upgradeProjectDrafts(custom, content.projects);
+  assert.equal(preserved.projects[0].links.product, 'https://example.com/custom');
+  assert.equal(preserved.projects[0].architecture[0], custom.projects[0].architecture[0]);
+  const spanishCustom = { ...draft, projects: [{
+    ...draft.projects[0], architecture: [{
+      ...legacyInstaller, description: { ...legacyInstaller.description, es: 'Mi descripción personalizada' },
+    }],
+  }] };
+  assert.equal(upgradeProjectDrafts(spanishCustom, content.projects).projects[0].architecture[0], spanishCustom.projects[0].architecture[0]);
 });

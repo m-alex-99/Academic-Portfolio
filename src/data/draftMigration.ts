@@ -1,5 +1,5 @@
 import type { Content } from './store';
-import type { Project } from './projects';
+import type { ArchitectureBlock, Project } from './projects';
 import type { Localized } from '../i18n';
 
 export function upgradeProfileLocation(location: string | Localized): Localized {
@@ -23,7 +23,7 @@ export function upgradeWeCallDraft(content: Content, published: Project | undefi
         const current = links[key];
         const replacement = published.links[key];
         if (typeof current === 'string' && typeof replacement === 'string' &&
-            current.trim() === '[TODO: URL]' && replacement.trim()) {
+            current.trim() === '[TODO: URL]' && replacement.trim() && replacement.trim() !== '[TODO: URL]') {
           links[key] = replacement;
           changed = true;
           linksUpdated = true;
@@ -54,7 +54,9 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
   const weCall = publishedProjects.find((project) => project.slug === 'wecall');
   let upgraded = upgradeWeCallDraft(content, weCall);
 
-  const filteredProjects = upgraded.projects.filter((project) => project.slug !== 'lte-analysis');
+  const filteredProjects = upgraded.projects.filter((project) =>
+    !['lte-analysis', 'portfolio', 'myportfolio', 'mylauncher'].includes(project.slug),
+  );
   if (filteredProjects.length !== upgraded.projects.length) changed = true;
 
   const projects = filteredProjects.map((project) => {
@@ -62,9 +64,32 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
     if (!published) return project;
 
     let next = project;
-    if (!upgraded.additionalProjectsAdded && ['mylauncher', 'mycipherwallet'].includes(project.slug) && !project.prominence) {
-      next = { ...next, prominence: 'minor' };
+    if (!upgraded.projectCatalogUpdated && published.category) {
+      next = { ...next, category: published.category };
+      if (project.slug === 'mycipherwallet') {
+        const { prominence: _prominence, ...fullSize } = next;
+        next = fullSize;
+      }
       changed = true;
+    }
+    if (!upgraded.projectCatalogUpdated && project.slug === 'wecall') {
+      if (next.links.product === 'https://github.com/m-alex-99/wecall/releases/download/v0.6.0/WeCall-Setup-0.6.0.exe') {
+        const { product: _product, ...links } = next.links;
+        next = { ...next, links };
+        changed = true;
+      }
+      const distribution = published.architecture?.find((block) => block.title.en === 'Planned distribution');
+      const isLegacyInstaller = (block: ArchitectureBlock) =>
+        block.title.en === 'Windows installer' &&
+        block.title.es === 'Instalador para Windows' &&
+        block.description.es === 'He creado un instalador con Inno Setup que reúne la aplicación y sus componentes para simplificar la puesta en marcha. El instalador no está firmado y aún no se ha verificado en un equipo limpio.' &&
+        block.description.en === 'I created an Inno Setup installer that bundles the application and its components for simpler setup. The installer is unsigned and has not yet been verified on a clean machine.';
+      if (distribution && next.architecture?.some(isLegacyInstaller)) {
+        next = { ...next, architecture: next.architecture.map((block) =>
+          isLegacyInstaller(block) ? distribution : block,
+        ) };
+        changed = true;
+      }
     }
     if (project.slug === 'wecall' && ['WeCall', 'WeCall (v0.6.0)', 'weCall (v0.6.0)'].includes(project.title)) {
       next = { ...next, title: 'weCall' };
@@ -81,13 +106,18 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
     return next;
   });
 
-  if (!upgraded.additionalProjectsAdded) {
-    const newSlugs = ['mymusic', 'mylauncher', 'mycipherwallet'];
+  if (!upgraded.projectCatalogUpdated) {
+    const newSlugs = ['wecall', 'mymusic', 'weparty', 'mycipherwallet', 'myftp'];
     const additions = publishedProjects.filter((project) =>
       newSlugs.includes(project.slug) && !projects.some((existing) => existing.slug === project.slug),
     );
     if (newSlugs.every((slug) => publishedProjects.some((project) => project.slug === slug))) {
-      return { ...upgraded, projects: [...projects, ...additions], additionalProjectsAdded: true };
+      const catalog = [...projects, ...additions];
+      const ordered = [
+        ...newSlugs.flatMap((slug) => catalog.filter((project) => project.slug === slug)),
+        ...catalog.filter((project) => !newSlugs.includes(project.slug)),
+      ];
+      return { ...upgraded, projects: ordered, additionalProjectsAdded: true, projectCatalogUpdated: true };
     }
   }
   return changed ? { ...upgraded, projects } : upgraded;

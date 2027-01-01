@@ -248,146 +248,9 @@
   },
   "projects": [
     {
-      "slug": "portfolio",
-      "title": "Portfolio",
-      "summary": {
-        "es": "Esta web: un portfolio data-driven que genera mi CV en PDF y se edita desde un modo admin con asistente de IA.",
-        "en": "This site: a data-driven portfolio that generates my PDF CV and is edited from an admin mode with an AI assistant."
-      },
-      "description": {
-        "es": "Mi portfolio profesional, desplegado en GitHub Pages sin backend. Todo el contenido (perfil, experiencia, habilidades y proyectos) vive en datos tipados y se puede editar desde un modo administrador: añadir, borrar y reordenar proyectos, y exportar el contenido como content.json. El CV en PDF se genera en el navegador a partir de esos mismos datos, con un formato compatible con sistemas ATS. Un asistente de IA permite pegar la descripción de un puesto y proponer habilidades técnicas o blandas coherentes con mi perfil para personalizar el CV.",
-        "en": "My professional portfolio, deployed to GitHub Pages with no backend. All content (profile, experience, skills and projects) lives in typed data and can be edited from an admin mode: add, delete and reorder projects, and export the content as content.json. The PDF CV is generated in the browser from that same data, in an ATS-friendly layout. An AI assistant lets me paste a job description and proposes technical or soft skills consistent with my profile to tailor the CV."
-      },
-      "objectives": [
-        {
-          "es": "Una única fuente de datos para la web y el CV en PDF.",
-          "en": "A single source of data for both the website and the PDF CV."
-        },
-        {
-          "es": "Añadir proyectos sin tocar componentes.",
-          "en": "Add projects without touching components."
-        },
-        {
-          "es": "Generar CVs personalizados para cada oferta con ayuda de IA.",
-          "en": "Generate CVs tailored to each job offer with AI assistance."
-        }
-      ],
-      "tech": [
-        "React",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS",
-        "GitHub Pages",
-        "AI Agents"
-      ],
-      "architecture": [
-        {
-          "title": {
-            "es": "Contenido data-driven",
-            "en": "Data-driven content"
-          },
-          "description": {
-            "es": "Un store tipado (defaults, content.json y borrador local) alimenta todos los componentes y el generador de PDF.",
-            "en": "A typed store (defaults, content.json and local draft) feeds every component and the PDF generator."
-          }
-        },
-        {
-          "title": {
-            "es": "Generación de CV",
-            "en": "CV generation"
-          },
-          "description": {
-            "es": "El PDF se renderiza en el navegador con @react-pdf/renderer en una sola columna con cabeceras estándar (ATS).",
-            "en": "The PDF is rendered in the browser with @react-pdf/renderer, single column with standard headings (ATS-friendly)."
-          }
-        },
-        {
-          "title": {
-            "es": "Despliegue",
-            "en": "Deployment"
-          },
-          "description": {
-            "es": "GitHub Actions compila y publica en GitHub Pages con HashRouter y base relativo.",
-            "en": "GitHub Actions builds and publishes to GitHub Pages using HashRouter and a relative base."
-          }
-        }
-      ],
-      "links": {
-        "code": "https://github.com/m-alex-99/myPortfolio",
-        "demo": "https://m-alex-99.github.io/myPortfolio/"
-      },
-      "architectureConnections": [
-        {
-          "from": {
-            "es": "Datos y borrador local",
-            "en": "Data and local draft"
-          },
-          "to": {
-            "es": "Store de contenido",
-            "en": "Content store"
-          },
-          "label": {
-            "es": "Contenido",
-            "en": "Content"
-          }
-        },
-        {
-          "from": {
-            "es": "Store de contenido",
-            "en": "Content store"
-          },
-          "to": {
-            "es": "Interfaz React",
-            "en": "React interface"
-          },
-          "label": {
-            "es": "Perfil y proyectos",
-            "en": "Profile and projects"
-          }
-        },
-        {
-          "from": {
-            "es": "Store de contenido",
-            "en": "Content store"
-          },
-          "to": {
-            "es": "Generador de PDF",
-            "en": "PDF generator"
-          },
-          "label": {
-            "es": "Datos del CV",
-            "en": "CV data"
-          }
-        },
-        {
-          "from": {
-            "es": "GitHub Actions",
-            "en": "GitHub Actions"
-          },
-          "to": {
-            "es": "GitHub Pages",
-            "en": "GitHub Pages"
-          },
-          "label": {
-            "es": "Compilación y despliegue",
-            "en": "Build and deployment"
-          }
-        }
-      ],
-      "thumbnail": "media/portfolio-home.png",
-      "showcase": [
-        {
-          "path": "media/portfolio-home.png",
-          "caption": {
-            "es": "Página principal del portfolio",
-            "en": "Portfolio homepage"
-          }
-        }
-      ]
-    },
-    {
       "slug": "wecall",
       "title": "weCall",
+      "category": "leisure",
       "thumbnail": "media/wecall-login.png",
       "summary": {
         "es": "Espacio virtual para colaborar por voz, vídeo y gráficamente. Nació como mi TFG y se reconstruye con vibe coding.",
@@ -436,19 +299,18 @@
       "architecture": [
         {
           "title": {
-            "es": "Instalador para Windows",
-            "en": "Windows installer"
+            "es": "Distribución prevista",
+            "en": "Planned distribution"
           },
           "description": {
-            "es": "He creado un instalador con Inno Setup que reúne la aplicación y sus componentes para simplificar la puesta en marcha. El instalador no está firmado y aún no se ha verificado en un equipo limpio.",
-            "en": "I created an Inno Setup installer that bundles the application and its components for simpler setup. The installer is unsigned and has not yet been verified on a clean machine."
+            "es": "El instalador y las instrucciones de instalación se añadirán cuando se complete la v1.0.",
+            "en": "The installer and installation instructions will be added once v1.0 is complete."
           }
         }
       ],
       "links": {
         "code": "https://github.com/m-alex-99/wecall",
-        "demo": "https://github.com/m-alex-99/wecall#getting-started",
-        "product": "https://github.com/m-alex-99/wecall/releases/download/v0.6.0/WeCall-Setup-0.6.0.exe"
+        "demo": "https://github.com/m-alex-99/wecall#getting-started"
       },
       "architectureConnections": [
         {
@@ -542,6 +404,7 @@
     {
       "slug": "mymusic",
       "title": "myMusic",
+      "category": "leisure",
       "summary": {
         "es": "Reproductor de música local para Android y Windows, diseñado para funcionar sin conexión.",
         "en": "An offline-first local music player for Android and Windows."
@@ -559,35 +422,35 @@
       "links": { "code": "[TODO: URL]", "demo": "[TODO: URL]" }
     },
     {
-      "slug": "mylauncher",
-      "title": "myLauncher",
-      "prominence": "minor",
+      "slug": "weparty",
+      "title": "weParty",
+      "category": "leisure",
       "summary": {
-        "es": "Lanzador para organizar y abrir aplicaciones en Windows y Android.",
-        "en": "A launcher for organizing and opening applications on Windows and Android."
+        "es": "Proyecto de ocio, comunidad y entretenimiento.",
+        "en": "A leisure, community and entertainment project."
       },
       "description": {
-        "es": "Lanzador con catálogos configurables para agrupar aplicaciones locales y web, pensado para Windows y Android.",
-        "en": "A launcher with configurable catalogs for grouping local and web applications, designed for Windows and Android."
+        "es": "Aplicación orientada al ocio y la comunidad. Las funcionalidades y los detalles técnicos están pendientes de documentar; el instalador se añadirá cuando se complete la v1.0.",
+        "en": "An application focused on leisure and community. Features and technical details are yet to be documented; the installer will be added once v1.0 is complete."
       },
       "objectives": [
-        { "es": "Centralizar el acceso a aplicaciones y catálogos.", "en": "Centralize access to applications and catalogs." }
+        { "es": "Crear una experiencia de ocio y entretenimiento en comunidad.", "en": "Create a community leisure and entertainment experience." }
       ],
-      "tech": [".NET MAUI", "C#"],
+      "tech": [],
       "architecture": [],
-      "links": { "code": "https://github.com/m-alex-99/myLauncher", "demo": "[TODO: URL]" }
+      "links": { "code": "[TODO: URL]", "demo": "[TODO: URL]" }
     },
     {
       "slug": "mycipherwallet",
       "title": "myCipherWallet",
-      "prominence": "minor",
+      "category": "utilities",
       "summary": {
         "es": "Cartera personal para documentos y tarjetas cifradas en Android.",
         "en": "A personal wallet for encrypted documents and cards on Android."
       },
       "description": {
-        "es": "Aplicación Android offline-first para guardar tarjetas y documentos personales en una cartera cifrada, con acceso protegido y copias de seguridad.",
-        "en": "An offline-first Android application for storing personal cards and documents in an encrypted wallet, with protected access and backups."
+        "es": "Aplicación Android offline-first para guardar tarjetas y documentos personales en una cartera cifrada, con acceso protegido y copias de seguridad. Nombre provisional: myCipherWallet; alternativa: myWallet.",
+        "en": "An offline-first Android application for storing personal cards and documents in an encrypted wallet, with protected access and backups. Provisional name: myCipherWallet; alternative: myWallet."
       },
       "objectives": [
         { "es": "Mantener documentos personales accesibles sin conexión.", "en": "Keep personal documents accessible offline." }
@@ -595,9 +458,27 @@
       "tech": ["Android", "Kotlin"],
       "architecture": [],
       "links": { "code": "https://github.com/m-alex-99/myCipherWallet", "demo": "[TODO: URL]" }
+    },
+    {
+      "slug": "myftp",
+      "title": "myFTP",
+      "category": "utilities",
+      "summary": {
+        "es": "Proyecto de utilidad y herramientas.",
+        "en": "A utilities and tools project."
+      },
+      "description": {
+        "es": "Aplicación de utilidad. Las funcionalidades y los detalles técnicos están pendientes de documentar; el instalador se añadirá cuando se complete la v1.0.",
+        "en": "A utility application. Features and technical details are yet to be documented; the installer will be added once v1.0 is complete."
+      },
+      "objectives": [],
+      "tech": [],
+      "architecture": [],
+      "links": { "code": "[TODO: URL]", "demo": "[TODO: URL]" }
     }
   ],
   "additionalProjectsAdded": true,
+  "projectCatalogUpdated": true,
   "wecallLinksUpdated": true,
   "wecallInstallerCardUpdated": true
 }

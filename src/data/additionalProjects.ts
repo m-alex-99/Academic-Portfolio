@@ -29,19 +29,23 @@ export const additionalProjects: Project[] = [
     slug: 'weparty',
     title: 'weParty',
     category: 'leisure',
+    thumbnail: 'media/weparty-login.png',
     summary: {
       es: 'Proyecto de ocio, comunidad y entretenimiento.',
       en: 'A leisure, community and entertainment project.',
     },
     description: {
-      es: 'Aplicación orientada al ocio y la comunidad. Las funcionalidades y los detalles técnicos están pendientes de documentar; el instalador se añadirá cuando se complete la v1.0.',
-      en: 'An application focused on leisure and community. Features and technical details are yet to be documented; the installer will be added once v1.0 is complete.',
+      es: 'Aplicación orientada al ocio y la comunidad. La versión 0.1.0 para Windows está en desarrollo y permite entrar como invitado; el inicio de sesión compartido con usuario o Google todavía no está disponible. Los demás detalles están pendientes de documentar; el instalador se añadirá cuando se complete la v1.0.',
+      en: 'An application focused on leisure and community. Windows version 0.1.0 is in development and supports guest access; shared username and Google sign-in are not yet available. Other details are yet to be documented; the installer will be added once v1.0 is complete.',
     },
     objectives: [
       { es: 'Crear una experiencia de ocio y entretenimiento en comunidad.', en: 'Create a community leisure and entertainment experience.' },
     ],
     tech: [],
     architecture: [],
+    showcase: [
+      { path: 'media/weparty-login.png', caption: { es: 'Pantalla de acceso · Windows 0.1.0 en desarrollo', en: 'Sign-in screen · Windows 0.1.0 in development' } },
+    ],
     links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
   },
   {
@@ -67,17 +71,21 @@ export const additionalProjects: Project[] = [
     slug: 'myftp',
     title: 'myFTP',
     category: 'utilities',
+    thumbnail: 'media/myftp-main.png',
     summary: {
-      es: 'Proyecto de utilidad y herramientas.',
-      en: 'A utilities and tools project.',
+      es: 'Herramienta experimental para enviar y recibir archivos.',
+      en: 'An experimental tool for sending and receiving files.',
     },
     description: {
-      es: 'Aplicación de utilidad. Las funcionalidades y los detalles técnicos están pendientes de documentar; el instalador se añadirá cuando se complete la v1.0.',
-      en: 'A utility application. Features and technical details are yet to be documented; the installer will be added once v1.0 is complete.',
+      es: 'Prototipo de utilidad para transferencias manuales de archivos, con una interfaz Windows desarrollada en .NET MAUI. La pantalla corresponde a una compilación de depuración y la transferencia es experimental; no es una versión de producción. El instalador se añadirá cuando se complete la v1.0.',
+      en: 'A utility prototype for manual file transfers, with a Windows interface built in .NET MAUI. The screen is from a debug build and transfers are experimental; it is not a production release. The installer will be added once v1.0 is complete.',
     },
     objectives: [],
-    tech: [],
+    tech: ['.NET MAUI'],
     architecture: [],
+    showcase: [
+      { path: 'media/myftp-main.png', caption: { es: 'Pantalla principal · prototipo Windows', en: 'Main screen · Windows prototype' } },
+    ],
     links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
   },
 ];

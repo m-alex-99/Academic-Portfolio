@@ -42,9 +42,18 @@ function Home() {
       <ResumeSection />
       <section id="projects" className="scroll-mt-28">
         <SectionTitle>{t.projects}</SectionTitle>
+        {content.projects.some((project) => project.category) ? (
+          <p className="mb-6 text-sm text-slate-400">{t.installersPending}</p>
+        ) : null}
         <div className="space-y-6">
           {groupProjects(content.projects).map((group, groupIndex) => group.length ? (
-            <div key={groupIndex} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div key={groupIndex} className="space-y-4">
+              {content.projects.some((project) => project.category) ? (
+                <h3 className="font-mono text-lg text-signal">
+                  {[t.leisureProjects, t.utilityProjects, t.otherProjects][groupIndex]}
+                </h3>
+              ) : null}
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {group.map(({ project: p, index: i }, position) => (
                 <div
                   key={p.slug}
@@ -95,6 +104,7 @@ function Home() {
                   <RemoveButton path="projects" index={i} label="Eliminar proyecto" />
                 </div>
               ))}
+              </div>
             </div>
           ) : null)}
         </div>
@@ -156,6 +166,9 @@ function SiteHeader({ publication }: { publication: Publication }) {
               <span className="text-signal">/</span>{t[label]}
             </Link>
           ))}
+          <Link to="/admin" className="shrink-0 rounded px-1 py-1 text-slate-400 transition hover:text-signal">
+            <span className="text-signal">/</span>{t.navAdmin}
+          </Link>
         </nav>
         <div className="ml-auto flex shrink-0 items-center">
           <AiToggle />

@@ -14,14 +14,14 @@ El filtro de admin solo oculta controles en la interfaz: **no es seguridad real*
 
 En el modo de edición puedes editar la localidad del perfil por separado en español e inglés, mantener las habilidades técnicas y blandas, añadir localidades opcionales (ES/EN) a las entradas de experiencia, educación y formación, y gestionar los bloques de arquitectura, sus conexiones y las capturas de cada proyecto. Las localidades aparecen en el CV generado cuando están definidas. Los datos antiguos conservan su localidad original en ambos idiomas hasta que se editen. La sección **Habilidades** solo se muestra en el modo de edición.
 
-Los borradores antiguos se migran al cargarse: se elimina el proyecto LTE retirado, se completan las conexiones y capturas que falten con los datos publicados y se actualizan los enlaces antiguos de weCall y su tarjeta de instalador. Se conservan el perfil, los textos, enlaces y secciones personalizados existentes. Para las capturas, guarda los archivos bajo `public/`, introduce rutas relativas y añade pies localizados en ambos idiomas.
+Los borradores antiguos se migran al cargarse: se retiran LTE, Portfolio y myLauncher, y se incorpora una sola vez el catálogo weCall, myMusic, weParty (ocio/comunidad) y myCipherWallet, myFTP (utilidades). myCipherWallet es un nombre provisional; myWallet es una alternativa. Se conservan los datos personalizados y se retira el instalador conocido de weCall anterior a v1.0. Los instaladores y las instrucciones se añadirán manualmente cuando cada app complete su v1.0. Para las capturas, guarda los archivos bajo `public/`, introduce rutas relativas y añade pies localizados en ambos idiomas.
 
 En el showcase de un proyecto, pulsa **Usar en la tarjeta** para elegir su imagen de resumen. Pulsa de nuevo para quitarla; los cambios se guardan en el borrador y se publican junto con el contenido.
 
 **Pruebas y publicación:** ejecuta las pruebas, el build y el empaquetado de demo antes de publicar:
 
 ```bash
-node --test oauth-worker/worker.test.mjs scripts/draft-migration.test.mjs
+npm test
 npm run build
 npm run package:demo
 ```
@@ -46,7 +46,7 @@ The admin gate only hides UI controls: **it is not real security**. Edits are sa
 
 In edit mode, you can edit the profile location separately in Spanish and English, maintain technical and soft skills, add optional localized (ES/EN) locations to experience, education and training entries, and manage each project's architecture blocks, connections and screenshots. Locations appear in the generated CV when set. Older data retains its original profile location in both languages until edited. The **Skills** section is shown only in edit mode.
 
-Older drafts are migrated when loaded: the retired LTE project is removed, missing architecture connections and screenshots are filled from published content, and legacy weCall links and its installer card are updated. Existing custom profile data, text, links and sections are preserved. For screenshots, put image files under `public/`, enter relative paths and add captions in both languages.
+Older drafts are migrated when loaded: LTE, Portfolio and myLauncher are retired, and the catalog of weCall, myMusic, weParty (leisure/community) and myCipherWallet, myFTP (utilities) is added once. myCipherWallet is provisional; myWallet is an alternative. Custom data is preserved and the known pre-v1.0 weCall installer is removed. Installers and instructions will be added manually once each app completes v1.0. For screenshots, put image files under `public/`, enter relative paths and add captions in both languages.
 
 In a project's showcase, select **Use on project card** to choose its summary image. Select it again to clear it; changes are saved in the draft and published with the content.
 
@@ -81,3 +81,11 @@ La configuración del Worker solo acepta solicitudes desde el origen de `CALLBAC
 3. Set GitHub Actions variables `VITE_GITHUB_CLIENT_ID`, `VITE_OAUTH_EXCHANGE_URL`, and `VITE_OAUTH_CALLBACK_URL` to the client ID, Worker URL, and the exact callback URL used by the OAuth app and Worker, then rerun the Pages workflow. The authorized account must match the configured owner. Each copy needs its own app and Worker.
 
 The Worker accepts only requests from the callback origin. Local testing requires a separate app and Worker configured for the local origin and callback. OAuth tokens can expire; sign in again. Manual token login remains available if OAuth is not configured.
+
+### Invalid Redirect URI
+
+**ES:** «The redirect_uri is not associated with this application» indica una ruta de retorno incorrecta, no un token caducado. Comprueba que el Client ID de la OAuth App coincide con `VITE_GITHUB_CLIENT_ID` y que su **Authorization callback URL**, `VITE_OAUTH_CALLBACK_URL` (si se configura) y el `CALLBACK_URL` del Worker usan la misma URL base exacta, sin `#/admin`. En este repositorio es `https://m-alex-99.github.io/myPortfolio/`, no la antigua ruta `/portfolio/`. Actualiza también la Homepage URL de la OAuth App. No compartas el Client Secret ni los tokens.
+
+Si cambias variables del frontend, vuelve a desplegar Pages. Si cambias el código o variables del Worker, vuelve a desplegarlo en Cloudflare por separado. Después inicia un intento nuevo desde `/admin`; no reutilices un código de autorización ya consumido. Un token caducado se rechaza en la verificación de cuenta y requiere autorizar de nuevo.
+
+**EN:** “Invalid Redirect URI” is a callback mismatch, not an expired-token diagnosis. Match the OAuth app's client ID and exact callback with the frontend and Worker's configuration. This repository uses `https://m-alex-99.github.io/myPortfolio/`, without `#/admin`, not the old `/portfolio/` path. Frontend and Worker changes require their respective deployments; then start a fresh login attempt.

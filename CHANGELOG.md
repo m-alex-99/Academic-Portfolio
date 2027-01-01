@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Replaced the showcased Portfolio/myLauncher entries with the five-app catalog: weCall, myMusic, weParty, myCipherWallet (provisional name) and myFTP, grouped by leisure/community and utilities.
+- Deferred installers until each app completes v1.0, including migration of the known older weCall download.
+- Added a visible admin entry and explicit login errors without deleting saved sessions on transient failures.
+- Bounded admin/OAuth requests to 30 seconds and AI requests to 60 seconds; rejected empty OAuth tokens and malformed AI responses.
+- Prevented duplicate CV/AI jobs and made the static CV fallback explicit.
+- Replaced the vulnerable Archiver/glob/minimatch packaging chain with the streaming Yazl ZIP writer; retained the demo layout and executable Unix launcher.
+- Centralized test discovery in `npm test` and documented QoS limits, security scope, deployment requirements and OAuth callback troubleshooting.
+
 ## 0.7.0 — 2026-12-30
 
 - Added the portfolio icon and selectable color themes.

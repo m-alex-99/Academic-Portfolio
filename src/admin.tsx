@@ -18,16 +18,25 @@ interface AdminCtx {
 const Ctx = createContext<AdminCtx | null>(null);
 
 async function isOwner(token: string): Promise<boolean> {
+  const signal = AbortSignal.timeout(30_000);
+  let r: Response;
+  let u: unknown;
   try {
-    const r = await fetch('https://api.github.com/user', {
+    r = await fetch('https://api.github.com/user', {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+      signal,
     });
-    if (!r.ok) return false;
-    const u = (await r.json()) as { login?: string };
-    return u.login?.toLowerCase() === OWNER_LOGIN.toLowerCase();
+    if (r.ok) u = await r.json();
   } catch {
-    return false;
+    if (signal.aborted) throw new Error('GitHub no respondió en 30 segundos. Vuelve a intentarlo.');
+    throw new Error('No se pudo conectar con GitHub. Comprueba la conexión y vuelve a intentarlo.');
   }
+  if (r.status === 401) return false;
+  if (!r.ok) throw new Error(`GitHub no pudo verificar la cuenta (HTTP ${r.status}). Vuelve a intentarlo más tarde.`);
+  if (!u || typeof u !== 'object' || !('login' in u) || typeof u.login !== 'string' || !u.login.trim()) {
+    throw new Error('GitHub devolvió una respuesta de cuenta no válida.');
+  }
+  return u.login.toLowerCase() === OWNER_LOGIN.toLowerCase();
 }
 
 const readToken = () => {
@@ -50,12 +59,14 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const login = useCallback(async (token: string) => {
     const t = token.trim();
     const ok = t !== '' && (await isOwner(t));
-    if (ok) {
-      try {
+    try {
+      if (ok) {
         localStorage.setItem(TOKEN_KEY, t);
-      } catch {
-        /* session-only access if storage is blocked */
+      } else {
+        localStorage.removeItem(TOKEN_KEY);
       }
+    } catch {
+      /* session-only access if storage is blocked */
     }
     setIsAdmin(ok);
     setToken(ok ? t : null);
@@ -85,7 +96,11 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       if (!token) return;
       const ok = await isOwner(token);
       if (!active) return;
-      if (!ok) localStorage.removeItem(TOKEN_KEY);
+      if (!ok) {
+        logout();
+        setOAuthError('La sesión guardada ya no es válida. Inicia sesión de nuevo.');
+        return;
+      }
       setIsAdmin(ok);
       setToken(ok ? token : null);
     }).catch((err: unknown) => {
@@ -94,7 +109,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       if (active) setChecking(false);
     });
     return () => { active = false; };
-  }, [login]);
+  }, [login, logout]);
 
   const value = useMemo(() => ({ isAdmin, token, checking, oauthError, login, logout }), [isAdmin, token, checking, oauthError, login, logout]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
@@ -128,10 +143,15 @@ export function AdminLogin() {
     e.preventDefault();
     setBusy(true);
     setError('');
-    const ok = await login(token);
-    setBusy(false);
-    setToken('');
-    if (!ok) setError(`Token no válido o la cuenta no es @${OWNER_LOGIN}.`);
+    try {
+      const ok = await login(token);
+      if (!ok) setError(`Token no válido o la cuenta no es @${OWNER_LOGIN}.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo verificar la cuenta de GitHub.');
+    } finally {
+      setBusy(false);
+      setToken('');
+    }
   };
 
   return (
@@ -159,12 +179,17 @@ export function AdminLogin() {
         <form onSubmit={submit} className="space-y-4">
           <p className="text-sm text-slate-400">
             Solo la cuenta <span className="text-slate-200">@{OWNER_LOGIN}</span> puede usar el modo edición y el asistente de IA.
+            {' '}La sesión de github.com no inicia sesión automáticamente en este portfolio.
           </p>
           {oauthConfigured ? (
             <button type="button" onClick={startOAuth} disabled={oauthBusy} className="rounded border border-signal px-3 py-1 font-mono text-sm text-signal disabled:opacity-40">
               {oauthBusy ? 'Conectando…' : 'Continuar con GitHub'}
             </button>
-          ) : null}
+          ) : (
+            <p className="text-sm text-amber-400">
+              El acceso con OAuth no está configurado en este despliegue. Puedes entrar con un token de GitHub.
+            </p>
+          )}
           <p className="text-sm text-slate-400">
             Un token sin permisos adicionales permite editar localmente. Para publicar, usa un token limitado a este repositorio con Contents y Pull requests en lectura y escritura. Se guarda en este navegador.
           </p>

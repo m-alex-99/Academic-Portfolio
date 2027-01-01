@@ -4,6 +4,7 @@ export const additionalProjects: Project[] = [
   {
     slug: 'mymusic',
     title: 'myMusic',
+    category: 'leisure',
     summary: {
       es: 'Reproductor de música local para Android y Windows, diseñado para funcionar sin conexión.',
       en: 'An offline-first local music player for Android and Windows.',
@@ -21,35 +22,35 @@ export const additionalProjects: Project[] = [
     links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
   },
   {
-    slug: 'mylauncher',
-    title: 'myLauncher',
-    prominence: 'minor',
+    slug: 'weparty',
+    title: 'weParty',
+    category: 'leisure',
     summary: {
-      es: 'Lanzador para organizar y abrir aplicaciones en Windows y Android.',
-      en: 'A launcher for organizing and opening applications on Windows and Android.',
+      es: 'Proyecto de ocio, comunidad y entretenimiento.',
+      en: 'A leisure, community and entertainment project.',
     },
     description: {
-      es: 'Lanzador con catálogos configurables para agrupar aplicaciones locales y web, pensado para Windows y Android.',
-      en: 'A launcher with configurable catalogs for grouping local and web applications, designed for Windows and Android.',
+      es: 'Aplicación orientada al ocio y la comunidad. Las funcionalidades y los detalles técnicos están pendientes de documentar; el instalador se añadirá cuando se complete la v1.0.',
+      en: 'An application focused on leisure and community. Features and technical details are yet to be documented; the installer will be added once v1.0 is complete.',
     },
     objectives: [
-      { es: 'Centralizar el acceso a aplicaciones y catálogos.', en: 'Centralize access to applications and catalogs.' },
+      { es: 'Crear una experiencia de ocio y entretenimiento en comunidad.', en: 'Create a community leisure and entertainment experience.' },
     ],
-    tech: ['.NET MAUI', 'C#'],
+    tech: [],
     architecture: [],
-    links: { code: 'https://github.com/m-alex-99/myLauncher', demo: '[TODO: URL]' },
+    links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
   },
   {
     slug: 'mycipherwallet',
     title: 'myCipherWallet',
-    prominence: 'minor',
+    category: 'utilities',
     summary: {
       es: 'Cartera personal para documentos y tarjetas cifradas en Android.',
       en: 'A personal wallet for encrypted documents and cards on Android.',
     },
     description: {
-      es: 'Aplicación Android offline-first para guardar tarjetas y documentos personales en una cartera cifrada, con acceso protegido y copias de seguridad.',
-      en: 'An offline-first Android application for storing personal cards and documents in an encrypted wallet, with protected access and backups.',
+      es: 'Aplicación Android offline-first para guardar tarjetas y documentos personales en una cartera cifrada, con acceso protegido y copias de seguridad. Nombre provisional: myCipherWallet; alternativa: myWallet.',
+      en: 'An offline-first Android application for storing personal cards and documents in an encrypted wallet, with protected access and backups. Provisional name: myCipherWallet; alternative: myWallet.',
     },
     objectives: [
       { es: 'Mantener documentos personales accesibles sin conexión.', en: 'Keep personal documents accessible offline.' },
@@ -57,5 +58,22 @@ export const additionalProjects: Project[] = [
     tech: ['Android', 'Kotlin'],
     architecture: [],
     links: { code: 'https://github.com/m-alex-99/myCipherWallet', demo: '[TODO: URL]' },
+  },
+  {
+    slug: 'myftp',
+    title: 'myFTP',
+    category: 'utilities',
+    summary: {
+      es: 'Proyecto de utilidad y herramientas.',
+      en: 'A utilities and tools project.',
+    },
+    description: {
+      es: 'Aplicación de utilidad. Las funcionalidades y los detalles técnicos están pendientes de documentar; el instalador se añadirá cuando se complete la v1.0.',
+      en: 'A utility application. Features and technical details are yet to be documented; the installer will be added once v1.0 is complete.',
+    },
+    objectives: [],
+    tech: [],
+    architecture: [],
+    links: { code: '[TODO: URL]', demo: '[TODO: URL]' },
   },
 ];

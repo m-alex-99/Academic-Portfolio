@@ -5,7 +5,7 @@ Personal portfolio of a Telecommunications (Telematics) engineer, published on G
 
 Portafolio personal de ingeniero de telecomunicación (Telemática), publicado en GitHub Pages.
 
-**Version / Versión: 0.65.0**
+**Version / Versión: 0.7.0**
 
 ## Probar / Try it
 
@@ -42,7 +42,8 @@ npm run preview  # serve the production build
 ```
 src/
   data/profile.ts    profile, experience, skills (typed defaults)
-  data/projects.ts   all projects, one typed file
+  data/projects.ts   project types and main project defaults
+  data/additionalProjects.ts  remaining project defaults
   data/store.tsx     content store: local draft > public/content.json > defaults
   admin.tsx          GitHub account verification for admin tools
   githubOAuth.ts     optional GitHub OAuth sign-in
@@ -56,21 +57,23 @@ oauth-worker/        optional Cloudflare Worker for OAuth code exchange
 ## Adding or editing content
 
 - **Add a project:** append an entry to `src/data/projects.ts`; no component changes needed. Use `[TODO: URL]` where a public link is still missing (the button shows as unavailable).
-- **Smaller project cards:** set `prominence` to `minor` on a project to place its compact card below the main projects; the project retains its full detail page. Reordering works within each group.
+- **Project categories:** set `category` to `leisure` (weCall, myMusic, weParty) or `utilities` (myCipherWallet, myFTP). Uncategorized projects appear in a separate group. Reordering works within each category; `prominence: 'minor'` still makes a card compact without changing its category. Portfolio itself and myLauncher are no longer showcased.
+- **Wallet name:** myCipherWallet is provisional; myWallet remains an alternative.
+- **Installers:** add verified installer/download links to `links.product` and installation instructions to each project's detail page only once that app completes v1.0. Until then, installers are pending; no v1.0 releases or download URLs are assumed. This is a manual content update, not automatic release monitoring.
 - **Edit visually:** sign in at `#/admin`, press the ✎ button, edit, then **Export** to download `content.json`. Put it in `public/content.json` and commit to publish it.
 - **Publish from the editor (admin only):** **Publicar cambios** creates a branch and pull request containing the current `public/content.json`; it never writes directly to the default branch or merges automatically. Review and merge the PR, then wait for GitHub Pages to deploy before sharing the updated site. The local draft remains available, including edits made while publication is running. New image files must be committed separately. Use a fine-grained GitHub token restricted to this repository with **Contents: read and write** and **Pull requests: read and write**. A login-only OAuth token or a token without these permissions still supports local editing, but cannot publish. Pages builds set `VITE_GITHUB_REPOSITORY` automatically; set it to `owner/repo` for local builds or template copies. The sample demo has no Publish button.
 - **Profile location:** edit the locality separately in Spanish and English. Older drafts and imported files retain their original location in both languages until edited.
 - **Timeline locations:** experience, education and training entries can have an optional ES/EN locality. Set it in edit mode; it is shown in the portfolio and generated CV only when present.
 - **Architecture and showcase:** add localized connections and screenshots in project edit mode. Mermaid renders all connections as a single diagram with shared components; use the same component name across connections to join them. The diagram updates with the active language and supports horizontal scrolling on small screens. Place image files under `public/` and enter their relative paths (for example `media/screen.png`); provide a caption in both languages. These optional fields also work in `src/data/projects.ts` and `content.json`; older drafts remain compatible. The sample dataset excludes `public/`, so it needs separately included assets to display screenshots.
 - Edits live in the browser (`localStorage`) until published this way; use **Restore** to discard a local draft.
-- **Draft migration:** when loading an older personal draft, the app removes the retired LTE project, fills in missing architecture connections and showcases from published content, and upgrades known legacy weCall titles, link placeholders and its installer card. Existing customized profile, project details, links, connections and screenshots are preserved.
-- **Test and publish:** run `node --test oauth-worker/worker.test.mjs scripts/draft-migration.test.mjs`, `npm run build` and `npm run package:demo`. Export `content.json`, place it in `public/` with any new assets, and open a pull request to `main`. CI runs the tests, build and demo packaging; merging the reviewed pull request to `main` triggers the GitHub Pages deployment.
+- **Draft migration:** older personal drafts remove LTE, Portfolio and myLauncher, add the five-app catalog once, apply its categories and remove the known pre-v1.0 weCall installer link/card. Customized profile, project details, other links, connections and screenshots are preserved. Later deletions and reordering are respected.
+- **Test and publish:** run `npm test`, `npm run build` and `npm run package:demo`. `npm test` discovers all `*.test.mjs` suites, including admin, browser OAuth, Worker, AI, CV, content publishing and project rendering. Export `content.json`, place it in `public/` with any new assets, and open a pull request to `main`. CI uses the same command; merging the reviewed pull request to `main` triggers the GitHub Pages deployment.
 
 ## Acceso de administrador / Admin access
 
-**ES:** Entra en [administración](https://m-alex-99.github.io/myPortfolio/#/admin), pulsa **Continuar con GitHub** y autoriza la aplicación con la cuenta propietaria. Al volver al portfolio, aparecerán ✎ (editar) y ✦ (IA) en la cabecera. La sesión de github.com por sí sola no inicia sesión en el portfolio; si la sesión caduca, vuelve a autorizarla. También puedes iniciar sesión con un token personal de GitHub sin permisos adicionales.
+**ES:** Usa el enlace **/admin** de la cabecera o entra en [administración](https://m-alex-99.github.io/myPortfolio/#/admin), pulsa **Continuar con GitHub** y autoriza la aplicación con la cuenta propietaria. Al volver al portfolio, aparecerán ✎ (editar) y ✦ (IA) en la cabecera. La sesión de github.com por sí sola no inicia sesión en el portfolio; si la sesión caduca, vuelve a autorizarla. También puedes iniciar sesión con un token personal de GitHub sin permisos adicionales. Si OAuth no está configurado, la pantalla lo indica y mantiene la opción de token. Los fallos de red o de la API se muestran sin borrar una sesión guardada; un token inválido o una cuenta distinta sí cierran esa sesión.
 
-**EN:** Open [admin](https://m-alex-99.github.io/myPortfolio/#/admin), select **Continuar con GitHub** and authorize the app with the owner account. Back on the portfolio, ✎ (edit) and ✦ (AI) appear in the header. Being signed in to github.com alone does not sign you in here; authorize again if the session expires. A personal GitHub token without extra permissions is also supported.
+**EN:** Use the header's **/admin** link or open [admin](https://m-alex-99.github.io/myPortfolio/#/admin), select **Continuar con GitHub** and authorize the app with the owner account. Back on the portfolio, ✎ (edit) and ✦ (AI) appear in the header. Being signed in to github.com alone does not sign you in here; authorize again if the session expires. A personal GitHub token without extra permissions is also supported. If OAuth is not configured, the page explains this and keeps token login available. Network/API failures are shown without deleting a stored session; an invalid token or a different account does clear it.
 
 - For a copy of the project, GitHub Pages builds automatically use the repository owner as `VITE_OWNER_LOGIN`; an Actions variable can override it (useful for organization-owned repositories). For local builds, set `VITE_OWNER_LOGIN` to your GitHub login.
 - **Continuar con GitHub** requires an OAuth app and a separately deployed Cloudflare Worker for each copy. Follow [OAuth setup](docs/QUICKSTART.md#oauth--github-login-optional--opcional). Until configured, the manual-token login remains available. The Worker exchanges the short-lived authorization code and keeps the OAuth client secret off the static website.
@@ -86,9 +89,29 @@ Run `npm run package:demo` to create `release/portfolio-demo.zip` with a relativ
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml` and publishes to GitHub Pages. `main` is protected: changes go through a pull request with the `build` check.
+Every push to `main` runs `.github/workflows/deploy.yml` and publishes to GitHub Pages. Use a pull request and require the `build` check before merging. Branch protection must be configured separately in GitHub; CI alone does not enforce it.
 
 For a template copy, under **Settings > Pages** select **GitHub Actions**. The deploy workflow automatically sets the allowed GitHub login to the repository owner, so each copy uses its own owner; no `VITE_OWNER_LOGIN` variable is needed for a user-owned repository. For an organization-owned repository, set that Actions variable to your personal GitHub login. To use fictional content, also set `VITE_DATASET` to `sample`, then run the deployment workflow again. These are public build settings, not secrets. Without `VITE_DATASET=sample`, the build uses the personal dataset.
+
+## Quality, QoS and security / Calidad, QoS y seguridad
+
+**ES:** No existe un SLA contractual ni una disponibilidad o latencia acreditadas por monitorización. GitHub Pages, GitHub OAuth, Cloudflare y el proveedor de IA son servicios externos. Los siguientes plazos son políticas de cancelación de solicitudes, no garantías de tiempo total de interfaz, renderizado o despliegue.
+
+| Operación / Operation | Política / Policy |
+|---|---|
+| Verificación de admin / Admin verification | Abortado programado a los 30 s, incluido el cuerpo de respuesta; los fallos transitorios conservan el token guardado. |
+| Intercambio OAuth / OAuth exchange | 30 s en navegador y 30 s en la petición del Worker a GitHub. Un código consumido no se reintenta automáticamente. |
+| Publicación / Publishing | 30 s por petición; la secuencia completa no tiene un plazo global. Ante un resultado incierto se conserva el borrador y se pide revisar la rama/PR antes de reintentar. |
+| IA / AI | 60 s por petición; las respuestas vacías o malformadas se rechazan explícitamente. Se evita el envío duplicado antes del siguiente renderizado. |
+| CV / PDF | Sin plazo de renderizado garantizado. Se evita generar dos PDFs simultáneos desde el botón; si falla, el PDF estático se ofrece con un aviso de posible desactualización o idioma distinto. |
+
+**EN:** There is no contractual SLA or monitored availability/latency claim. These are request-abort policies, not end-to-end timing guarantees. UI scheduling, browser timer throttling, PDF rendering and external deployment remain outside those bounds.
+
+- **DRY/SOLID:** keep UI, content persistence/migrations, authentication, PDF rendering and release packaging separate. Reuse native `AbortSignal.timeout` and the single `npm test` entry point; do not add class hierarchies solely to claim SOLID compliance. Typed defaults and customizable `public/content.json` intentionally remain distinct.
+- **Dependency audit:** run `npm audit` for the complete dependency tree. The ZIP packager uses Yazl rather than Archiver's affected glob/minimatch chain, streams output and propagates file/stream errors. This does not make future audits unnecessary.
+- **Security scope:** the reviewed project/admin diff had no confirmed exploitable code vulnerabilities. The dependency advisories were addressed separately. This is not a full penetration test, a security certification or proof of absence of vulnerabilities.
+- **Trust boundaries:** admin controls are a client-side convenience, not server-side access control. GitHub enforces publication permissions. Tokens/API keys stored in `localStorage` remain readable to JavaScript on this origin; use least-privilege tokens, trusted AI endpoints and a private browser profile. Nothing here protects against a compromised origin or browser extension.
+- **Operations:** verify `npm test`, personal and sample builds, demo ZIP contents and `npm audit` before release. Redeploy the Cloudflare Worker separately to apply Worker code/configuration changes; pushing this repository does not update that service. Availability and Core Web Vitals need external monitoring before setting or claiming SLOs.
 
 ## Privacy
 

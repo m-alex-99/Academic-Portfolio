@@ -5,7 +5,7 @@ export const additionalProjects: Project[] = [
     slug: 'mymusic',
     title: 'myMusic',
     category: 'leisure',
-    thumbnail: 'media/mymusic-login.png',
+    thumbnail: 'media/mymusic-login-preview.png',
     summary: {
       es: 'Reproductor de música local para Android y Windows, diseñado para funcionar sin conexión.',
       en: 'An offline-first local music player for Android and Windows.',
@@ -21,7 +21,7 @@ export const additionalProjects: Project[] = [
     tech: ['Kotlin', 'Jetpack Compose', 'Media3', '.NET', 'WPF'],
     architecture: [],
     showcase: [
-      { path: 'media/mymusic-login.png', caption: { es: 'Inicio de sesión · Windows 0.7', en: 'Sign-in screen · Windows 0.7' } },
+      { path: 'media/mymusic-login-preview.png', caption: { es: 'Inicio de sesión · Windows 0.7, compilación local con cambios no publicados', en: 'Sign-in screen · Windows 0.7, local build with unreleased changes' } },
     ],
     links: { code: 'https://github.com/m-alex-99/myMusic', demo: '[TODO: URL]' },
   },

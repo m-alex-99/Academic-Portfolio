@@ -106,6 +106,10 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
       next = { ...next, architectureConnections: published.architectureConnections };
       changed = true;
     }
+    if (project.thumbnail === undefined && project.showcase === undefined && published.thumbnail !== undefined) {
+      next = { ...next, thumbnail: published.thumbnail };
+      changed = true;
+    }
     if (project.showcase === undefined && published.showcase !== undefined) {
       next = { ...next, showcase: published.showcase };
       changed = true;

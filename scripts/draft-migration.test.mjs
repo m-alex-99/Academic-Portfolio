@@ -168,6 +168,35 @@ test('adds new optional project sections to old drafts without replacing custom 
   assert.equal(upgradeProjectDrafts(custom, published), custom);
 });
 
+test('adds a published cover to legacy drafts without overriding custom or cleared covers', () => {
+  const wallet = {
+    slug: 'mycipherwallet', title: 'myWallet', links: published.links,
+    thumbnail: 'media/mycipherwallet-windows-locked.png',
+    showcase: [{ path: 'media/mycipherwallet-windows-locked.png', caption: { es: 'Windows', en: 'Windows' } }],
+  };
+  const draft = {
+    projectCatalogUpdated: true,
+    projects: [{ slug: wallet.slug, title: 'myWallet', links: published.links }],
+  };
+  const upgraded = upgradeProjectDrafts(draft, [wallet]);
+  assert.equal(upgraded.projects[0].thumbnail, wallet.thumbnail);
+  assert.deepEqual(upgraded.projects[0].showcase, wallet.showcase);
+  assert.equal(draft.projects[0].thumbnail, undefined);
+  assert.equal(upgradeProjectDrafts(upgraded, [wallet]), upgraded);
+
+  for (const settings of [
+    { thumbnail: 'media/custom.png' },
+    { thumbnail: '' },
+    { showcase: [] },
+    { showcase: wallet.showcase },
+  ]) {
+    const custom = { ...draft, projects: [{ ...draft.projects[0], ...settings }] };
+    const migrated = upgradeProjectDrafts(custom, [wallet]);
+    assert.equal(migrated.projects[0].thumbnail, custom.projects[0].thumbnail);
+    if (settings.showcase) assert.equal(migrated, custom);
+  }
+});
+
 test('adds the requested projects once while preserving custom entries and later deletions', () => {
   const added = ['wecall', 'mymusic', 'weparty', 'mycipherwallet', 'myftp'].map((slug) => ({
     slug, title: slug, category: ['mycipherwallet', 'myftp'].includes(slug) ? 'utilities' : 'leisure',

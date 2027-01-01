@@ -3,6 +3,10 @@
 ## Unreleased
 
 - Updated myFTP to its 1.0.0 release: description, Transfer > Send cover screenshot, public repository link and Windows/Android installers.
+- Named the wallet project myWallet, preserving existing URLs and custom draft titles.
+- Migrated published covers into legacy drafts missing both thumbnail and showcase fields, preserving custom or cleared covers.
+- Added an authentic myWallet Windows development cover showing the locked screen, without personal data or bypassing Windows Hello.
+- Updated the weParty cover to a fresh capture of the native Windows 0.5.0 test release sign-in screen with no personal data, and aligned its description and caption.
 - Updated the myMusic cover to an isolated local Windows 0.7 build with unreleased changes.
 - Updated the myMusic Windows sign-in screenshot and made project covers fill their cards.
 - Added the Windows sign-in screen of weParty 0.1.0 in development and the main screen of the myFTP Windows debug prototype; documented their current limitations.

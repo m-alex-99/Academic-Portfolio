@@ -443,8 +443,8 @@
         "en": "A leisure, community and entertainment project."
       },
       "description": {
-        "es": "Aplicación orientada al ocio y la comunidad. La versión 0.1.0 para Windows está en desarrollo y permite entrar como invitado; el inicio de sesión compartido con usuario o Google todavía no está disponible. Los demás detalles están pendientes de documentar; el instalador se añadirá cuando se complete la v1.0.",
-        "en": "An application focused on leisure and community. Windows version 0.1.0 is in development and supports guest access; shared username and Google sign-in are not yet available. Other details are yet to be documented; the installer will be added once v1.0 is complete."
+        "es": "Aplicación orientada al ocio y la comunidad. La versión 0.5.0 de prueba para Windows permite entrar como invitado o crear una cuenta local, válida solo en ese dispositivo y sin recuperación de contraseña. Google todavía no está disponible. Los demás detalles están pendientes de documentar; el instalador se añadirá al portfolio cuando se complete la v1.0.",
+        "en": "An application focused on leisure and community. Windows test version 0.5.0 supports guest access or creating a local account, valid only on that device and without password recovery. Google sign-in is not yet available. Other details are yet to be documented; the installer will be added to the portfolio once v1.0 is complete."
       },
       "objectives": [
         { "es": "Crear una experiencia de ocio y entretenimiento en comunidad.", "en": "Create a community leisure and entertainment experience." }
@@ -452,27 +452,31 @@
       "tech": [],
       "architecture": [],
       "showcase": [
-        { "path": "media/weparty-login.png", "caption": { "es": "Pantalla de acceso · Windows 0.1.0 en desarrollo", "en": "Sign-in screen · Windows 0.1.0 in development" } }
+        { "path": "media/weparty-login.png", "caption": { "es": "Pantalla de acceso · Windows 0.5.0 · versión de prueba", "en": "Sign-in screen · Windows 0.5.0 · test release" } }
       ],
       "links": { "code": "[TODO: URL]", "demo": "[TODO: URL]" }
     },
     {
       "slug": "mycipherwallet",
-      "title": "myCipherWallet",
+      "title": "myWallet",
       "category": "utilities",
+      "thumbnail": "media/mycipherwallet-windows-locked.png",
       "summary": {
         "es": "Cartera personal para documentos y tarjetas cifradas en Android.",
         "en": "A personal wallet for encrypted documents and cards on Android."
       },
       "description": {
-        "es": "Cartera Android offline-first para tarjetas y documentos PDF, con bóveda cifrada, acceso mediante bloqueo del dispositivo o biometría fuerte y copias cifradas de recuperación. El código disponible corresponde a la versión 0.7; existe un APK de prueba 0.8 cuyo código no está incluido en el repositorio. La aplicación no cuenta con auditoría independiente. La protección de pantalla impide capturas. El repositorio es privado. Nombre provisional: myCipherWallet; alternativa: myWallet.",
-        "en": "An offline-first Android wallet for cards and PDF documents, with an encrypted vault, device-lock or strong biometric authentication and encrypted recovery backups. The available source is version 0.7; a test 0.8 APK exists but its source is not in the repository. The application has not had an independent audit. Screen protection prevents screenshots. The repository is private. Provisional name: myCipherWallet; alternative: myWallet."
+        "es": "Cartera Android offline-first para tarjetas y documentos PDF, con bóveda cifrada, acceso mediante bloqueo del dispositivo o biometría fuerte y copias cifradas de recuperación. El código Android disponible corresponde a la versión 0.7; existe un APK de prueba 0.8 cuyo código no está incluido en el repositorio. La aplicación no cuenta con auditoría independiente. La protección de pantalla en Android impide capturas. La portada muestra el cliente Windows en desarrollo, bloqueado mientras verifica Windows Hello; no es una release 1.0.0. El repositorio es privado.",
+        "en": "An offline-first Android wallet for cards and PDF documents, with an encrypted vault, device-lock or strong biometric authentication and encrypted recovery backups. The available Android source is version 0.7; a test 0.8 APK exists but its source is not in the repository. The application has not had an independent audit. Android screen protection prevents screenshots. The cover shows the Windows client in development, locked while verifying Windows Hello; it is not a 1.0.0 release. The repository is private."
       },
       "objectives": [
         { "es": "Mantener documentos personales accesibles sin conexión.", "en": "Keep personal documents accessible offline." }
       ],
       "tech": ["Android", "Kotlin"],
       "architecture": [],
+      "showcase": [
+        { "path": "media/mycipherwallet-windows-locked.png", "caption": { "es": "Pantalla bloqueada · Windows · versión de desarrollo", "en": "Locked screen · Windows · development build" } }
+      ],
       "links": { "code": "https://github.com/m-alex-99/myWallet", "demo": "[TODO: URL]" }
     },
     {

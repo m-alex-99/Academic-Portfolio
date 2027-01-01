@@ -98,8 +98,16 @@ export function upgradeProjectDrafts(content: Content, publishedProjects: Projec
       next = { ...next, title: 'weCall' };
       changed = true;
     }
+    if (project.slug === 'mycipherwallet' && project.title === 'myCipherWallet' && published.title === 'myWallet') {
+      next = { ...next, title: 'myWallet' };
+      changed = true;
+    }
     if (project.architectureConnections === undefined && published.architectureConnections !== undefined) {
       next = { ...next, architectureConnections: published.architectureConnections };
+      changed = true;
+    }
+    if (project.thumbnail === undefined && project.showcase === undefined && published.thumbnail !== undefined) {
+      next = { ...next, thumbnail: published.thumbnail };
       changed = true;
     }
     if (project.showcase === undefined && published.showcase !== undefined) {

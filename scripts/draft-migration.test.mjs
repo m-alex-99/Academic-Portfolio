@@ -96,6 +96,26 @@ test('renames known legacy weCall titles without changing custom drafts or links
   assert.equal(upgradeProjectDrafts(custom, [{ slug: 'wecall', ...published }]), custom);
 });
 
+test('renames the legacy wallet title while preserving custom drafts and existing URLs', () => {
+  const wallet = { slug: 'mycipherwallet', title: 'myWallet', links: published.links };
+  const original = {
+    projectCatalogUpdated: true,
+    projects: [
+      { ...wallet, title: 'myCipherWallet' },
+      { ...wallet, title: 'Custom wallet' },
+      { ...wallet, slug: 'other', title: 'myCipherWallet' },
+    ],
+  };
+  const updated = upgradeProjectDrafts(original, [wallet]);
+  assert.equal(updated.projects[0].title, 'myWallet');
+  assert.equal(updated.projects[0].slug, 'mycipherwallet');
+  assert.equal(updated.projects[0].links, original.projects[0].links);
+  assert.equal(updated.projects[1], original.projects[1]);
+  assert.equal(updated.projects[2], original.projects[2]);
+  assert.equal(original.projects[0].title, 'myCipherWallet');
+  assert.equal(upgradeProjectDrafts(updated, [wallet]), updated);
+});
+
 test('does not repeat migration or add a deleted project', () => {
   const migrated = { wecallLinksUpdated: true, projects: [{ slug: 'wecall', links: { product: '[TODO: URL]' } }] };
   assert.equal(upgradeWeCallDraft(migrated, published), migrated);
@@ -146,6 +166,35 @@ test('adds new optional project sections to old drafts without replacing custom 
     }],
   };
   assert.equal(upgradeProjectDrafts(custom, published), custom);
+});
+
+test('adds a published cover to legacy drafts without overriding custom or cleared covers', () => {
+  const wallet = {
+    slug: 'mycipherwallet', title: 'myWallet', links: published.links,
+    thumbnail: 'media/mycipherwallet-windows-locked.png',
+    showcase: [{ path: 'media/mycipherwallet-windows-locked.png', caption: { es: 'Windows', en: 'Windows' } }],
+  };
+  const draft = {
+    projectCatalogUpdated: true,
+    projects: [{ slug: wallet.slug, title: 'myWallet', links: published.links }],
+  };
+  const upgraded = upgradeProjectDrafts(draft, [wallet]);
+  assert.equal(upgraded.projects[0].thumbnail, wallet.thumbnail);
+  assert.deepEqual(upgraded.projects[0].showcase, wallet.showcase);
+  assert.equal(draft.projects[0].thumbnail, undefined);
+  assert.equal(upgradeProjectDrafts(upgraded, [wallet]), upgraded);
+
+  for (const settings of [
+    { thumbnail: 'media/custom.png' },
+    { thumbnail: '' },
+    { showcase: [] },
+    { showcase: wallet.showcase },
+  ]) {
+    const custom = { ...draft, projects: [{ ...draft.projects[0], ...settings }] };
+    const migrated = upgradeProjectDrafts(custom, [wallet]);
+    assert.equal(migrated.projects[0].thumbnail, custom.projects[0].thumbnail);
+    if (settings.showcase) assert.equal(migrated, custom);
+  }
 });
 
 test('adds the requested projects once while preserving custom entries and later deletions', () => {
@@ -212,7 +261,7 @@ test('removes retired projects from old drafts without changing custom entries',
 
 test('publishes five apps and migrates the legacy weCall download once', async () => {
   const content = JSON.parse(await readFile(new URL('../public/content.json', import.meta.url), 'utf8'));
-  assert.deepEqual(content.projects.map(({ title }) => title), ['weCall', 'myMusic', 'weParty', 'myCipherWallet', 'myFTP']);
+  assert.deepEqual(content.projects.map(({ title }) => title), ['weCall', 'myMusic', 'weParty', 'myWallet', 'myFTP']);
   assert.deepEqual(content.projects.map(({ category }) => category), ['leisure', 'leisure', 'leisure', 'utilities', 'utilities']);
   assert.ok(content.projects[0].links.product.includes('/releases/tag/v1.0.0'));
   assert.deepEqual(content.projects.filter(({ links }) => links.product).map(({ title }) => title), ['weCall', 'myFTP']);
